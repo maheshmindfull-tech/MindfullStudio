@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const WORK = [
   ["of_id", "The Organic Fork · Brand identity & merchandise", "brand"],
@@ -1216,39 +1216,226 @@ function CaseStudyDetailPage({ study, onOpen }) {
   );
 }
 
-function WorkPage({ workGroups, onOpen }) {
+const WORK_FILTERS = [
+  ["all", "All work"],
+  ["brand", "Brand identity"],
+  ["creative", "Campaigns & print"],
+  ["web", "Web & digital"],
+];
+
+// Choose the opening artwork for each client without changing the shared portfolio.
+const WORK_COVERS = ["of_web", "tl_dig", "pc", "fc_ad", "h7b", "dg"];
+
+// Individual artworks from the studio profile, grouped by the original project.
+const ARTWORK = {
+  of_id: [868, 869, 867, 872, 871, 870],
+  of_logo: ["of_logo"],
+  of_bb: [927, 928, 929],
+  of_mas: ["mascot"],
+  of_soc: [979],
+  of_web: [968],
+  tl_cat: [1012, 1013, 1014],
+  tl_cam: [1053, 1047, 1041, 1065, 1071],
+  tl_dig: [1096, 1095],
+  fc_ad: [1130, 1131, 1132],
+  fc_cr: [1163, 1188, 1213],
+  fc_web: [1378, 1379],
+  dg: [1396, 1400, 1404, 1408],
+  pc: [1423, 1425, 1426, 1424, 1421, 1422],
+  h7: [1436, 1437],
+  h7b: [1449, 1448, 1447],
+};
+
+const FRAME_RATIOS = {
+  "867": 1.2145,
+  "868": 0.9182,
+  "869": 2.0941,
+  "870": 1.3403,
+  "871": 1.7769,
+  "872": 1.7789,
+  "927": 1.7779,
+  "928": 1.7779,
+  "929": 1.7752,
+  "968": 1.8745,
+  "979": 1.0942,
+  "1012": 0.9137,
+  "1013": 0.9137,
+  "1014": 1.5,
+  "1041": 0.7497,
+  "1047": 0.7509,
+  "1053": 0.7509,
+  "1065": 0.8007,
+  "1071": 0.8007,
+  "1095": 1.5,
+  "1096": 1.5,
+  "1130": 0.9006,
+  "1131": 0.8391,
+  "1132": 1.5011,
+  "1163": 0.9144,
+  "1188": 1,
+  "1213": 1.001,
+  "1378": 1.5011,
+  "1379": 1.6279,
+  "1396": 1,
+  "1400": 1,
+  "1404": 1,
+  "1408": 1,
+  "1421": 0.4194,
+  "1422": 0.2279,
+  "1423": 1.7791,
+  "1424": 1.7791,
+  "1425": 0.8001,
+  "1426": 1.3343,
+  "1436": 1.998,
+  "1437": 1.998,
+  "1447": 2,
+  "1448": 2,
+  "1449": 2,
+  "of_logo": 2.092,
+  "mascot": 2.0893
+};
+
+function projectFrames([key, title]) {
+  const ids = ARTWORK[key] || [key];
+  return ids.map((id, index) => ({
+    ratio: FRAME_RATIOS[id],
+    src: IMAGES[id] || `/images/portfolio/${id}.jpg`,
+    title: ids.length > 1 ? `${title} (${index + 1}/${ids.length})` : title,
+  }));
+}
+
+const DECK_INTERVALS = {
+  "the-organic-fork": 5800,
+  tlwc: 6700,
+  "pump-chew": 5400,
+  "financial-clinik": 6200,
+  "7-high-restaurant": 7100,
+  "devnik-ghana": 6100,
+};
+
+function ProjectDeck({ frames, brand, playing }) {
+  const stage = useRef(null);
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const count = frames.length;
+  const interval = DECK_INTERVALS[brand] ?? 6000;
+  const running = playing && inView && count > 1;
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.intersectionRatio >= .25);
+    }, { threshold: .25 });
+    observer.observe(stage.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      const next = stage.current?.querySelector('[data-depth="1"] img');
+      // Keep the current artwork on screen until its successor is decoded.
+      if (next) await next.decode().catch(() => {});
+      if (!cancelled) setActive(index => (index + 1) % count);
+    }, interval);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [active, running, count, interval]);
+
   return (
-    <>
-      <PageHero
-        kicker="Work"
-        title="Work that gives brands a face."
-        copy="Identities, campaigns, websites and social worlds we have built for our clients. Tap any project to view it larger."
-      />
-      <section id="work" className="soft work-page">
-        <div className="wrap">
-          <div id="grid">
-            {workGroups.map((group) => (
-              <div
-                className={`grid g${Math.min(group.length, 2)}`}
-                key={group[0][1].split(" · ")[0]}
-              >
-                {group.map(([key, title]) => (
-                  <button
-                    className="card"
-                    key={key}
-                    type="button"
-                    onClick={() => onOpen({ src: IMAGES[key], title })}
-                  >
-                    <img loading="lazy" src={IMAGES[key]} alt={title} />
-                    <b>{title}</b>
-                  </button>
-                ))}
+    <article className="project-deck" data-brand={brand}>
+      <div ref={stage} className="print-stage" data-running={running}>
+        <div className="print-orbit" aria-hidden="true" />
+        <div className="print-stack">
+          {Array.from({ length: Math.min(count, 4) }, (_, depth) => {
+            const offset = depth === 3 ? count - 1 : depth;
+            const frame = frames[(active + offset) % count];
+            return (
+              <div className="folio-print" key={frame.src} data-depth={depth}
+                style={{ "--ratio": frame.ratio }} aria-hidden={depth > 0}>
+                <img src={frame.src} alt={depth ? "" : frame.title} draggable="false" />
               </div>
+            );
+          })}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function WorkPage({ workGroups }) {
+  const [playing, setPlaying] = useState(() =>
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setPlaying(!motion.matches);
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  const [filter, setFilter] = useState("all");
+  const groups = WORK_COVERS.map(cover => {
+    const group = workGroups.find(items => items.some(([key]) => key === cover));
+    return group.filter(([, , type]) => filter === "all" || type === filter)
+      .sort(([a], [b]) => Number(b === cover) - Number(a === cover));
+  }).filter(group => group.length);
+  const decks = groups.map(group => group.flatMap(projectFrames));
+
+  function followPointer(event) {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const eyes = event.currentTarget.querySelector(".folio-eyes");
+    const box = eyes.getBoundingClientRect();
+    const x = event.clientX - box.left - box.width / 2;
+    const y = event.clientY - box.top - box.height / 2;
+    const distance = Math.max(100, Math.hypot(x, y));
+    eyes.style.setProperty("--dx", (x / distance * 8) + "px");
+    eyes.style.setProperty("--dy", (y / distance * 10) + "px");
+  }
+
+  return (
+    <section className="folio" id="work" onPointerMove={followPointer}>
+      <div className="folio-inner">
+        <div className="folio-title">
+          <h1>Selected <span>work.
+            <svg viewBox="0 0 390 165" aria-hidden="true">
+              <path d="M324 24C246 -6 32 24 13 96S309 168 371 82C421 11 180 -1 69 56"/>
+            </svg>
+          </span></h1>
+          <svg className="folio-eyes" viewBox="0 0 210 145" aria-hidden="true">
+            <g transform="rotate(10 105 72)" stroke="#16141e" strokeWidth="4">
+              {[69,139].map(x => <g key={x}>
+                <ellipse cx={x} cy="74" rx="36" ry="55" fill="white"/>
+                <g className="pupil" stroke="none">
+                  <ellipse cx={x} cy="76" rx="21" ry="34" fill="#16141e"/>
+                  <circle cx={x-6} cy="62" r="6" fill="white"/>
+                </g>
+              </g>)}
+            </g>
+            <path d="M167 20l8-14m7 24 17-8m-12 22 17 2" fill="none" stroke="#5033ec" strokeWidth="6" strokeLinecap="round"/>
+          </svg>
+        </div>
+        <div className="folio-tools">
+          <div role="group" aria-label="Filter portfolio">
+            {WORK_FILTERS.map(([id,label]) => (
+              <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>
             ))}
           </div>
         </div>
-      </section>
-    </>
+        <div className="project-wall">
+          {groups.map((group, index) => (
+            <ProjectDeck key={filter + group[0][0]} frames={decks[index]} playing={playing}
+              brand={caseSlug(group[0][1].split(" \u00b7 ")[0])} />
+          ))}
+        </div>
+        <div className="folio-end">
+          <h2>Behind the <em>work.</em></h2>
+          <AppLink href="/case-studies">Explore case studies &#8599;</AppLink>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -1257,7 +1444,23 @@ function CorporatePage({ onContact }) {
   const [selected, setSelected] = useState(null);
   const [sent, setSent] = useState(false);
   const [slide, setSlide] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(() =>
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
   const features = [2, 4, 7].map(index => CORP_PRODUCTS[index]);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => setAutoPlay(!motion.matches);
+    motion.addEventListener("change", syncMotion);
+    return () => motion.removeEventListener("change", syncMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!autoPlay || selected) return;
+    const timer = setTimeout(() => setSlide((slide + 1) % features.length), 5000);
+    return () => clearTimeout(timer);
+  }, [slide, autoPlay, selected, features.length]);
   const [shared, setShared] = useState(null);
 
   useEffect(() => {
@@ -1319,8 +1522,8 @@ function CorporatePage({ onContact }) {
             </span></h1>
             <p>From team hoodies to client gift boxes, put your brand on pieces people reach for every day.</p>
             <div className="look-links">
-              <a href="#catalog">Browse the range <span>&darr;</span></a>
-              <button onClick={onContact}>Get a quote &#8599;</button>
+              <a href="#catalog">Browse the range</a>
+              <button onClick={onContact}>Get a quote</button>
             </div>
           </div>
           <div className="look-gallery" role="group" aria-label="Featured designs">
@@ -1349,7 +1552,7 @@ function CorporatePage({ onContact }) {
             </div>
             <div className="look-controls">
               <button aria-label="Previous design" onClick={() => setSlide((slide+features.length-1)%features.length)}>&larr;</button>
-              <span aria-live="polite">0{slide+1} / 0{features.length}<span className="look-sr"> {features[slide].title}</span></span>
+              <span aria-live={autoPlay ? "off" : "polite"}>0{slide+1} / 0{features.length}<span className="look-sr"> {features[slide].title}</span></span>
               <button aria-label="Next design" onClick={() => setSlide((slide+1)%features.length)}>&rarr;</button>
             </div>
           </div>
@@ -1758,7 +1961,7 @@ export default function App() {
   } else if (path === "/case-studies") page = <CaseStudiesPage />;
   else if (caseStudy) {
     page = <CaseStudyDetailPage study={caseStudy} onOpen={setLightbox} />;
-  } else if (path === "/work") page = <WorkPage workGroups={workGroups} onOpen={setLightbox} />;
+  } else if (path === "/work") page = <WorkPage workGroups={workGroups} />;
   else if (path === "/corporate") page = <CorporatePage onContact={goContact} />;
   else if (path !== "/") page = <NotFoundPage />;
 

@@ -134,7 +134,7 @@ footer nav a:hover{color:#fff}
 .look-links a:hover,.look-controls button:hover{background:#4933e7;color:white}
 .look-links button{padding:10px 0;text-decoration:underline;text-underline-offset:6px}
 .look-stack{position:relative;aspect-ratio:1.5;margin:4% 0 7%}
-.look-stack .look-photo{position:absolute;width:51%;height:100%;left:24.5%;top:0;display:flex;flex-direction:column;background:white;padding:1.7% 1.7% 0;box-shadow:0 14px 30px #20183633;transition:transform .5s ease}
+.look-stack .look-photo{position:absolute;width:51%;height:100%;left:24.5%;top:0;display:flex;flex-direction:column;background:white;padding:1.7% 1.7% 0;box-shadow:0 14px 30px #20183633;transition:transform .85s cubic-bezier(.35,0,.2,1)}
 .look-photo img{width:100%;height:88%;object-fit:cover;object-position:50% 25%}
 .look-photo.pos-1 img[src$="bottle-steel.jpg"]{object-fit:contain;background:#f6f6f4;object-position:right center;width:76%;margin-left:auto}
 .look-photo.pos-1:has(img[src$="bottle-steel.jpg"]){background:#f6f6f4}
@@ -365,3 +365,129 @@ nav ul a.on{box-shadow:none;background:var(--marble)}
 .about-contact a:hover{color:var(--indigo)}
 @media(max-width:900px){.about-story,.about-services{grid-template-columns:1fr}.about-services a{grid-column:auto}.about-page-hero{padding:40px 0 20px}.about-hero-art{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Work gallery */
+.folio{background:#faf9f5;color:#16141e;padding:0}
+.folio-inner{width:89%;max-width:1460px;margin:auto}
+.folio-title,.folio-tools,.folio-tools>div,.folio-end{display:flex;align-items:center;justify-content:space-between}
+.folio-title{padding:5.4% 0 5%}
+.folio-title h1{font:700 min(10.7vw,175px)/1 Arial,sans-serif;letter-spacing:-.071em;margin-left:-.05em}
+.folio-title h1 span{display:inline-block;position:relative;color:#5033ec;margin-left:.07em}
+.folio-title h1 svg{position:absolute;width:123%;left:-10%;top:-9%;fill:none;stroke:#5033ec;stroke-width:4;stroke-linecap:round;pointer-events:none}
+.folio-eyes{width:15%;margin-right:1%}
+.folio-eyes .pupil{transform:translate(var(--dx,-7px),var(--dy,6px));transition:transform .12s ease-out}
+.folio button{cursor:pointer;background:none;color:inherit;border:none;padding:0;text-align:left;font:inherit}
+.folio-tools{margin-bottom:26px;gap:16px;flex-wrap:wrap}
+.folio-tools>div{gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.folio-tools button{font:500 15px Jost,sans-serif;border-radius:40px;border:1px solid #cecdc8;padding:10px 21px}
+.folio-tools button:hover{border-color:#16141e}
+.folio-tools button[aria-pressed=true]{background:#16141e;color:white;border-color:#16141e}
+.project-wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:min(33vw,540px);overflow:hidden;border-radius:18px}
+.project-deck{grid-column:span 6;min-width:0}
+.project-deck:is(:nth-child(6n+1),:nth-child(6n+4)){grid-column:span 7}
+.project-deck:is(:nth-child(6n+2),:nth-child(6n+3)){grid-column:span 5}
+.project-wall:has(>:last-child:nth-child(odd)) .project-deck:nth-last-child(-n+3){grid-column:span 4}
+.project-deck{--ground:#87b363;--glow:#e3f5bc}
+.project-deck[data-brand="tlwc"]{--ground:#b86145;--glow:#ffdab4}
+.project-deck[data-brand="pump-chew"]{--ground:#ff83be;--glow:#ffebb9}
+.project-deck[data-brand="financial-clinik"]{--ground:#6f94c3;--glow:#dbf6ff}
+.project-deck[data-brand="7-high-restaurant"]{--ground:#90735f;--glow:#f2d5a5}
+.project-deck[data-brand="devnik-ghana"]{--ground:#34aaa2;--glow:#bcffe3}
+.print-stage{position:relative;isolation:isolate;overflow:hidden;height:100%;container-type:size;background:radial-gradient(ellipse at 45% 37%,var(--glow),var(--ground) 89%);display:grid;place-items:center}
+.print-stack{width:100%;height:100%;display:grid;place-items:center;position:absolute;pointer-events:none}
+.folio-print{grid-area:1/1;aspect-ratio:var(--ratio);width:min(81%,calc(78cqh * var(--ratio)));background:white;border:clamp(3px,.41vw,7px) solid white;box-shadow:0 18px 38px #1f101637,0 3px 6px #1f10161c}
+.folio-print img{width:100%;height:100%;object-fit:contain}
+.folio-print{opacity:0}
+.folio-print[data-depth="0"]{z-index:3;opacity:1}
+
+.print-orbit{position:absolute;pointer-events:none}
+
+/* Organic Fork - loose photographic prints */
+[data-brand="the-organic-fork"] .print-orbit{width:118%;height:56%;border:1px solid #fff8;border-radius:50%;transform:rotate(-26deg)}
+[data-brand="the-organic-fork"] .print-orbit:before{content:"";position:absolute;inset:7px -6px;border:1px solid #fff5;border-radius:50%;transform:rotate(-5deg)}
+[data-brand="the-organic-fork"] [data-depth="0"]{transform:rotate(-3deg)}
+[data-brand="the-organic-fork"] [data-depth="1"]{opacity:1;z-index:2;transform:translate(8%,-1%) rotate(10deg) scale(.94)}
+[data-brand="the-organic-fork"] [data-depth="2"]{opacity:1;transform:translate(-9%,2%) rotate(-13deg) scale(.88)}
+[data-brand="the-organic-fork"] [data-depth="3"]{z-index:4;transform:translate(-23%,7%) rotate(-12deg)}
+
+/* TLWC - rose-gold arches and a slow dissolve */
+[data-brand="tlwc"] .print-orbit{width:64%;height:125%;top:6%;border:2px solid #ffe1b7;border-radius:50% 50% 0 0;box-shadow:0 0 0 13px #ffffff16,0 0 0 14px #ffe4ad99,0 0 0 32px #ffffff16,0 0 0 33px #ffe4ad66}
+[data-brand="tlwc"] .folio-print{border:1px solid #ffdbab;box-shadow:0 20px 44px #56170966}
+
+/* Pump Chew - comic sunburst */
+[data-brand="pump-chew"] .print-orbit{width:155%;aspect-ratio:1;background:repeating-conic-gradient(#ff3b9100 0 9deg,#fffb9077 9deg 15deg);border-radius:50%}
+[data-brand="pump-chew"] .folio-print{transform:rotate(-5deg);border:3px solid #16141e;box-shadow:7px 8px #16141e}
+[data-brand="pump-chew"] [data-depth="1"]{opacity:1;transform:rotate(12deg) scale(.9);z-index:1}
+
+/* Financial Clinik - horizontal slide tray */
+[data-brand="financial-clinik"] .print-orbit{inset:0;background:linear-gradient(#fff4 1px,transparent 1px),linear-gradient(90deg,#fff4 1px,transparent 1px);background-size:36px 36px}
+[data-brand="financial-clinik"] .folio-print{border:0;border-radius:6px;overflow:hidden;box-shadow:0 12px 24px #162f4c40}
+[data-brand="financial-clinik"] [data-depth="1"]{opacity:.68;transform:translateX(57cqw) scale(.83)}
+[data-brand="financial-clinik"] [data-depth="3"]{opacity:.68;transform:translateX(-57cqw) scale(.83)}
+
+
+/* 7 High - hinged menu pages under a warm spotlight */
+[data-brand="7-high-restaurant"] .print-stage{background:#251c19}
+[data-brand="7-high-restaurant"] .print-orbit{width:130%;height:145%;background:radial-gradient(ellipse,#d7ab74 0,transparent 67%)}
+[data-brand="7-high-restaurant"] .print-stack{perspective:1000px}
+[data-brand="7-high-restaurant"] .folio-print{transform-origin:left center;border:1px solid #d6ac72;box-shadow:0 22px 38px #0008}
+
+/* Devnik Ghana - scan across a digital grid */
+[data-brand="devnik-ghana"] .print-stage{background:radial-gradient(ellipse,#145c59,#041d26)}
+[data-brand="devnik-ghana"] .print-orbit{inset:-22px;background:radial-gradient(#71ffbf7a 1px,transparent 1.5px) 0 0/20px 20px}
+[data-brand="devnik-ghana"] .folio-print{position:relative;border:1px solid #60ffcd;box-shadow:0 0 24px #14ffc532}
+[data-brand="devnik-ghana"] [data-depth="0"]:after{content:"";position:absolute;left:0;z-index:4;width:100%;height:2px;background:#89ffdd;box-shadow:0 0 16px 3px #00f4b0;opacity:0}
+.folio-end h2{font:700 clamp(24px,2.45vw,42px)/1.07 Arial,sans-serif;letter-spacing:-.055em}
+@keyframes print-float{from{transform:translateY(-1.25%) rotate(-1deg)}to{transform:translateY(1.25%) rotate(1deg)}}
+@keyframes orbit-turn{to{transform:rotate(154deg)}}
+@keyframes arch-glow{to{transform:scale(1.1);opacity:.55}}
+@keyframes salon-fade{from{opacity:0;transform:scale(1.04)}}
+@keyframes burst-turn{to{transform:rotate(30deg)}}
+@keyframes pump-pop{from{transform:rotate(12deg) scale(.9)}70%{transform:rotate(-6deg) scale(1.015)}}
+@keyframes ledger-drift{to{background-position:36px 0}}
+@keyframes dining-light{from{transform:translateX(-12%)}to{transform:translateX(12%)}}
+@keyframes menu-open{from{transform:rotateY(-55deg);opacity:0}to{transform:rotateY(0)}}
+@keyframes pixel-scan{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes scan-line{0%{top:0;opacity:0}20%,80%{opacity:.8}100%{top:calc(100% - 2px);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+.folio-print{transition:opacity 1.15s ease-in-out}
+[data-brand="devnik-ghana"] [data-depth="3"]{transition:opacity .4s 1.05s}
+[data-brand="pump-chew"] [data-depth="3"]{z-index:4;transform:translateY(-12%) rotate(-10deg);transition:transform 1s ease-in-out,opacity .85s ease-in-out}
+[data-brand="financial-clinik"] [data-depth="2"]{transform:translateX(104cqw) scale(.83)}
+[data-brand="the-organic-fork"] .print-stack{animation:print-float 4.5s ease-in-out infinite alternate}
+[data-brand="the-organic-fork"] .print-orbit{animation:orbit-turn 26s linear infinite}
+[data-brand="the-organic-fork"] .folio-print{transition:transform 1.2s cubic-bezier(.4,0,.2,1),opacity .95s ease-in-out}
+[data-brand="tlwc"] .print-orbit{animation:arch-glow 4s ease-in-out alternate infinite}
+[data-brand="tlwc"] .folio-print{transition:opacity 1.1s}
+[data-brand="tlwc"] [data-depth="0"]{animation:salon-fade 1.45s ease-in-out}
+[data-brand="pump-chew"] .print-orbit{animation:burst-turn 9s linear infinite}
+[data-brand="pump-chew"] [data-depth="0"]{animation:pump-pop 1.15s ease-in-out}
+[data-brand="financial-clinik"] .print-orbit{animation:ledger-drift 5s linear infinite}
+[data-brand="financial-clinik"] .folio-print{transition:transform 1.35s cubic-bezier(.45,0,.2,1),opacity 1s ease-in-out}
+[data-brand="7-high-restaurant"] .print-orbit{animation:dining-light 4s ease-in-out infinite alternate}
+[data-brand="7-high-restaurant"] [data-depth="0"]{animation:menu-open 1.45s cubic-bezier(.35,0,.2,1)}
+[data-brand="devnik-ghana"] [data-depth="0"]{animation:pixel-scan 1.4s ease-in-out}
+[data-brand="devnik-ghana"] .print-stage[data-running="true"] [data-depth="0"]:after{animation:scan-line 1.4s ease-in-out}
+.print-stage[data-running="false"] :is(.print-stack,.print-orbit){animation-play-state:paused}
+}
+@media(max-width:760px){
+.project-wall{display:flex;flex-direction:column;border-radius:12px}
+.project-deck{flex:none;height:68vw}
+}
+.folio-end{padding:7% 0;gap:22px;flex-wrap:wrap}
+.folio-end em{color:#5033ec;font-style:normal}
+.folio-end a{background:#5033ec;color:white;font:500 16px Jost,sans-serif;border-radius:40px;padding:15px 26px}
+.folio-end a:hover{background:#16141e}
+@media(max-width:800px){
+.folio-inner{width:91%}.folio-tools button{padding:10px 14px;font-size:14px}
+}
+@media(max-width:650px){
+.folio-title{padding:36px 0 40px}.folio-title h1{font-size:18vw;line-height:.95}
+.folio-title h1 span{display:block;width:max-content;margin:4px 0 0 .12em}
+.folio-eyes{width:28%;align-self:flex-end;margin-bottom:1%}
+.folio-tools{margin-bottom:20px}
+.folio-tools{flex-wrap:nowrap;gap:8px}.folio-tools>div{display:grid;grid-template-columns:1fr 1fr;flex:1;gap:7px}.folio-tools button{font-size:14px;text-align:center;padding:11px 4px}
+
+
+
+}
