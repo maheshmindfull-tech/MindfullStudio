@@ -1,0 +1,7 @@
+node_modules
+dist
+_extract
+_logo_extract
+_pdf_pages
+.DS_Store
+*.local
