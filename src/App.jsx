@@ -56,13 +56,38 @@ const MARQUEE_WORDS = [
   "Performance ads",
 ];
 
-const STEPS = [
-  ["Research", "/images/step-research.jpg", "An eye of observation representing research"],
-  ["Planning", "/images/step-planning.jpg", "A compass tracing a path representing planning"],
-  ["Strategy", "/images/step-strategy.jpg", "A marble chess king representing strategy"],
-  ["Design", "/images/step-design.jpg", "A sculpting hand drawing a form representing design"],
-  ["Execution", "/images/step-execution.jpg", "A finished marble bust representing execution"],
-];
+function MethodDisc({ name }) {
+  const [flipped, setFlipped] = useState(false)
+  const flipping = useRef(false)
+  const face = (
+    <>
+      <i aria-hidden="true" className={name.toLowerCase()} />
+      <b>{name}</b>
+    </>
+  )
+  const startFlip = () => {
+    if (flipping.current) return
+    flipping.current = true
+    setFlipped(true)
+  }
+  const endFlip = (event) => {
+    if (event.target !== event.currentTarget) return
+    flipping.current = false
+    setFlipped(false)
+  }
+  return (
+    <span
+      className={`disc-flip${flipped ? " flipped" : ""}`}
+      onMouseEnter={startFlip}
+      onAnimationEnd={endFlip}
+    >
+      <span className="disc">{face}</span>
+      <span className="disc" aria-hidden="true">{face}</span>
+    </span>
+  )
+}
+
+const STEPS = ["Research","Planning","Strategy","Design","Execution"];
 
 const NAV_LINKS = [
   ["About", "/about"],
@@ -806,12 +831,9 @@ function HomePage({ marqueeItems, onOpen }) {
             <p>A thoughtful process, from first question to finished creation.</p>
           </div>
           <div className="steps" id="st">
-            {STEPS.map(([name, src, alt]) => (
+            {STEPS.map((name) => (
               <div key={name}>
-                <i>
-                  <img src={src} alt={alt} />
-                </i>
-                <span>{name}</span>
+                <MethodDisc name={name} />
               </div>
             ))}
           </div>
@@ -894,28 +916,34 @@ function AboutPage({ onContact }) {
   return (
     <>
       <section className="page-hero about-page-hero">
-        <div className="wrap about-hero-copy">
-          <small>About</small>
-          <h1>Every great brand begins with a thought.</h1>
-          <p>
-            At Mindfull, we turn ideas into meaningful identities through
-            creativity, strategy and purposeful design.
-          </p>
-          <div className="acts start">
-            <button className="btn" type="button" onClick={onContact}>
-              Contact Us
-            </button>
-            <AppLink className="btn o" href="/work">
-              View our work
-            </AppLink>
-          </div>
-        </div>
-        <div className="wrap">
+        <div className="about-hero-art-wrap">
           <img
             className="about-hero-art"
-            src="/images/hero-art.jpg"
-            alt="Mindfull studio artwork with a marble figure, observation symbols and the studio mark"
+            src="/images/about-hero.png"
+            width="1808"
+            height="857"
+            alt="Mindfull artwork of a cosmic marble figure with the studio mark and the line We Are Believers."
           />
+        </div>
+        <div className="wrap about-hero-copy">
+          <div>
+            <small>About</small>
+            <h1>Every great brand begins with a thought.</h1>
+          </div>
+          <div className="about-hero-aside">
+            <p>
+              At Mindfull, we turn ideas into meaningful identities through
+              creativity, strategy and purposeful design.
+            </p>
+            <div className="acts start">
+              <button className="btn" type="button" onClick={onContact}>
+                Contact Us
+              </button>
+              <AppLink className="btn o" href="/work">
+                View our work
+              </AppLink>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1009,12 +1037,9 @@ function AboutPage({ onContact }) {
             <p>A thoughtful process, from first question to finished creation.</p>
           </div>
           <div className="steps">
-            {STEPS.map(([name, src, alt]) => (
+            {STEPS.map((name) => (
               <div key={name}>
-                <i>
-                  <img src={src} alt={alt} />
-                </i>
-                <span>{name}</span>
+                <MethodDisc name={name} />
               </div>
             ))}
           </div>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100">
+  <view id="research" viewBox="0 0 100 100"/>
+  <view id="planning" viewBox="100 0 100 100"/>
+  <view id="strategy" viewBox="200 0 100 100"/>
+  <view id="design" viewBox="300 0 100 100"/>
+  <view id="execution" viewBox="400 0 100 100"/>
+  <defs>
+    <linearGradient id="pearl" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#eee9ec"/><stop offset="1" stop-color="#b7afb7"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#pearl)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="56" cy="39" r="29"/>
+    <path d="M35 61 13 83" stroke-width="12"/>
+    <path fill="url(#pearl)" stroke="none" d="M39 52V40h8v12zm13 0V31h8v21zm13 0V22h8v30z"/>
+    <g transform="translate(100)">
+      <rect x="12" y="17" width="61" height="68" rx="7" fill="url(#pearl)" stroke="none"/>
+      <path stroke="#aaa1a9" stroke-width="2.5" d="m21 36 4 4 7-9m-11 21 4 4 7-9m-11 21 4 4 7-9M39 37h22M39 53h16M39 69h10"/>
+      <path stroke="#fff" d="M26 12v9m16-9v9m16-9v9"/>
+      <path fill="url(#pearl)" stroke="#b7afb7" stroke-width="1" d="m56 76 2-15 26-47q8-6 11 6L69 67Z"/>
+    </g>
+    <g transform="translate(200)" fill="url(#pearl)" stroke="none">
+      <path d="M27 73Q53 50 41 39L23 49Q12 49 12 38L35 14 32 3 46 11Q82 15 79 73Z"/>
+      <path d="M27 76h51l5 6H22zm-6 9h63v6H21Z"/>
+      <path stroke="#aca3aa" stroke-width="2" d="m34 27 5-2m11-10q25 11 23 53"/>
+    </g>
+    <g transform="translate(300)">
+      <path stroke="#fdfbfc" stroke-width="3" d="M10 16h80M11 49Q15 16 50 16T89 49"/>
+      <g fill="url(#pearl)" stroke="none">
+        <circle cx="10" cy="16" r="5"/><circle cx="90" cy="16" r="5"/><circle cx="50" cy="16" r="6"/>
+        <circle cx="11" cy="49" r="5"/><circle cx="89" cy="49" r="5"/>
+        <path d="M49 24 28 58 36 76H64L72 58 51 24V54A5 5 0 1 1 49 54Z M34 80h32v9H34Z"/>
+      </g>
+    </g>
+    <g transform="translate(400)">
+      <circle cx="45" cy="52" r="35"/><circle cx="45" cy="52" r="22"/><circle cx="45" cy="52" r="9"/>
+      <path d="M45 52 82 15"/>
+      <path fill="url(#pearl)" stroke="none" d="M72 25V15L86 2v10h10L82 25Z"/>
+    </g>
+  </g>
+</svg>

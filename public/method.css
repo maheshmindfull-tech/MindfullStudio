@@ -1,0 +1,81 @@
+.disc .research {background-image:url(method.svg#research)}
+.disc .planning {background-image:url(method.svg#planning)}
+.disc .strategy {background-image:url(method.svg#strategy)}
+.disc .design {background-image:url(method.svg#design)}
+.disc .execution {background-image:url(method.svg#execution)}
+.steps {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:32px 2.5%;
+  margin:48px auto 0;
+}
+.steps > div {
+  width:18%;
+  perspective:850px;
+  container-type:inline-size;
+}
+.disc-flip {
+  display:block;
+  position:relative;
+  aspect-ratio:1;
+  transform-style:preserve-3d;
+  transform:rotateX(8deg) rotateY(14deg);
+  will-change:transform;
+}
+.steps .disc {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  transform:translateZ(3cqi);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:linear-gradient(135deg,#fff 18%,#f1ecf3 80%);
+  box-shadow:inset 2px 3px 4px white,inset -2px -3px 4px #b8afb9,0 1px 0 #918898;
+
+  color:#151426;
+  font:800 11cqi/1.2 Arial,sans-serif;
+  text-transform:uppercase;
+}
+.steps .disc + .disc {transform:rotateY(180deg) translateZ(3cqi)}
+.disc-flip::before,.disc-flip::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:linear-gradient(150deg,#65118e,#df82ff 28%,#9124bf 52%,#430665 83%,#be47e9);
+  transform:translateZ(-1.5cqi);
+  box-shadow:0 6cqi 8cqi -4cqi #34075255;
+}
+.disc-flip::after {transform:translateZ(1.5cqi);box-shadow:none}
+.disc i {
+  width:54%;
+  aspect-ratio:1;
+  background:center/100% 100% no-repeat;
+  filter:drop-shadow(-1px -1px 1px white) drop-shadow(1px 2px 0 #908792) drop-shadow(2px 4px 3px #38253545);
+}
+.disc b {
+  margin-top:2cqi;
+}
+.disc b::after {
+  content:"";
+  display:block;
+  width:24cqi;
+  height:2cqi;
+  border-radius:2cqi;
+  margin:4cqi auto 0;
+  background:linear-gradient(90deg,#531293,#a328c7);
+}
+@keyframes disc-flip {
+  0% {transform:rotateX(8deg) rotateY(14deg)}
+  100% {transform:rotateX(8deg) rotateY(374deg)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .disc-flip.flipped {animation:disc-flip 2.4s cubic-bezier(.45,.05,.2,1) 1 forwards}
+}
+@media(max-width:960px){.steps > div{width:30%}}
+@media(max-width:620px){.steps > div{width:46%}}
