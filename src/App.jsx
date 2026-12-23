@@ -111,18 +111,6 @@ const STATS = [
   ["200+", "Projects completed"],
 ];
 
-const CLIENTS = [
-  ["Swastik Realty Group", "/images/clients/swastik_full.png"],
-  ["Nexus", "/images/clients/nexus-pune.png", true],
-  ["Uday Construction", "/images/clients/uday_full.png"],
-  ["The Organic Fork", "/images/clients/organic-fork.png"],
-  ["Life at Jubilee", "/images/clients/jubilee_full.png"],
-  ["KK Maples Charholi", "/images/clients/kk-maples.webp"],
-  ["SilveRise", "/images/clients/silverise.webp", true],
-  ["Radhe Group", "/images/clients/radhe-group.png"],
-  ["TLWC Canada", "/images/clients/tlwc-canada.png"],
-];
-
 const CASES = [
   [
     "The Organic Fork",
@@ -701,32 +689,53 @@ function ServiceCards({ compact = false }) {
   );
 }
 
-function HomePage({ marqueeItems, onOpen }) {
-  const selectedWork = HOME_WORK.map((key) => WORK.find(([id]) => id === key)).filter(Boolean);
+function HomePage({ marqueeItems }) {
+  const heroVideo = useRef(null);
+  const observationVideo = useRef(null);
+  const explorationVideo = useRef(null);
+  const transformationVideo = useRef(null);
+
+  useEffect(() => {
+    const videos = [
+      heroVideo.current,
+      observationVideo.current,
+      explorationVideo.current,
+      transformationVideo.current,
+    ].filter(Boolean);
+    if (!videos.length) return undefined;
+    const cleanups = videos.map((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      const play = () => {
+        const attempt = video.play();
+        if (attempt) attempt.catch(() => {});
+      };
+      play();
+      video.addEventListener("ended", play);
+      return () => video.removeEventListener("ended", play);
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, []);
 
   return (
     <>
       <div className="hero">
-        <img
+        <video
+          ref={heroVideo}
           className="art"
           id="art"
-          src="/images/hero-art.jpg?v=full"
-          alt="Marble statue with a glowing eye, surrounded by relief symbols of time, space and thought"
+          src="/videos/hero.mp4"
+          poster="/images/hero-art.jpg?v=full"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-label="Marble statue with a glowing eye, surrounded by relief symbols of time, space and thought"
         />
         <div className="txt">
-          <h1 className="gt">Every great brand begins with a thought.</h1>
-          <p>
-            Mindfull is a creative agency joining branding, digital and design to
-            build brands people remember.
-          </p>
-          <div className="acts">
-            <AppLink className="btn" href="/work">
-              See our work
-            </AppLink>
-            <AppLink className="btn o" href="/services">
-              What we do
-            </AppLink>
-          </div>
+          <h1 className="gt">· DESIGN · BRANDING · DIGITAL · AI</h1>
         </div>
       </div>
 
@@ -757,7 +766,20 @@ function HomePage({ marqueeItems, onOpen }) {
           </div>
           <div className="why">
             <figure>
-              <img src="/images/why-observation.jpg" alt="Observation" />
+              <div className="why-stage">
+                <video
+                  ref={observationVideo}
+                  className="why-motion why-observation"
+                  src="/videos/why-observation.mp4?v=pad"
+                  poster="/images/why-observation.jpg?v=pad"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Observation"
+                />
+              </div>
               <h3>Observation</h3>
               <p>
                 We watch, listen and learn how your brand lives in the world
@@ -765,7 +787,20 @@ function HomePage({ marqueeItems, onOpen }) {
               </p>
             </figure>
             <figure>
-              <img src="/images/why-exploration.jpg" alt="Exploration" />
+              <div className="why-stage">
+                <video
+                  ref={explorationVideo}
+                  className="why-motion why-exploration"
+                  src="/videos/exploration.mp4?v=full"
+                  poster="/images/why-exploration-poster.jpg?v=full"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Exploration"
+                />
+              </div>
               <h3>Exploration</h3>
               <p>
                 We test ideas widely and connect strategy, creativity and
@@ -773,7 +808,20 @@ function HomePage({ marqueeItems, onOpen }) {
               </p>
             </figure>
             <figure>
-              <img src="/images/why-transformation.jpg" alt="Transformation" />
+              <div className="why-stage">
+                <video
+                  ref={transformationVideo}
+                  className="why-motion why-transformation"
+                  src="/videos/why-transformation.mp4?v=pad"
+                  poster="/images/why-transformation.jpg?v=pad"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Transformation"
+                />
+              </div>
               <h3>Transformation</h3>
               <p>
                 We turn the best idea into an identity, a story and a presence
@@ -799,27 +847,6 @@ function HomePage({ marqueeItems, onOpen }) {
             <AppLink className="btn o" href="/about">
               About the studio
             </AppLink>
-          </div>
-        </div>
-      </section>
-
-      <section className="clients" aria-label="Trusted Clients">
-        <div className="wrap">
-          <p className="clients-kicker">Trusted by Brands Across Industries</p>
-        </div>
-        <div className="clients-mask">
-          <div className="clients-track">
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 ? "true" : undefined}>
-                {CLIENTS.map(([name, src, dark]) => (
-                  <li key={`${copy}-${name}`}>
-                    <div className={`clients-card${dark ? " dark" : ""}`}>
-                      <img src={src} alt={copy === 0 ? `${name} logo` : ""} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ))}
           </div>
         </div>
       </section>
@@ -855,51 +882,6 @@ function HomePage({ marqueeItems, onOpen }) {
         </div>
       </section>
 
-      <section id="cases" className="soft">
-        <div className="wrap">
-          <div className="head">
-            <h2>Case studies.</h2>
-            <p>A closer look at how thought, design and digital work came together for each brand.</p>
-          </div>
-          <CaseCards />
-          <div className="home-more">
-            <AppLink className="btn o" href="/case-studies">
-              View all case studies
-            </AppLink>
-          </div>
-        </div>
-      </section>
-
-      <section id="work">
-        <div className="wrap">
-          <div className="head">
-            <h2>Work that gives brands a face.</h2>
-            <p>
-              Identities, campaigns, websites and social worlds we have built for
-              our clients. Tap any project to view it larger.
-            </p>
-          </div>
-          <div className="home-work">
-            {selectedWork.map(([key, title]) => (
-              <button
-                className="card"
-                key={key}
-                type="button"
-                onClick={() => onOpen({ src: IMAGES[key], title })}
-              >
-                <img loading="lazy" src={HOME_WORK_IMAGES[key] || IMAGES[key]} alt={title} />
-                <b>{title}</b>
-              </button>
-            ))}
-          </div>
-          <div className="home-more">
-            <AppLink className="btn o" href="/work">
-              View all work
-            </AppLink>
-          </div>
-        </div>
-      </section>
-
       <section className="home-collab">
         <div className="wrap">
           <img
@@ -913,6 +895,27 @@ function HomePage({ marqueeItems, onOpen }) {
 }
 
 function AboutPage({ onContact }) {
+  const observationVideo = useRef(null);
+  const transformationVideo = useRef(null);
+
+  useEffect(() => {
+    const videos = [observationVideo.current, transformationVideo.current].filter(Boolean);
+    if (!videos.length) return undefined;
+    const cleanups = videos.map((video) => {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.loop = true;
+      const play = () => {
+        const attempt = video.play();
+        if (attempt) attempt.catch(() => {});
+      };
+      play();
+      video.addEventListener("ended", play);
+      return () => video.removeEventListener("ended", play);
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }, []);
+
   return (
     <>
       <section className="page-hero about-page-hero">
@@ -980,7 +983,20 @@ function AboutPage({ onContact }) {
           </div>
           <div className="why">
             <figure>
-              <img src="/images/why-observation.jpg" alt="Observation" />
+              <div className="why-stage">
+                <video
+                  ref={observationVideo}
+                  className="why-motion why-observation"
+                  src="/videos/why-observation.mp4?v=pad"
+                  poster="/images/why-observation.jpg?v=pad"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Observation"
+                />
+              </div>
               <h3>Observation</h3>
               <p>
                 We watch, listen and learn how your brand lives in the world
@@ -988,7 +1004,13 @@ function AboutPage({ onContact }) {
               </p>
             </figure>
             <figure>
-              <img src="/images/why-exploration.jpg" alt="Exploration" />
+              <div className="why-stage">
+                <img
+                  className="why-exploration"
+                  src="/images/why-exploration.jpg?v=full"
+                  alt="Exploration"
+                />
+              </div>
               <h3>Exploration</h3>
               <p>
                 We test ideas widely and connect strategy, creativity and
@@ -996,7 +1018,20 @@ function AboutPage({ onContact }) {
               </p>
             </figure>
             <figure>
-              <img src="/images/why-transformation.jpg" alt="Transformation" />
+              <div className="why-stage">
+                <video
+                  ref={transformationVideo}
+                  className="why-motion why-transformation"
+                  src="/videos/why-transformation.mp4?v=pad"
+                  poster="/images/why-transformation.jpg?v=pad"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Transformation"
+                />
+              </div>
               <h3>Transformation</h3>
               <p>
                 We turn the best idea into an identity, a story and a presence
@@ -2015,16 +2050,17 @@ export default function App() {
                   </AppLink>
                 </li>
               ))}
-              <li className="nav-mobile-cta">
-                <button className="btn" type="button" onClick={goContact}>
+              <li>
+                <a
+                  href="#contact"
+                  className={contactOpen ? "on" : undefined}
+                  onClick={goContact}
+                >
                   Contact Us
-                </button>
+                </a>
               </li>
             </ul>
             <div className="nav-end">
-              <button className="btn nav-cta" type="button" onClick={goContact}>
-                Contact Us
-              </button>
               <button
                 className={`menu-btn${menuOpen ? " on" : ""}`}
                 type="button"

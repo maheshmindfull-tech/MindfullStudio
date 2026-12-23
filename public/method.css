@@ -35,10 +35,9 @@
   aspect-ratio:1;
   border-radius:50%;
   background:linear-gradient(135deg,#fff 18%,#f1ecf3 80%);
-  box-shadow:inset 2px 3px 4px white,inset -2px -3px 4px #b8afb9,0 1px 0 #918898;
 
   color:#151426;
-  font:800 11cqi/1.2 Arial,sans-serif;
+  font:800 11cqi/1.2 "Petrov Sans",Arial,sans-serif;
   text-transform:uppercase;
 }
 .steps .disc + .disc {transform:rotateY(180deg) translateZ(3cqi)}
@@ -49,14 +48,12 @@
   border-radius:50%;
   background:linear-gradient(150deg,#65118e,#df82ff 28%,#9124bf 52%,#430665 83%,#be47e9);
   transform:translateZ(-1.5cqi);
-  box-shadow:0 6cqi 8cqi -4cqi #34075255;
 }
-.disc-flip::after {transform:translateZ(1.5cqi);box-shadow:none}
+.disc-flip::after {transform:translateZ(1.5cqi)}
 .disc i {
   width:54%;
   aspect-ratio:1;
   background:center/100% 100% no-repeat;
-  filter:drop-shadow(-1px -1px 1px white) drop-shadow(1px 2px 0 #908792) drop-shadow(2px 4px 3px #38253545);
 }
 .disc b {
   margin-top:2cqi;

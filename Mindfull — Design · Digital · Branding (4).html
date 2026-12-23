@@ -44,11 +44,6 @@ details ul{columns:2;gap:30px;margin:18px 0 0;padding-left:18px;color:var(--mute
 .sticky{position:sticky;top:110px;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:var(--marble)}
 .sticky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.sticky img.on{opacity:1}
 .soft{background:var(--marble)}.stack{display:grid;gap:26px}.stack img{border-radius:6px;width:100%}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:60px;position:relative}
-.steps::before{content:"";position:absolute;left:5%;right:5%;top:27px;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;transition:transform 1.8s ease}
-.steps.in::before{transform:scaleX(1)}
-.steps div{text-align:center;position:relative;font:italic 500 20px Saira,sans-serif}
-.steps i{display:block;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--indigo),0 8px 20px #3a3ca833}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
 .chips button{font:400 15px Jost,sans-serif;letter-spacing:1px;padding:9px 22px;border-radius:30px;border:1.5px solid var(--line);background:#fff;cursor:pointer;transition:.25s}
 .chips button.on,.chips button:hover{background:var(--g);color:#fff;border-color:transparent}
@@ -64,7 +59,7 @@ details ul{columns:2;gap:30px;margin:18px 0 0;padding-left:18px;color:var(--mute
 .cta .btn.o{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 footer{background:#0d0b22;color:#9a9bb8;padding:36px 0;font-size:14px;letter-spacing:1px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:720px){.cta .wrap{position:static;padding:56px 28px 36px}}@media(max-width:900px){nav ul{display:none}.svc{grid-template-columns:1fr}.sticky{display:none}.grid{columns:2}.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}section{padding:72px 0}}
+@media(max-width:720px){.cta .wrap{position:static;padding:56px 28px 36px}}@media(max-width:900px){nav ul{display:none}.svc{grid-template-columns:1fr}.sticky{display:none}.grid{columns:2}section{padding:72px 0}}
 @media(max-width:560px){.grid,.grid.g2{columns:1}details ul{columns:1}}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;text-align:center}.why figure{margin:0}.why img{margin:0 auto 12px;width:100%;max-width:320px;transition:transform .6s}.why figure:hover img{transform:translateY(-8px) scale(1.03)}
 .why h3,.pill h3{font-size:24px;margin-bottom:8px}.why p,.pill p{color:var(--mute);margin:0 auto;max-width:30ch;font-size:16px}
@@ -85,7 +80,8 @@ nav ul a{position:relative;padding:6px 0}nav ul a::after{content:"";position:abs
 .btn{background-size:200% 100%}.btn:hover{background-position:100% 0}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="public/method.css">
+</head><body>
 <header id="top"><div class="wrap"><nav>
 <a class="logo" href="#top">Mindfull<small>Design · Digital · Branding</small></a>
 <ul><li><a href="#about">Why Mindfull</a></li><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#method">Method</a></li></ul>
@@ -113,7 +109,7 @@ nav ul a{position:relative;padding:6px 0}nav ul a::after{content:"";position:abs
 </div></div></section>
 
 <section id="method"><div class="wrap"><div class="head"><h2>How we work.</h2><p>A thoughtful process, from first question to finished creation.</p></div>
-<div class="steps" id="st"><div><i></i>Research</div><div><i></i>Planning</div><div><i></i>Strategy</div><div><i></i>Design</div><div><i></i>Execution</div></div></div></section>
+<div class="steps" id="st"><div><span class="disc-flip"><span class="disc"><i aria-hidden="true" class="research"></i><b>Research</b></span><span class="disc" aria-hidden="true"><i aria-hidden="true" class="research"></i><b>Research</b></span></span></div><div><span class="disc-flip"><span class="disc"><i aria-hidden="true" class="planning"></i><b>Planning</b></span><span class="disc" aria-hidden="true"><i aria-hidden="true" class="planning"></i><b>Planning</b></span></span></div><div><span class="disc-flip"><span class="disc"><i aria-hidden="true" class="strategy"></i><b>Strategy</b></span><span class="disc" aria-hidden="true"><i aria-hidden="true" class="strategy"></i><b>Strategy</b></span></span></div><div><span class="disc-flip"><span class="disc"><i aria-hidden="true" class="design"></i><b>Design</b></span><span class="disc" aria-hidden="true"><i aria-hidden="true" class="design"></i><b>Design</b></span></span></div><div><span class="disc-flip"><span class="disc"><i aria-hidden="true" class="execution"></i><b>Execution</b></span><span class="disc" aria-hidden="true"><i aria-hidden="true" class="execution"></i><b>Execution</b></span></span></div></div></div></section>
 
 <section id="work" class="soft"><div class="wrap"><div class="head"><h2>Work that gives brands a face.</h2><p>Identities, campaigns, websites and social worlds we have built for our clients. Tap any project to view it larger.</p></div>
 <div id="grid"></div></div></section>
@@ -136,6 +132,7 @@ const words=["Branding","Logo design","Websites","Social media","Ad films","Camp
 document.getElementById("mq").innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>`).join("");
 const io=new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");o.unobserve(x.target);setTimeout(()=>x.target.classList.remove("rv","in"),1100)}}),{threshold:.12});
 document.querySelectorAll(".head,.card,.steps div,section>.wrap>img").forEach((el,i)=>{el.classList.add("rv");el.style.transitionDelay=(i%3)*120+"ms";io.observe(el)});
+document.querySelectorAll(".steps > div").forEach(box=>{const el=box.querySelector(".disc-flip");if(el)box.addEventListener("mouseenter",()=>el.classList.add("flipped"),{once:true});});
 const hd=document.querySelector("header");addEventListener("scroll",()=>hd.classList.toggle("s",scrollY>10),{passive:true});
 new IntersectionObserver((e,o)=>e.forEach(x=>x.isIntersecting&&(x.target.classList.add("in"),o.unobserve(x.target)))).observe(document.getElementById("st"));
 </script></body></html>
