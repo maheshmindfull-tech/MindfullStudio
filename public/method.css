@@ -76,3 +76,5 @@
 }
 @media(max-width:960px){.steps > div{width:30%}}
 @media(max-width:620px){.steps > div{width:46%}}
+@media(max-width:359px){.steps{gap:22px 4%}.steps > div{width:48%}}
+@media(min-width:1600px){.steps{gap:40px 2.8%;margin-top:56px}}

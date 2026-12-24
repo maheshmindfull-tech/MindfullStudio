@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { CONTACT } from "../data/site";
-import { SERVICES } from "../data/services";
 
 export default function ContactModal({ open, onClose }) {
   const [sent, setSent] = useState(false);
@@ -33,7 +32,7 @@ export default function ContactModal({ open, onClose }) {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="enquiry-card">
+      <div className="enquiry-card contact-square">
         <button
           className="enquiry-close"
           type="button"
@@ -59,47 +58,40 @@ export default function ContactModal({ open, onClose }) {
             }}
           >
             <h2>Contact Us</h2>
-            <div className="contact-meta">
+            <input
+              name="name"
+              placeholder="Name *"
+              required
+              autoComplete="name"
+              aria-label="Name"
+            />
+            <input
+              name="email"
+              type="email"
+              placeholder="Email *"
+              required
+              autoComplete="email"
+              aria-label="Email"
+            />
+            <input
+              name="phone"
+              type="tel"
+              placeholder="Mobile Number *"
+              required
+              autoComplete="tel"
+              aria-label="Mobile Number"
+            />
+            <textarea
+              name="message"
+              placeholder="Tell us about your project"
+              aria-label="Project details"
+            ></textarea>
+            <div className="contact-foot">
+              <button className="btn" type="submit">
+                Send
+              </button>
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
-              <a href={CONTACT.whatsapp}>WhatsApp</a>
             </div>
-            <label>
-              Name *
-              <input name="name" required autoComplete="name" />
-            </label>
-            <label>
-              Email *
-              <input name="email" type="email" required autoComplete="email" />
-            </label>
-            <label>
-              Phone *
-              <input name="phone" required autoComplete="tel" />
-            </label>
-            <label>
-              Service
-              <select name="service" defaultValue="">
-                <option value="">Select a service</option>
-                {SERVICES.map((service) => (
-                  <option key={service.slug} value={service.title}>
-                    {service.title}
-                  </option>
-                ))}
-                <option value="Corporate">Corporate</option>
-              </select>
-            </label>
-            <label>
-              Project details *
-              <textarea
-                name="message"
-                rows="4"
-                required
-                placeholder="Tell us about your project"
-              ></textarea>
-            </label>
-            <button className="btn" type="submit">
-              Send message
-            </button>
           </form>
         )}
       </div>

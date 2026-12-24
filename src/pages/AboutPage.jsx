@@ -71,6 +71,11 @@ export default function AboutPage({ onContact }) {
               than the brief, so every identity we make carries meaning.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="wrap about-story">
           <div>
             <small>Our philosophy</small>
             <h2>Think beyond ordinary. Create with purpose.</h2>

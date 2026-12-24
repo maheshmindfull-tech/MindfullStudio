@@ -276,7 +276,7 @@ nav ul a.on {
 }
 
 .hero h1 {
-    font-size: clamp(13px, 3vw, 42px);
+    font-size: clamp(16px, 3vw, 42px);
     font-weight: 300;
     font-style: normal;
     letter-spacing: .08em;
@@ -1692,6 +1692,81 @@ footer nav a:hover {
     padding: 28px
 }
 
+.enquiry-card.contact-square {
+    width: min(440px, 92vw);
+    aspect-ratio: 1 / 1;
+    border-radius: 0;
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center
+}
+
+.contact-square .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: 100%
+}
+
+.contact-square .contact-form h2 {
+    font-size: 26px;
+    font-style: normal;
+    font-weight: 400;
+    margin: 0 0 4px
+}
+
+.contact-square .contact-form input,
+.contact-square .contact-form textarea {
+    border-radius: 0;
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    font-size: 14px
+}
+
+.contact-square .contact-form textarea {
+    flex: 1;
+    min-height: 90px;
+    resize: none
+}
+
+.contact-square .contact-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px
+}
+
+.contact-square .contact-foot .btn {
+    border-radius: 0;
+    padding: 12px 26px
+}
+
+.contact-square .contact-foot a {
+    font-size: 13px;
+    color: var(--mute)
+}
+
+.contact-square .contact-foot a:hover {
+    color: var(--ink)
+}
+
+.contact-square .enquiry-done {
+    text-align: left
+}
+
+.contact-square .enquiry-done .btn {
+    border-radius: 0
+}
+
+@media (max-width: 480px) {
+    .enquiry-card.contact-square {
+        aspect-ratio: auto;
+        padding: 28px 22px
+    }
+}
+
 .enquiry-close {
     position: absolute;
     top: 12px;
@@ -2066,7 +2141,7 @@ footer nav a:hover {
 .home-services {
     position: relative;
     height: 240vh;
-    background: #05060f;
+    background: #020308;
     color: #fff;
     padding: 0
 }
@@ -2074,26 +2149,26 @@ footer nav a:hover {
 .home-services-sticky {
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    background: #05060f;
+    background: #020308;
     padding: 0
 }
 
 .home-services-stage {
-    position: relative;
-    width: min(100%, calc(100vh * 2400 / 1169));
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: max(100%, calc(100dvh * 2400 / 1169));
     aspect-ratio: 2400 / 1169;
-    margin: auto auto 0;
     background: url(/images/services-planet.jpg) center / 100% 100% no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
     container-type: inline-size;
-    --orbit-r: 32.64cqw;
-    --card-size: clamp(98px, 10.2cqw, 148px);
-    --card-height: clamp(148px, 15.4cqw, 214px)
+    --orbit-r: 31.8cqw;
+    --card-size: clamp(100px, 9.8cqw, 164px);
+    --card-height: clamp(148px, 14.4cqw, 238px)
 }
 
 .planet-motto {
@@ -2167,16 +2242,29 @@ footer nav a:hover {
     background: rgba(5, 6, 15, 0.45)
 }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
     .home-services-stage {
-        width: 100%;
+        width: 150vw;
         --orbit-r: 32.64cqw;
-        --card-size: clamp(44px, 11.4cqw, 50px);
-        --card-height: clamp(68px, 17.8cqw, 78px)
+        --card-size: clamp(78px, 12.5cqw, 128px);
+        --card-height: clamp(116px, 18.5cqw, 188px)
+    }
+}
+
+@media (max-width: 720px) {
+    .home-services {
+        height: 200vh
+    }
+
+    .home-services-stage {
+        width: 165vw;
+        --orbit-r: 32.64cqw;
+        --card-size: clamp(70px, 13.5cqw, 98px);
+        --card-height: clamp(104px, 20cqw, 144px)
     }
 
     .planet-motto {
-        font-size: 16px
+        font-size: clamp(14px, 3.2cqw, 22px)
     }
 
     .planet-orbit {
@@ -2187,11 +2275,6 @@ footer nav a:hover {
     .planet-service {
         border-radius: 12px;
         padding: 0
-    }
-
-    .planet-service span {
-        font-size: 8px;
-        max-width: 100%
     }
 }
 
@@ -2622,7 +2705,7 @@ footer nav a:hover {
 
 .about-story {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 48px
 }
 
@@ -2811,6 +2894,224 @@ footer nav a:hover {
 .folio-eyes .pupil {
     transform: translate(var(--dx, -7px), var(--dy, 6px));
     transition: transform .12s ease-out
+}
+
+.work-globe-hero {
+    position: relative;
+    width: 100%;
+    height: calc(100dvh - 78px - env(safe-area-inset-top, 0px));
+    min-height: 520px;
+    overflow: hidden;
+    background: #faf9f5;
+    margin-bottom: 42px;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    transition: filter .35s ease
+}
+
+.work-globe-hero.zoomed {
+    filter: blur(10px)
+}
+
+.work-globe-hero:active {
+    cursor: grabbing
+}
+
+.work-globe-center {
+    position: absolute;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: min(92vw, 42rem);
+    margin: auto;
+    padding: 0 20px;
+    pointer-events: none
+}
+
+.work-globe-center h1 {
+    font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: clamp(42px, 7.4vw, 108px);
+    line-height: .86;
+    letter-spacing: -.045em;
+    color: #111118;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box
+}
+
+.work-globe-center p {
+    margin: 18px auto 0;
+    max-width: 34ch;
+    color: var(--mute);
+    font-size: clamp(13px, 1.15vw, 17px);
+    line-height: 1.45
+}
+
+.work-globe-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 1100px
+}
+
+.work-globe-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(128px, 15vw, 216px);
+    translate: -50% -50%;
+    border-radius: 28px;
+    overflow: hidden;
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    background: #eceae3;
+    will-change: transform, opacity;
+    transform-origin: 50% 50%
+}
+
+.work-globe-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none
+}
+
+.work-globe-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    cursor: zoom-out
+}
+
+.work-globe-modal-inner {
+    max-width: min(860px, 92vw);
+    cursor: default
+}
+
+.work-globe-modal-inner p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #111118;
+    letter-spacing: .01em
+}
+
+.work-globe-modal-inner img {
+    display: block;
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+    border-radius: 18px
+}
+
+@media (min-width: 761px) and (max-width: 1199px) {
+    .work-globe-card {
+        width: clamp(128px, 14.5vw, 148px);
+        border-radius: 22px
+    }
+}
+
+@media (min-width: 1600px) {
+    .work-globe-hero {
+        min-height: 720px
+    }
+
+    .work-globe-card {
+        width: clamp(216px, 12.2vw, 336px);
+        border-radius: 34px
+    }
+
+    .work-globe-center h1 {
+        font-size: clamp(88px, 6.2vw, 132px)
+    }
+}
+
+@media (max-width: 760px),
+(max-height: 500px) and (orientation: landscape) {
+    .work-globe-hero {
+        min-height: 480px;
+        margin-bottom: 28px
+    }
+
+    .work-globe-center {
+        width: min(92vw, 25rem)
+    }
+
+    .work-globe-center::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(92vw, 22rem);
+        height: 15rem;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(rgba(250, 249, 245, 0.96) 0%, rgba(250, 249, 245, 0.82) 46%, rgba(250, 249, 245, 0) 76%);
+        filter: blur(4px);
+        pointer-events: none;
+        z-index: -1
+    }
+
+    .work-globe-center h1 {
+        font-size: clamp(40px, 13.8vw, 64px);
+        line-height: .84
+    }
+
+    .work-globe-center p {
+        width: min(82vw, 20rem);
+        margin-top: 14px;
+        font-size: 13px
+    }
+
+    .work-globe-card {
+        width: clamp(78px, 28.5vw, 118px);
+        border-radius: 12px
+    }
+}
+
+@media (min-width: 360px) and (max-width: 760px) {
+    .work-globe-card {
+        width: clamp(84px, 30vw, 126px)
+    }
+}
+
+@media (max-width: 359px) {
+    .work-globe-hero {
+        min-height: 460px
+    }
+
+    .work-globe-center h1 {
+        font-size: clamp(34px, 13.2vw, 46px)
+    }
+
+    .work-globe-card {
+        width: clamp(70px, 26vw, 92px);
+        border-radius: 10px
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .work-globe-center h1 {
+        font-size: clamp(32px, 12vh, 48px)
+    }
+
+    .work-globe-card {
+        width: clamp(64px, 22vh, 92px)
+    }
 }
 
 .folio button {
@@ -3370,7 +3671,403 @@ footer nav a:hover {
         text-align: center;
         padding: 11px 4px
     }
+}
 
+/* Full-site responsive: 320px through 2560px */
+@media (max-width: 1100px) {
+    .wrap {
+        padding: 0 22px
+    }
 
+    .hero {
+        padding-left: 22px;
+        padding-right: 22px
+    }
+}
 
+@media (max-width: 900px) {
+    .wrap {
+        padding: 0 20px
+    }
+
+    .hero {
+        padding-left: 20px;
+        padding-right: 20px
+    }
+
+    .page-hero {
+        padding: 48px 0 10px
+    }
+
+    .page-hero h1,
+    .case-detail-hero h1,
+    .about-page-hero h1 {
+        max-width: 18ch
+    }
+
+    .why-stage {
+        max-width: 280px
+    }
+
+    .svc-card small,
+    .svc-card h3,
+    .svc-card p,
+    .svc-more {
+        margin-left: 18px;
+        margin-right: 18px
+    }
+
+    footer nav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 0
+    }
+}
+
+@media (max-width: 760px) {
+    .wrap {
+        padding: 0 16px
+    }
+
+    .hero {
+        padding: 8px 16px 0
+    }
+
+    .hero .txt {
+        margin-top: 22px;
+        padding-bottom: 40px
+    }
+
+    .hero h1 {
+        font-size: clamp(15px, 4.6vw, 22px);
+        letter-spacing: .04em;
+        white-space: normal
+    }
+
+    .logo img {
+        height: 46px
+    }
+
+    nav {
+        height: 70px
+    }
+
+    nav ul {
+        top: 70px;
+        height: calc(100dvh - 70px);
+        padding: 20px 16px
+    }
+
+    .work-globe-hero {
+        height: calc(100dvh - 70px - env(safe-area-inset-top, 0px))
+    }
+
+    section {
+        padding: 56px 0
+    }
+
+    .head {
+        margin-bottom: 28px
+    }
+
+    .head h2 {
+        font-size: clamp(26px, 7.4vw, 36px)
+    }
+
+    .stats strong {
+        font-size: clamp(34px, 10vw, 46px)
+    }
+
+    .stats span {
+        font-size: 14px
+    }
+
+    .clients-kicker {
+        font-size: 11px;
+        letter-spacing: .16em;
+        padding: 0 16px
+    }
+
+    .why {
+        gap: 28px
+    }
+
+    .why-stage {
+        max-width: min(100%, 260px)
+    }
+
+    .pill {
+        margin-top: 40px;
+        padding-top: 28px;
+        gap: 24px
+    }
+
+    .page-hero h1 {
+        font-size: clamp(30px, 8.6vw, 42px)
+    }
+
+    .cases .case-logo {
+        min-height: 140px;
+        padding: 12px
+    }
+
+    .cases img {
+        height: 120px
+    }
+
+    .cases h3 {
+        font-size: 22px
+    }
+
+    .svc-card h3 {
+        font-size: 22px
+    }
+
+    .svc-intro .im {
+        min-height: 0
+    }
+
+    .case-detail-hero .case-logo {
+        min-height: 160px;
+        padding: 18px
+    }
+
+    .edit-wrap {
+        width: 92%
+    }
+
+    .enquiry {
+        padding: 12px
+    }
+
+    footer {
+        padding: 28px 0
+    }
+
+    footer .foot-logo {
+        height: 44px
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: clamp(15px, 4.8vw, 18px)
+    }
+
+    .acts .btn {
+        min-height: 44px
+    }
+
+    .enquiry-card,
+    .enquiry-card.contact-square {
+        width: 100%;
+        max-height: calc(100dvh - 24px);
+        padding: 24px 18px
+    }
+
+    .contact-square .contact-form h2 {
+        font-size: 22px
+    }
+
+    .contact-square .contact-foot {
+        flex-wrap: wrap
+    }
+}
+
+@media (max-width: 359px) {
+    .wrap {
+        padding: 0 14px
+    }
+
+    .hero {
+        padding-left: 14px;
+        padding-right: 14px
+    }
+
+    .hero h1 {
+        font-size: 14px;
+        letter-spacing: .03em
+    }
+
+    .page-hero h1 {
+        font-size: 28px
+    }
+
+    .head h2 {
+        font-size: 24px
+    }
+
+    .stats strong {
+        font-size: 32px
+    }
+
+    .clients-card {
+        width: 148px;
+        height: 78px
+    }
+}
+
+@media (max-height: 700px) {
+    .enquiry-card.contact-square {
+        aspect-ratio: auto;
+        max-height: calc(100dvh - 24px);
+        overflow: auto
+    }
+}
+
+@media (min-width: 1600px) {
+
+    .wrap,
+    .hero {
+        max-width: min(92vw, 1680px)
+    }
+
+    .hero .art {
+        width: min(100%, 1420px)
+    }
+
+    .hero h1 {
+        font-size: clamp(36px, 2.4vw, 52px)
+    }
+
+    .hero .txt {
+        max-width: 980px;
+        margin-top: 40px;
+        padding-bottom: 80px
+    }
+
+    body {
+        font-size: 18px
+    }
+
+    .head {
+        max-width: 820px;
+        margin-bottom: 56px
+    }
+
+    .head h2 {
+        font-size: clamp(42px, 3.1vw, 64px)
+    }
+
+    .page-hero {
+        padding: 88px 0 20px
+    }
+
+    .page-hero h1 {
+        font-size: clamp(52px, 4vw, 80px)
+    }
+
+    .about-hero-art-wrap {
+        max-width: min(96vw, 1880px)
+    }
+
+    .about-hero-copy {
+        gap: 36px 72px;
+        padding-top: 52px
+    }
+
+    .why {
+        gap: 42px
+    }
+
+    .why-stage {
+        max-width: 380px
+    }
+
+    .clients-card {
+        width: 228px;
+        height: 108px
+    }
+
+    .clients-card img {
+        max-height: 66px
+    }
+
+    .home-services-stage {
+        --card-size: clamp(148px, 8.2cqw, 196px);
+        --card-height: clamp(214px, 12.4cqw, 286px)
+    }
+
+    .work-page .wrap {
+        max-width: min(92vw, 1760px)
+    }
+
+    .folio-inner {
+        max-width: 1760px
+    }
+
+    .look-layout {
+        max-width: 1760px
+    }
+
+    .edit-wrap {
+        max-width: 1680px
+    }
+
+    .svc-card h3 {
+        font-size: 26px
+    }
+
+    .cases h3 {
+        font-size: 26px
+    }
+}
+
+@media (min-width: 2200px) {
+
+    .wrap,
+    .hero {
+        max-width: min(90vw, 2040px)
+    }
+
+    .hero .art {
+        width: min(100%, 1720px)
+    }
+
+    .hero h1 {
+        font-size: clamp(44px, 2.2vw, 60px)
+    }
+
+    .about-hero-art-wrap {
+        max-width: min(94vw, 2160px)
+    }
+
+    .why-stage {
+        max-width: 440px
+    }
+
+    .clients-card {
+        width: 252px;
+        height: 118px;
+        padding: 12px 18px
+    }
+
+    .home-services-stage {
+        --card-size: clamp(176px, 7.6cqw, 228px);
+        --card-height: clamp(256px, 11.6cqw, 332px)
+    }
+
+    .work-page .wrap,
+    .folio-inner,
+    .look-layout,
+    .edit-wrap {
+        max-width: min(90vw, 2040px)
+    }
+
+    .work-globe-hero {
+        min-height: 860px
+    }
+
+    .svc-card .im {
+        aspect-ratio: 16/9
+    }
+
+    .cases .case-logo {
+        min-height: 220px
+    }
+
+    .cases img {
+        height: 180px
+    }
 }

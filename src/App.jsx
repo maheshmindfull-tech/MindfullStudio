@@ -56,7 +56,8 @@ export default function App() {
         return;
       }
       const r = darkSection.getBoundingClientRect();
-      setOverDark(r.top <= 10 && r.bottom > 78);
+      const headerH = document.querySelector("header")?.getBoundingClientRect().height || 78;
+      setOverDark(r.top <= 10 && r.bottom > headerH);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
