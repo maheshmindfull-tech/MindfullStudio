@@ -267,7 +267,7 @@
 
 .wk-page .sh i {
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: 24px;
   color: #a8874f;
@@ -443,7 +443,7 @@
 .wk-page .site span {
   display: inline-block;
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: 18px;
   color: #8a6c38;

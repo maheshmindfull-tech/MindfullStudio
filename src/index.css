@@ -380,7 +380,7 @@ section {
 
 .stats strong {
     display: block;
-    font: italic 500 clamp(36px, 4.6vw, 58px)/1 "Petrov Sans", "Trebuchet MS", sans-serif
+    font: 500 clamp(36px, 4.6vw, 58px)/1 "Petrov Sans", "Segoe UI", Arial, sans-serif
 }
 
 .stats span {
@@ -495,7 +495,7 @@ details:last-child {
 summary {
     list-style: none;
     cursor: pointer;
-    font: italic 500 clamp(22px, 2.4vw, 30px)/1.2 "Petrov Sans", sans-serif;
+    font: 500 clamp(22px, 2.4vw, 30px)/1.2 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     display: flex;
     justify-content: space-between;
     gap: 16px
@@ -2362,7 +2362,7 @@ footer nav a:hover,
                                             transform: translateX(-50%);
                                             margin: 0;
                                             font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-                                            font-style: italic;
+                                            font-style: normal;
                                             font-weight: 500;
                                             font-size: clamp(20px, 2.8cqw, 44px);
                                             letter-spacing: .01em;

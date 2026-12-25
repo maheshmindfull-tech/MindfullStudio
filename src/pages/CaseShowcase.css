@@ -103,7 +103,7 @@
 .cs-list .work i {
   display: block;
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: 28px;
   background: var(--g);
@@ -140,7 +140,7 @@
 .cs-list .work em {
   display: block;
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  font-style: italic;
+  font-style: normal;
   font-weight: 400;
   font-size: 18px;
   color: var(--mute);

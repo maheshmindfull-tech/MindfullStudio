@@ -1,0 +1,221 @@
+/* Consistent Petrov Sans font, no italic, Black & White text colors */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+a,
+span,
+small,
+strong,
+em,
+i,
+li,
+button,
+input,
+textarea,
+figcaption,
+b {
+  font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
+  font-style: normal !important;
+}
+
+/* Black text on light backgrounds */
+body,
+h1,
+h2,
+h3,
+.gt,
+.why h3,
+.pill h3,
+.head h2,
+.head p,
+.why p,
+.pill p,
+.page-hero h1,
+.page-hero p,
+.svc-page .svc-hero h1,
+.svc-page .svc-hero p,
+.svc-page .svc-hero nav a,
+.svc-page em,
+.svc-page .copy h2,
+.svc-page .copy p,
+.svc-page .copy li,
+.cs-list .top small,
+.cs-list .top h1,
+.cs-list .top p,
+.cs-list .work i,
+.cs-list .work small,
+.cs-list .work h2,
+.cs-list .work p,
+.cs-list .work em,
+.cs-list .work span,
+.cs-detail .ch small,
+.cs-detail .ch h2,
+.cs-detail .ch p,
+.cs-detail .mascot small,
+.cs-detail .mascot h2,
+.cs-detail .mascot p,
+.wk-page .sh i,
+.wk-page .sh h2,
+.wk-page .sh p,
+.wk-page .pj-head h3,
+.wk-page .pj-head small,
+.wk-page .site h3,
+.wk-page .site span,
+.wk-page .wk-cta h2,
+.wk-page .wk-cta a,
+.wk-page .wk-nav button,
+.wk-page .wk-nav button.on,
+nav ul a {
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #000000;
+}
+
+.cs-list .work span {
+  background: linear-gradient(#000000, #000000) left bottom / 40px 2px no-repeat;
+}
+
+.svc-page em,
+.cs-list .top h1,
+.cs-list .work i,
+.cs-list .work h2,
+.svc-page .svc-hero h1 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #000000;
+}
+
+/* White text on dark or gradient backgrounds */
+header.dark nav ul a,
+header.dark nav ul a:hover,
+header.dark nav ul a.on,
+header.over-hero:not(.s):not(.open) nav ul a,
+.home-services,
+.home-services h2,
+.home-services h3,
+.home-services p,
+.home-services span,
+footer,
+footer p,
+footer a,
+footer span,
+.btn,
+.svc-page .btn,
+.svc-page .svc-hero nav a:hover,
+.svc-page .svc-hero nav a:focus-visible,
+.svc-page .svc-cta,
+.svc-page .svc-cta h2,
+.cs-detail .hero,
+.cs-detail .hero h1,
+.cs-detail .hero p,
+.cs-detail .hero li,
+.cs-detail .back,
+.cs-detail .visit,
+.cs-detail .next,
+.cs-detail .next small,
+.cs-detail .next strong,
+.wk-page .wk-hero,
+.wk-page .wk-hero small,
+.wk-page .wk-hero h1,
+.wk-page .wk-hero p,
+.wk-page .dark .sh i,
+.wk-page .dark .sh h2,
+.wk-page .dark .sh p,
+.wk-page .dark figcaption b,
+.wk-page .dark figcaption span,
+.wk-page .wk-cta a:first-of-type,
+.wk-page .wk-cta a:hover,
+.wk-dialog-inner p,
+.wk-dialog-inner span {
+  color: #ffffff;
+}
+
+.btn.o,
+.svc-page .svc-cta .btn,
+.wk-dialog-inner button {
+  color: #000000;
+}
+
+/* Black & White Buttons Across All Pages */
+.btn,
+.svc-page .btn {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+}
+
+.btn:hover,
+.svc-page .btn:hover {
+  background: #1f1f1f;
+  color: #ffffff;
+}
+
+.btn.o {
+  background: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.btn.o:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.svc-page .svc-hero nav a:hover,
+.svc-page .svc-hero nav a:focus-visible {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.svc-page .svc-cta .btn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+}
+
+.svc-page .svc-cta .btn:hover {
+  background: #e9e9e9;
+  color: #000000;
+}
+
+.wk-page .wk-cta a {
+  background: transparent;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+.wk-page .wk-cta a:first-of-type {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.wk-page .wk-cta a:hover {
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
+}
+
+.home-services .btn {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.home-services .btn.o {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.wk-dialog-inner button {
+  background: #ffffff;
+  color: #000000;
+}
