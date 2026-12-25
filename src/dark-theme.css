@@ -1,0 +1,266 @@
+:root {
+  --ink: #f2f3f8;
+  --mute: #a4a8c0;
+  --marble: #11121e;
+  --line: rgba(255, 255, 255, 0.12);
+  color-scheme: dark;
+}
+
+body {
+  background: #07080f;
+  color: var(--ink);
+}
+
+/* Global Header & Navbar */
+header,
+header.s,
+header.open,
+header.over-hero.s {
+  background: rgba(7, 8, 15, 0.9);
+  backdrop-filter: blur(12px);
+  border-color: var(--line);
+}
+
+header.over-hero:not(.s):not(.open) {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+
+header .logo img {
+  filter: brightness(0) invert(1);
+}
+
+nav ul a {
+  color: rgba(242, 243, 248, 0.84);
+}
+
+nav ul a:hover,
+nav ul a.on {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.menu-btn span {
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  nav ul.open {
+    background: #07080f;
+  }
+}
+
+/* Global Surfaces, Cards, Buttons & Modals */
+.soft,
+.page-hero {
+  background: #0c0d18;
+}
+
+.card {
+  background: #11121e;
+  border-color: var(--line);
+}
+
+.card b {
+  color: var(--ink);
+}
+
+.btn.o {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn.o:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero .art {
+  mix-blend-mode: normal;
+  border-radius: 18px;
+}
+
+.clients-card {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.enquiry-card,
+.contact-square {
+  background: #11121e;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.enquiry-close {
+  color: #fff;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: #07080f;
+  color: #fff;
+  border-color: var(--line);
+}
+
+/* Services Page Dark Theme */
+.svc-page {
+  --ink: #f2f3f8;
+  background: #07080f;
+  color: #f2f3f8;
+}
+
+.svc-page .svc-hero {
+  background: radial-gradient(circle at 80% 35%, rgba(115, 8, 147, 0.28), transparent 55%),
+    radial-gradient(circle at 20% 20%, rgba(36, 96, 185, 0.22), transparent 50%),
+    #0a0b14;
+  color: #f2f3f8;
+  border-bottom-color: var(--line);
+}
+
+.svc-page .svc-hero::before {
+  display: none;
+}
+
+.svc-page .svc-hero p {
+  color: #b8bcd4;
+}
+
+.svc-page .svc-hero nav a {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f2f3f8;
+}
+
+.svc-page .svc-hero nav a:hover,
+.svc-page .svc-hero nav a:focus-visible {
+  background: var(--g);
+  color: #fff;
+  border-color: transparent;
+}
+
+.svc-page .ex {
+  border-bottom-color: var(--line);
+}
+
+.svc-page .copy h2,
+.svc-page .copy p,
+.svc-page .copy li {
+  color: #f2f3f8;
+}
+
+.svc-page .copy li {
+  border-bottom-color: var(--line);
+}
+
+/* Case Studies Index & Detail Dark Theme */
+.cs-list {
+  --ink: #f2f3f8;
+  --mute: #a4a8c0;
+  --marble: #11121e;
+  --line: rgba(255, 255, 255, 0.12);
+  background: #07080f;
+  color: #f2f3f8;
+}
+
+.cs-list .top {
+  background: radial-gradient(circle at 50% 0%, rgba(36, 96, 185, 0.22), transparent 60%),
+    #0a0b14;
+  border-bottom-color: var(--line);
+  padding: 104px 0 72px;
+}
+
+.cs-list .work {
+  border-bottom-color: var(--line);
+}
+
+.cs-list .work p,
+.cs-list .work span {
+  color: #f2f3f8;
+}
+
+.cs-detail {
+  background: #07080f;
+  color: #f2f3f8;
+}
+
+.cs-detail .ch p,
+.cs-detail .mascot p {
+  color: #d0d4e6;
+}
+
+.cs-detail .ch h2,
+.cs-detail .mascot h2,
+.cs-detail .ch small,
+.cs-detail .mascot small {
+  color: #fff;
+}
+
+.cs-detail .shot {
+  background: #11121e;
+}
+
+.cs-detail .paper {
+  background: #141624;
+  border-color: var(--line);
+}
+
+.cs-detail .mascot {
+  background: #11121e;
+}
+
+.cs-detail .mascot img {
+  mix-blend-mode: normal;
+  border-radius: 16px;
+}
+
+/* Work Page Dark Theme */
+.wk-page {
+  background: #07080f;
+  color: #f2f3f8;
+}
+
+.wk-page .wk-nav {
+  background: rgba(7, 8, 15, 0.92);
+  backdrop-filter: blur(10px);
+  border-block-color: var(--line);
+}
+
+.wk-page .wk-nav button {
+  color: #a4a8c0;
+}
+
+.wk-page .wk-nav button.on,
+.wk-page .wk-nav button:hover {
+  color: #fff;
+}
+
+.wk-page .sh p,
+.wk-page .pj-head small {
+  color: #a4a8c0;
+}
+
+.wk-page .dark {
+  background: #04050a;
+}
+
+.wk-page .wk-cta {
+  background: #11121e;
+  color: #f2f3f8;
+}
+
+.wk-page .wk-cta a {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.wk-page .wk-cta a:first-of-type {
+  background: #fff;
+  color: #07080f;
+}
+
+.wk-page .wk-cta a:hover {
+  background: #a8874f;
+  border-color: #a8874f;
+  color: #fff;
+}
