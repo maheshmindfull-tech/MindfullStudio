@@ -104,7 +104,7 @@ export default function CorporatePage({ onContact }) {
               <svg className="look-stamp" viewBox="0 0 120 120" aria-hidden="true">
                 <defs><path id="stamp-ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" /></defs>
                 <circle cx="60" cy="60" r="59" fill="#e3ff57"/>
-                <text fontSize="11" fontWeight="700" fontFamily="Arial">
+                <text fontSize="11" fontWeight="700" fontFamily="Petrov Sans, Segoe UI, Arial, sans-serif">
                   <textPath href="#stamp-ring" textLength="275">CUSTOM MADE &#10022; MINDFULL STUDIO &#10022; </textPath>
                 </text>
                 <g stroke="currentColor" strokeWidth="10">

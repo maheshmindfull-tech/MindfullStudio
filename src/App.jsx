@@ -132,69 +132,85 @@ export default function App() {
 
   let page = <HomePage marqueeItems={marqueeItems} onOpen={setLightbox} />;
   if (path === "/about") page = <AboutPage onContact={goContact} />;
-  else if (path === "/services") page = <ServicesPage />;
+  else if (path === "/services") page = <ServicesPage onContact={goContact} />;
   else if (service) {
     page = (
       <ServiceDetailPage service={service} onOpen={setLightbox} onContact={goContact} />
     );
-  } else if (path === "/case-studies") page = <CaseStudiesPage />;
+  } else if (path === "/case-studies") page = <CaseStudiesPage onContact={goContact} />;
   else if (caseStudy) {
-    page = <CaseStudyDetailPage study={caseStudy} onOpen={setLightbox} />;
-  } else if (path === "/work") page = <WorkPage workGroups={workGroups} />;
+    page = (
+      <CaseStudyDetailPage
+        study={caseStudy}
+        onOpen={setLightbox}
+        onContact={goContact}
+      />
+    );
+  } else if (path === "/work") page = <WorkPage onContact={goContact} />;
   else if (path === "/corporate") page = <CorporatePage onContact={goContact} />;
   else if (path !== "/") page = <NotFoundPage />;
 
+  const isWorkPage = path === "/work";
+  const heroOverlayDark = isWorkPage && !scrolled && !menuOpen;
+
   return (
     <>
-      <header
-        id="top"
-        className={[scrolled ? "s" : "", menuOpen ? "open" : "", overDark && !menuOpen ? "dark" : ""]
-          .filter(Boolean)
-          .join(" ")}
-      >
-        <div className="wrap">
-          <nav>
-            <AppLink className="logo" href="/" onClick={() => setMenuOpen(false)} aria-label="Mindfull home">
-              <img src="/images/mindfull-logo.png" alt="Mindfull — Design · Digital · Branding" />
-            </AppLink>
-            <ul className={menuOpen ? "open" : undefined}>
-              {NAV_LINKS.map(([label, href]) => (
-                <li key={href}>
-                  <AppLink
-                    href={href}
-                    className={isNavActive(path, href) ? "on" : undefined}
-                    onClick={() => setMenuOpen(false)}
+      {!caseStudy ? (
+        <header
+          id="top"
+          className={[
+            scrolled ? "s" : "",
+            menuOpen ? "open" : "",
+            isWorkPage ? "over-hero" : "",
+            (overDark || heroOverlayDark) && !menuOpen ? "dark" : "",
+          ]
+            .filter(Boolean)
+            .join(" ")}
+        >
+          <div className="wrap">
+            <nav>
+              <AppLink className="logo" href="/" onClick={() => setMenuOpen(false)} aria-label="Mindfull home">
+                <img src="/images/mindfull-logo.png" alt="Mindfull — Design · Digital · Branding" />
+              </AppLink>
+              <ul className={menuOpen ? "open" : undefined}>
+                {NAV_LINKS.map(([label, href]) => (
+                  <li key={href}>
+                    <AppLink
+                      href={href}
+                      className={isNavActive(path, href) ? "on" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {label}
+                    </AppLink>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="#contact"
+                    className={contactOpen ? "on" : undefined}
+                    onClick={goContact}
                   >
-                    {label}
-                  </AppLink>
+                    Contact Us
+                  </a>
                 </li>
-              ))}
-              <li>
-                <a
-                  href="#contact"
-                  className={contactOpen ? "on" : undefined}
-                  onClick={goContact}
+              </ul>
+              <div className="nav-end">
+                <button
+                  className={`menu-btn${menuOpen ? " on" : ""}`}
+                  type="button"
+                  aria-label={menuOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={menuOpen}
+                  onClick={() => setMenuOpen((open) => !open)}
                 >
-                  Contact Us
-                </a>
-              </li>
-            </ul>
-            <div className="nav-end">
-              <button
-                className={`menu-btn${menuOpen ? " on" : ""}`}
-                type="button"
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={menuOpen}
-                onClick={() => setMenuOpen((open) => !open)}
-              >
-                <span></span>
-                <span></span>
-                <span></span>
-              </button>
-            </div>
-          </nav>
-        </div>
-      </header>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </button>
+              </div>
+            </nav>
+          </div>
+        </header>
+      ) : null}
 
       <main>{page}</main>
 

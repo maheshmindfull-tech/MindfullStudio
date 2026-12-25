@@ -15,7 +15,14 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px))
+    scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
+    scrollbar-width: none;
+    -ms-overflow-style: none
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none
 }
 
 * {
@@ -26,7 +33,9 @@ body {
     margin: 0;
     background: #fff;
     color: var(--ink);
-    font: 300 17px/1.7 "Petrov Sans", "Segoe UI", Arial, sans-serif
+    font: 300 17px/1.7 "Petrov Sans", "Segoe UI", Arial, sans-serif;
+    scrollbar-width: none;
+    -ms-overflow-style: none
 }
 
 img {
@@ -87,6 +96,17 @@ header {
 
 header.open {
     background: #fff;
+    border-color: var(--line)
+}
+
+header.over-hero {
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) 0 auto
+}
+
+header.over-hero.s {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
     border-color: var(--line)
 }
 
@@ -973,7 +993,7 @@ footer nav a:hover,
 .look-controls,
 .look-photo span,
 .look-strip {
-    font: 600 12px/1.3 "Courier New", monospace;
+    font: 600 12px/1.3 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     text-transform: uppercase;
     letter-spacing: 1.5px
 }
@@ -991,7 +1011,7 @@ footer nav a:hover,
 }
 
 .look-intro h1 {
-    font: 700 min(9vw, 134px)/.91 Arial, sans-serif;
+    font: 700 min(9vw, 134px)/.91 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     letter-spacing: -.065em;
     margin: 5% 0 9% -.055em
 }
@@ -1107,7 +1127,7 @@ footer nav a:hover,
 }
 
 .look-photo b {
-    font: 22px Arial
+    font: 22px "Petrov Sans", "Segoe UI", Arial, sans-serif
 }
 
 .pos-0 {
@@ -1153,7 +1173,7 @@ footer nav a:hover,
     height: 42px;
     border: 1px solid;
     border-radius: 50%;
-    font: 22px Arial
+    font: 22px "Petrov Sans", "Segoe UI", Arial, sans-serif
 }
 
 .look-sr {
@@ -1270,7 +1290,7 @@ footer nav a:hover,
 
 .edit-heading h2,
 .process-art h2 {
-    font: 700 clamp(38px, 5.6vw, 88px)/.98 Arial, sans-serif;
+    font: 700 clamp(38px, 5.6vw, 88px)/.98 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     letter-spacing: -.075em
 }
 
@@ -1345,7 +1365,7 @@ footer nav a:hover,
 .edit-tools>span,
 .edit-copy small,
 .corp-why small {
-    font: 600 12px/1.4 "Courier New", monospace;
+    font: 600 12px/1.4 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap
@@ -1407,7 +1427,7 @@ footer nav a:hover,
 }
 
 .edit-copy h3 {
-    font: 700 clamp(20px, 1.55vw, 24px)/1.15 Arial, sans-serif;
+    font: 700 clamp(20px, 1.55vw, 24px)/1.15 "Petrov Sans", "Segoe UI", Arial, sans-serif;
     letter-spacing: -.045em;
     margin: 6px 0 8px
 }
@@ -1569,7 +1589,7 @@ footer nav a:hover,
 
 .edit-steps span {
     text-align: center;
-    font: 28px Arial
+    font: 28px "Petrov Sans", "Segoe UI", Arial, sans-serif
 }
 
 .edit-steps p {
@@ -2050,2083 +2070,2233 @@ footer nav a:hover,
     color: var(--indigo)
 }
 
-.sv {
+.svc-section {
+    padding: 24px 0 96px
+}
+
+.svc-creative {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 26px
+    grid-template-columns: minmax(0, 1fr);
+    gap: 52px
 }
 
-.svc-card {
-    grid-column: span 2;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    padding: 0 0 22px;
-    color: inherit;
-    min-height: 100%
-}
-
-.svc-card .im {
-    position: relative;
-    aspect-ratio: 16/10;
-    overflow: hidden;
-    background: var(--g)
-}
-
-.svc-card .im img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s
-}
-
-.svc-card:hover .im img {
-    transform: scale(1.04)
-}
-
-.svc-card small {
-    display: block;
-    margin: 18px 24px 0;
-    color: var(--indigo);
-    letter-spacing: 1.6px;
-    font-size: 12px
-}
-
-.svc-card h3 {
-    font-size: 24px;
-    margin: 8px 24px 0
-}
-
-.svc-card p {
-    margin: 10px 24px 0;
-    color: var(--mute);
-    font-size: 16px
-}
-
-.svc-more {
-    margin: 16px 24px 0;
-    color: var(--indigo);
-    font-size: 14px;
-    letter-spacing: 1px
-}
-
-.svc-card:hover .svc-more {
-    color: var(--purple)
-}
-
-.home-more {
-    margin-top: 34px;
-    text-align: center
-}
-
-.home-collab img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    margin: 0 auto
-}
-
-.work-page .wrap {
-    max-width: 1480px
-}
-
-.work-page .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    align-items: start;
-    columns: unset
-}
-
-.work-page .grid.g1 {
-    grid-template-columns: 1fr
-}
-
-.work-page .grid .card:last-child:nth-child(odd) {
-    grid-column: 1 / -1
-}
-
-.work-page .card {
-    margin: 0
-}
-
-.work-page .card b {
-    padding: 40px 20px 16px;
-    font-size: 16px
-}
-
-.home-work {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px
-}
-
-.home-work .card {
-    margin: 0
-}
-
-.home-work .card img {
-    width: 100%;
-    aspect-ratio: 380/182;
-    object-fit: cover;
-    object-position: center
-}
-
-.home-services {
-    position: relative;
-    height: 240vh;
-    background: #020308;
-    color: #fff;
-    padding: 0
-}
-
-.home-services-sticky {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    overflow: hidden;
-    background: #020308;
-    padding: 0
-}
-
-.home-services-stage {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-    width: max(100%, calc(100dvh * 2400 / 1169));
-    aspect-ratio: 2400 / 1169;
-    background: url(/images/services-planet.jpg) center / 100% 100% no-repeat;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
-    container-type: inline-size;
-    --orbit-r: 31.8cqw;
-    --card-size: clamp(100px, 9.8cqw, 164px);
-    --card-height: clamp(148px, 14.4cqw, 238px)
-}
-
-.planet-motto {
-    position: absolute;
-    left: 48.76%;
-    bottom: 18.5cqw;
-    transform: translateX(-50%);
-    margin: 0;
-    font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: clamp(20px, 2.8cqw, 44px);
-    letter-spacing: .01em;
-    line-height: 1.1;
-    text-align: center;
-    white-space: nowrap;
-    background: var(--g);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    pointer-events: none;
-    z-index: 2
-}
-
-.planet-orbit {
-    position: absolute;
-    left: 48.76%;
-    bottom: -2.27cqw;
-    width: 0;
-    height: 0
-}
-
-.planet-service {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: var(--card-size);
-    height: var(--card-height);
-    border-radius: 18px;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    display: block;
-    background: transparent;
-    opacity: var(--box-opacity, 0.16);
-    transform-origin: 0 0;
-    transform: rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--orbit-r))) translate(-50%, -100%);
-    will-change: transform, opacity;
-    text-decoration: none
-}
-
-.planet-service img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover
-}
-
-.home-services .home-more {
-    position: absolute;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    width: max-content;
-    padding: 0;
-    z-index: 5;
-    margin: 0
-}
-
-.home-services .btn.o {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.55);
-    background: rgba(5, 6, 15, 0.45);
-    white-space: nowrap
-}
-
-@media (max-width: 900px) {
-    .home-services-stage {
-        width: 150vw;
-        --orbit-r: 32.64cqw;
-        --card-size: clamp(78px, 12.5cqw, 128px);
-        --card-height: clamp(116px, 18.5cqw, 188px)
-    }
-}
-
-@media (max-width: 720px) {
-    .home-services {
-        height: 200vh
-    }
-
-    .home-services-stage {
-        width: 165vw;
-        --orbit-r: 32.64cqw;
-        --card-size: clamp(70px, 13.5cqw, 98px);
-        --card-height: clamp(104px, 20cqw, 144px)
-    }
-
-    .planet-motto {
-        font-size: clamp(14px, 3.2cqw, 22px)
-    }
-
-    .planet-orbit {
-        left: 48.76%;
-        bottom: -2.27cqw
-    }
-
-    .planet-service {
-        border-radius: 12px;
-        padding: 0
-    }
-
-    .home-services .home-more {
-        bottom: 12px
-    }
-
-    .home-services .btn.o {
-        padding: 8px 18px;
-        font-size: 12px;
-        letter-spacing: 1px
-    }
-}
-
-.svc-intro {
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
-    gap: 48px;
-    align-items: center
-}
-
-.svc-intro .im {
-    border-radius: 12px;
-    aspect-ratio: 16/11;
-    overflow: hidden;
-    background: var(--g);
-    position: relative;
-    min-height: 280px;
-    max-width: 100%
-}
-
-.svc-intro .im img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover
-}
-
-.svc-intro small,
-.svc-lists small,
-.svc-related .other-services h3 {
-    display: block;
-    color: var(--indigo);
-    letter-spacing: 2px;
-    font-size: 12px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-style: normal;
-    font-family: "Petrov Sans", sans-serif;
-    font-weight: 500
-}
-
-.svc-intro h2,
-.svc-lists h2 {
-    font-size: clamp(28px, 3vw, 42px);
-    margin-bottom: 14px
-}
-
-.svc-intro p,
-.svc-lists p {
-    color: var(--mute);
-    margin: 0
-}
-
-.svc-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px
-}
-
-.check-list {
-    list-style: none;
-    margin: 22px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 10px
-}
-
-.check-list li {
-    position: relative;
-    padding-left: 28px;
-    color: var(--ink)
-}
-
-.check-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: .55em;
-    width: 14px;
-    height: 8px;
-    border-left: 2px solid var(--indigo);
-    border-bottom: 2px solid var(--indigo);
-    transform: rotate(-45deg)
-}
-
-.need-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px
-}
-
-.need-list li {
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 14px;
-    align-items: start;
-    background: var(--marble);
-    border-radius: 14px;
-    padding: 18px
-}
-
-.need-list b {
-    color: var(--indigo);
-    letter-spacing: 1px
-}
-
-.process-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px
-}
-
-.process-grid article {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px
-}
-
-.process-grid b {
-    display: block;
-    color: var(--indigo);
-    margin-bottom: 12px;
-    letter-spacing: 1px
-}
-
-.process-grid h3 {
-    font-size: 22px;
-    margin-bottom: 10px
-}
-
-.process-grid p {
-    margin: 0;
-    color: var(--mute);
-    font-size: 15px
-}
-
-.svc-detail {
-    padding: 28px 0 36px
-}
-
-.svc-work {
-    padding: 0 0 80px
-}
-
-.svc-work-grid {
-    columns: 2;
-    column-gap: 18px
-}
-
-.svc-work-item {
-    display: block;
-    width: 100%;
-    margin: 0 0 18px;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    overflow: hidden;
-    background: var(--marble);
-    cursor: zoom-in;
-    break-inside: avoid
-}
-
-.svc-work-item img {
-    width: 100%;
-    transition: transform .6s
-}
-
-.svc-work-item:hover img {
-    transform: scale(1.03)
-}
-
-.not-found-actions {
+.svc-accordion {
     display: flex;
     gap: 12px;
-    flex-wrap: wrap;
-    padding-bottom: 40px
+    height: clamp(420px, 58vh, 540px)
 }
 
-.sv ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 18px 24px 0;
-    padding: 0
+.svc-panel {
+    position: relative;
+    flex: 0.7;
+    min-width: 64px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0b0d1e;
+    color: #fff;
+    transition: flex .65s cubic-bezier(.22, 1, .36, 1)
 }
 
-.sv li {
-    font-size: 14px;
-    padding: 5px 14px;
-    border-radius: 20px;
-    background: var(--marble);
-    color: var(--indigo)
+.svc-panel.on {
+    flex: 3.6
 }
 
-.chat {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    padding: 0 9%
-}
-
-.chat span {
-    align-self: flex-start;
-    background: #fff;
-    color: var(--ink);
-    padding: 9px 16px;
-    border-radius: 16px 16px 16px 4px;
-    font-size: 15px;
-    max-width: 78%;
-    animation: pop 8s infinite both
-}
-
-.chat span.r {
-    align-self: flex-end;
-    background: #d8f5e3;
-    border-radius: 16px 16px 4px 16px
-}
-
-.chat span:nth-child(2) {
-    animation-delay: .8s
-}
-
-.chat span:nth-child(3) {
-    animation-delay: 1.6s
-}
-
-.chat span:nth-child(4) {
-    animation-delay: 2.4s
-}
-
-@keyframes pop {
-    0% {
-        opacity: 0;
-        transform: translateY(10px)
-    }
-
-    8%,
-    85% {
-        opacity: 1;
-        transform: none
-    }
-
-    100% {
-        opacity: 0
-    }
-}
-
-.pl {
+.svc-panel img {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 64px;
-    height: 64px;
-    margin: -32px;
-    border-radius: 50%;
-    background: #ffffffe6
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.55) saturate(.85);
+    transform: scale(1.06);
+    transition: filter .55s ease, transform .75s cubic-bezier(.22, 1, .36, 1)
 }
 
-.pl::after {
+.svc-panel.on img {
+    filter: brightness(.88) saturate(1.05);
+    transform: scale(1)
+}
+
+.svc-panel::after {
     content: "";
     position: absolute;
-    left: 25px;
-    top: 19px;
-    border: 13px solid transparent;
-    border-left: 20px solid var(--purple)
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 6, 15, 0.25) 0%, rgba(5, 6, 15, 0.05) 45%, rgba(5, 6, 15, 0.88) 100%);
+    pointer-events: none
 }
 
-@media(max-width:900px) {
-
-    .why,
-    .pill {
-        grid-template-columns: 1fr
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-        gap: 22px 12px;
-        margin-bottom: 40px;
-        padding-bottom: 28px
-    }
-
-    .clients {
-        padding: 40px 0 48px
-    }
-
-    .clients-card {
-        width: 168px;
-        height: 86px;
-        padding: 8px 12px
-    }
-
-    .clients-card img {
-        max-height: 48px
-    }
-
-    .clients-card.dark img {
-        max-height: 68px
-    }
-
-    .sv {
-        grid-template-columns: 1fr 1fr
-    }
-
-    .svc-card {
-        grid-column: span 1
-    }
-
-    .svc-intro,
-    .svc-split,
-    .need-list,
-    .process-grid,
-    .home-work,
-    .case-detail-split {
-        grid-template-columns: 1fr
-    }
-
-    .svc-intro .im {
-        min-height: 0;
-        width: 100%
-    }
-
-    .svc-work-grid {
-        columns: 2
-    }
-
-    .foot-top {
-        grid-template-columns: 1fr;
-        gap: 24px
-    }
-
-    .foot-contact {
-        justify-items: start
-    }
-
-    .case-detail-hero {
-        padding: 40px 0 20px
-    }
+.svc-panel-num {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    z-index: 2;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .16em;
+    color: rgba(255, 255, 255, 0.8)
 }
 
-@media(max-width:560px) {
-
-    .sv,
-    .cases,
-    .home-work {
-        grid-template-columns: 1fr
-    }
-
-    .svc-work-grid {
-        columns: 1
-    }
+.svc-panel-rail {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    z-index: 2;
+    transform: translateX(-50%) rotate(-90deg);
+    transform-origin: center;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 1;
+    transition: opacity .25s ease
 }
 
-.logo {
-    animation: fl 6s ease-in-out infinite
-}
-
-@keyframes fl {
-    50% {
-        transform: translateY(-2px)
-    }
-}
-
-.rv {
+.svc-panel.on .svc-panel-rail {
     opacity: 0;
-    transform: translateY(28px);
-    transition: opacity .9s ease, transform .9s ease
+    pointer-events: none
 }
 
-.rv.in {
+.svc-panel-content {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 26px;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .35s ease .12s, transform .45s cubic-bezier(.22, 1, .36, 1) .12s
+}
+
+.svc-panel.on .svc-panel-content {
     opacity: 1;
     transform: none
 }
 
-.btn {
-    background-size: 200% 100%
-}
-
-.btn:hover {
-    background-position: 100% 0
-}
-
-:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px
-}
-
-.about-page-hero {
-    padding: 0 0 56px;
-    background: #fff
-}
-
-.about-hero-art-wrap {
-    max-width: 1440px;
-    margin: 0 auto;
-    background: #fff
-}
-
-.about-hero-art {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    object-position: center;
-    background: #fff
-}
-
-.about-hero-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-    gap: 28px 56px;
-    align-items: end;
-    padding-top: 42px
-}
-
-.about-page-hero h1 {
-    max-width: 16ch
-}
-
-.about-hero-aside p {
+.svc-panel-content h3 {
     margin: 0;
-    color: var(--mute);
-    max-width: 46ch
-}
-
-.about-hero-aside .acts {
-    margin-top: 22px
-}
-
-.about-story {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 48px
-}
-
-.about-story small,
-.about-cta small {
-    display: block;
-    color: var(--indigo);
-    letter-spacing: 2px;
-    font-size: 12px;
-    text-transform: uppercase;
-    margin-bottom: 12px
-}
-
-.about-story h2,
-.about-cta h2 {
-    font-size: clamp(28px, 3.4vw, 44px);
-    margin-bottom: 14px
-}
-
-.about-story p,
-.about-cta p {
-    color: var(--mute);
-    margin: 0;
-    max-width: 52ch
-}
-
-.about-collab img {
-    width: 100%;
-    height: auto;
-    border-radius: 6px;
-    margin: 0 auto
-}
-
-.about-services {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 18px;
-    align-items: stretch
-}
-
-.about-services a {
-    grid-column: span 2;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px;
-    min-height: 168px
-}
-
-.about-services small {
-    display: block;
-    color: var(--indigo);
-    letter-spacing: 1.6px;
-    font-size: 12px;
-    margin-bottom: 8px
-}
-
-.about-services h3 {
-    font-size: 22px;
-    margin-bottom: 10px
-}
-
-.about-services p {
-    margin: 0;
-    color: var(--mute);
-    font-size: 15px
-}
-
-.about-services a:hover h3 {
-    color: var(--indigo)
-}
-
-.about-cta {
-    text-align: center
-}
-
-.about-cta p {
-    margin: 0 auto 28px
-}
-
-.about-contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 22px;
-    margin-top: 28px;
-    color: var(--mute);
-    font-size: 15px
-}
-
-.about-contact a:hover {
-    color: var(--indigo)
-}
-
-@media(max-width:900px) {
-
-    .about-story,
-    .about-services {
-        grid-template-columns: 1fr
-    }
-
-    .about-services a {
-        grid-column: auto
-    }
-
-    .about-page-hero {
-        padding: 0 0 36px
-    }
-
-    .about-hero-copy {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding-top: 28px
-    }
-
-    .about-page-hero h1 {
-        max-width: 16ch
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    * {
-        animation: none !important;
-        transition: none !important
-    }
-}
-
-/* Work gallery */
-.folio {
-    background: #faf9f5;
-    color: #16141e;
-    padding: 0
-}
-
-.folio-inner {
-    width: 89%;
-    max-width: 1460px;
-    margin: auto
-}
-
-.folio-title,
-.folio-tools,
-.folio-tools>div,
-.folio-end {
-    display: flex;
-    align-items: center;
-    justify-content: space-between
-}
-
-.folio-title {
-    padding: 5.4% 0 5%
-}
-
-.folio-title h1 {
-    font: 700 min(10.7vw, 175px)/1 "Petrov Sans", Arial, sans-serif;
-    letter-spacing: -.071em;
-    margin-left: -.05em
-}
-
-.folio-title h1 span {
-    display: inline-block;
-    position: relative;
-    color: #5033ec;
-    margin-left: .07em
-}
-
-.folio-title h1 svg {
-    position: absolute;
-    width: 123%;
-    left: -10%;
-    top: -9%;
-    fill: none;
-    stroke: #5033ec;
-    stroke-width: 4;
-    stroke-linecap: round;
-    pointer-events: none
-}
-
-.folio-eyes {
-    width: 15%;
-    margin-right: 1%
-}
-
-.folio-eyes .pupil {
-    transform: translate(var(--dx, -7px), var(--dy, 6px));
-    transition: transform .12s ease-out
-}
-
-.work-globe-hero {
-    position: relative;
-    width: 100%;
-    height: calc(100dvh - 78px - env(safe-area-inset-top, 0px));
-    min-height: 520px;
-    overflow: hidden;
-    background: #faf9f5;
-    margin-bottom: 42px;
-    cursor: grab;
-    touch-action: pan-y pinch-zoom;
-    transition: filter .35s ease
-}
-
-.work-globe-hero.zoomed {
-    filter: blur(10px)
-}
-
-.work-globe-hero:active {
-    cursor: grabbing
-}
-
-.work-globe-center {
-    position: absolute;
-    inset: 0;
-    z-index: 500;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    width: min(92vw, 42rem);
-    margin: auto;
-    padding: 0 20px;
-    pointer-events: none
-}
-
-.work-globe-center h1 {
-    font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
+    font-size: clamp(24px, 2.3vw, 34px);
+    font-weight: 400;
     font-style: normal;
-    font-weight: 500;
-    font-size: clamp(42px, 7.4vw, 108px);
-    line-height: .86;
-    letter-spacing: -.045em;
-    color: #111118;
     background: none;
     -webkit-background-clip: border-box;
-    background-clip: border-box
+    background-clip: border-box;
+    color: #fff
 }
 
-.work-globe-center p {
-    margin: 18px auto 0;
-    max-width: 34ch;
+.svc-panel-content p {
+    margin: 8px 0 14px;
+    max-width: 44ch;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 14.5px;
+    line-height: 1.5
+}
+
+.svc-panel-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    letter-spacing: .06em;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(5, 6, 15, 0.35);
+    backdrop-filter: blur(6px);
+    transition: background .25s ease, border-color .25s ease
+}
+
+.svc-panel:hover .svc-panel-cta {
+    background: var(--g);
+    border-color: transparent
+}
+
+.svc-index-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 28px
+}
+
+.svc-index-item {
+    display: block;
+    padding: 10px 0;
+    color: inherit;
+    opacity: .68;
+    transition: opacity .25s ease, transform .25s ease
+}
+
+.svc-index-item.on,
+.svc-index-item:hover {
+    opacity: 1;
+    transform: translateY(-2px)
+}
+
+.svc-index-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px
+}
+
+.svc-index-top span {
+    font-size: 12px;
+    letter-spacing: .14em;
+    color: var(--indigo)
+}
+
+.svc-index-top h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 400;
+    font-style: normal;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--ink)
+}
+
+.svc-index-item p {
+    margin: 6px 0 0 26px;
+    font-size: 14.5px;
     color: var(--mute);
-    font-size: clamp(13px, 1.15vw, 17px);
     line-height: 1.45
 }
 
-.work-globe-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    perspective: 1100px
-}
-
-.work-globe-card {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: clamp(128px, 15vw, 216px);
-    translate: -50% -50%;
-    border-radius: 28px;
-    overflow: hidden;
-    pointer-events: auto;
-    cursor: pointer;
-    padding: 0;
-    border: 0;
-    background: #eceae3;
-    will-change: transform, opacity;
-    transform-origin: 50% 50%
-}
-
-.work-globe-card img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    pointer-events: none;
-    user-select: none
-}
-
-.work-globe-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 95;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(12px);
-    display: grid;
-    place-items: center;
-    padding: 28px;
-    cursor: zoom-out
-}
-
-.work-globe-modal-inner {
-    max-width: min(860px, 92vw);
-    cursor: default
-}
-
-.work-globe-modal-inner p {
-    margin: 0 0 12px;
-    font-size: 14px;
-    color: #111118;
-    letter-spacing: .01em
-}
-
-.work-globe-modal-inner img {
-    display: block;
-    width: 100%;
-    max-height: 76vh;
-    object-fit: contain;
-    border-radius: 18px
-}
-
-@media (min-width: 761px) and (max-width: 1199px) {
-    .work-globe-card {
-        width: clamp(128px, 14.5vw, 148px);
-        border-radius: 22px
-    }
-}
-
-@media (min-width: 1600px) {
-    .work-globe-hero {
-        min-height: 720px
-    }
-
-    .work-globe-card {
-        width: clamp(216px, 12.2vw, 336px);
-        border-radius: 34px
-    }
-
-    .work-globe-center h1 {
-        font-size: clamp(88px, 6.2vw, 132px)
-    }
-}
-
-@media (max-width: 760px),
-(max-height: 500px) and (orientation: landscape) {
-    .work-globe-hero {
-        min-height: 480px;
-        margin-bottom: 28px
-    }
-
-    .work-globe-center {
-        width: min(92vw, 25rem)
-    }
-
-    .work-globe-center::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: min(92vw, 22rem);
-        height: 15rem;
-        transform: translate(-50%, -50%);
-        background: radial-gradient(rgba(250, 249, 245, 0.96) 0%, rgba(250, 249, 245, 0.82) 46%, rgba(250, 249, 245, 0) 76%);
-        filter: blur(4px);
-        pointer-events: none;
-        z-index: -1
-    }
-
-    .work-globe-center h1 {
-        font-size: clamp(40px, 13.8vw, 64px);
-        line-height: .84
-    }
-
-    .work-globe-center p {
-        width: min(82vw, 20rem);
-        margin-top: 14px;
-        font-size: 13px
-    }
-
-    .work-globe-card {
-        width: clamp(78px, 28.5vw, 118px);
-        border-radius: 12px
-    }
-}
-
-@media (min-width: 360px) and (max-width: 760px) {
-    .work-globe-card {
-        width: clamp(84px, 30vw, 126px)
-    }
-}
-
-@media (max-width: 359px) {
-    .work-globe-hero {
-        min-height: 460px
-    }
-
-    .work-globe-center h1 {
-        font-size: clamp(34px, 13.2vw, 46px)
-    }
-
-    .work-globe-card {
-        width: clamp(70px, 26vw, 92px);
-        border-radius: 10px
-    }
-}
-
-@media (max-height: 500px) and (orientation: landscape) {
-    .work-globe-center h1 {
-        font-size: clamp(32px, 12vh, 48px)
-    }
-
-    .work-globe-card {
-        width: clamp(64px, 22vh, 92px)
-    }
-}
-
-.folio button {
-    cursor: pointer;
-    background: none;
-    color: inherit;
-    border: none;
-    padding: 0;
-    text-align: left;
-    font: inherit
-}
-
-.folio-tools {
-    margin-bottom: 26px;
-    gap: 16px;
-    flex-wrap: wrap
-}
-
-.folio-tools>div {
-    gap: 8px;
-    flex-wrap: wrap;
-    justify-content: flex-start
-}
-
-.folio-tools button {
-    font: 500 15px "Petrov Sans", sans-serif;
-    border-radius: 40px;
-    border: 1px solid #cecdc8;
-    padding: 10px 21px
-}
-
-.folio-tools button:hover {
-    border-color: #16141e
-}
-
-.folio-tools button[aria-pressed=true] {
-    background: #16141e;
-    color: white;
-    border-color: #16141e
-}
-
-.project-wall {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: min(33vw, 540px);
-    overflow: hidden;
-    border-radius: 18px
-}
-
-.project-deck {
-    grid-column: span 6;
-    min-width: 0
-}
-
-.project-deck:is(:nth-child(6n+1), :nth-child(6n+4)) {
-    grid-column: span 7
-}
-
-.project-deck:is(:nth-child(6n+2), :nth-child(6n+3)) {
-    grid-column: span 5
-}
-
-.project-wall:has(>:last-child:nth-child(odd)) .project-deck:nth-last-child(-n+3) {
-    grid-column: span 4
-}
-
-.project-deck {
-    --ground: #87b363;
-    --glow: #e3f5bc
-}
-
-.project-deck[data-brand="tlwc"] {
-    --ground: #b86145;
-    --glow: #ffdab4
-}
-
-.project-deck[data-brand="pump-chew"] {
-    --ground: #ff83be;
-    --glow: #ffebb9
-}
-
-.project-deck[data-brand="financial-clinik"] {
-    --ground: #6f94c3;
-    --glow: #dbf6ff
-}
-
-.project-deck[data-brand="7-high-restaurant"] {
-    --ground: #90735f;
-    --glow: #f2d5a5
-}
-
-.project-deck[data-brand="devnik-ghana"] {
-    --ground: #34aaa2;
-    --glow: #bcffe3
-}
-
-.print-stage {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    height: 100%;
-    container-type: size;
-    background: radial-gradient(ellipse at 45% 37%, var(--glow), var(--ground) 89%);
-    display: grid;
-    place-items: center
-}
-
-.print-stack {
-    width: 100%;
-    height: 100%;
-    display: grid;
-    place-items: center;
-    position: absolute;
-    pointer-events: none
-}
-
-.folio-print {
-    grid-area: 1/1;
-    aspect-ratio: var(--ratio);
-    width: min(81%, calc(78cqh * var(--ratio)));
-    background: white;
-    border: clamp(3px, .41vw, 7px) solid white
-}
-
-.folio-print img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain
-}
-
-.folio-print {
-    opacity: 0
-}
-
-.folio-print[data-depth="0"] {
-    z-index: 3;
-    opacity: 1
-}
-
-.print-orbit {
-    position: absolute;
-    pointer-events: none
-}
-
-/* Organic Fork - loose photographic prints */
-[data-brand="the-organic-fork"] .print-orbit {
-    width: 118%;
-    height: 56%;
-    border: 1px solid #fff8;
-    border-radius: 50%;
-    transform: rotate(-26deg)
-}
-
-[data-brand="the-organic-fork"] .print-orbit:before {
-    content: "";
-    position: absolute;
-    inset: 7px -6px;
-    border: 1px solid #fff5;
-    border-radius: 50%;
-    transform: rotate(-5deg)
-}
-
-[data-brand="the-organic-fork"] [data-depth="0"] {
-    transform: rotate(-3deg)
-}
-
-[data-brand="the-organic-fork"] [data-depth="1"] {
-    opacity: 1;
-    z-index: 2;
-    transform: translate(8%, -1%) rotate(10deg) scale(.94)
-}
-
-[data-brand="the-organic-fork"] [data-depth="2"] {
-    opacity: 1;
-    transform: translate(-9%, 2%) rotate(-13deg) scale(.88)
-}
-
-[data-brand="the-organic-fork"] [data-depth="3"] {
-    z-index: 4;
-    transform: translate(-23%, 7%) rotate(-12deg)
-}
-
-/* TLWC - rose-gold arches and a slow dissolve */
-[data-brand="tlwc"] .print-orbit {
-    width: 64%;
-    height: 125%;
-    top: 6%;
-    border: 2px solid #ffe1b7;
-    border-radius: 50% 50% 0 0
-}
-
-[data-brand="tlwc"] .folio-print {
-    border: 1px solid #ffdbab
-}
-
-/* Pump Chew - comic sunburst */
-[data-brand="pump-chew"] .print-orbit {
-    width: 155%;
-    aspect-ratio: 1;
-    background: repeating-conic-gradient(#ff3b9100 0 9deg, #fffb9077 9deg 15deg);
-    border-radius: 50%
-}
-
-[data-brand="pump-chew"] .folio-print {
-    transform: rotate(-5deg);
-    border: 3px solid #16141e
-}
-
-[data-brand="pump-chew"] [data-depth="1"] {
-    opacity: 1;
-    transform: rotate(12deg) scale(.9);
-    z-index: 1
-}
-
-/* Financial Clinik - horizontal slide tray */
-[data-brand="financial-clinik"] .print-orbit {
-    inset: 0;
-    background: linear-gradient(#fff4 1px, transparent 1px), linear-gradient(90deg, #fff4 1px, transparent 1px);
-    background-size: 36px 36px
-}
-
-[data-brand="financial-clinik"] .folio-print {
-    border: 0;
-    border-radius: 6px;
-    overflow: hidden
-}
-
-[data-brand="financial-clinik"] [data-depth="1"] {
-    opacity: .68;
-    transform: translateX(57cqw) scale(.83)
-}
-
-[data-brand="financial-clinik"] [data-depth="3"] {
-    opacity: .68;
-    transform: translateX(-57cqw) scale(.83)
-}
-
-
-/* 7 High - hinged menu pages under a warm spotlight */
-[data-brand="7-high-restaurant"] .print-stage {
-    background: #251c19
-}
-
-[data-brand="7-high-restaurant"] .print-orbit {
-    width: 130%;
-    height: 145%;
-    background: radial-gradient(ellipse, #d7ab74 0, transparent 67%)
-}
-
-[data-brand="7-high-restaurant"] .print-stack {
-    perspective: 1000px
-}
-
-[data-brand="7-high-restaurant"] .folio-print {
-    transform-origin: left center;
-    border: 1px solid #d6ac72
-}
-
-/* Devnik Ghana - scan across a digital grid */
-[data-brand="devnik-ghana"] .print-stage {
-    background: radial-gradient(ellipse, #145c59, #041d26)
-}
-
-[data-brand="devnik-ghana"] .print-orbit {
-    inset: -22px;
-    background: radial-gradient(#71ffbf7a 1px, transparent 1.5px) 0 0/20px 20px
-}
-
-[data-brand="devnik-ghana"] .folio-print {
-    position: relative;
-    border: 1px solid #60ffcd
-}
-
-[data-brand="devnik-ghana"] [data-depth="0"]:after {
-    content: "";
-    position: absolute;
-    left: 0;
-    z-index: 4;
-    width: 100%;
-    height: 2px;
-    background: #89ffdd;
-    opacity: 0
-}
-
-.folio-end h2 {
-    font: 700 clamp(24px, 2.45vw, 42px)/1.07 "Petrov Sans", Arial, sans-serif;
-    letter-spacing: -.055em
-}
-
-@keyframes print-float {
-    from {
-        transform: translateY(-1.25%) rotate(-1deg)
-    }
-
-    to {
-        transform: translateY(1.25%) rotate(1deg)
-    }
-}
-
-@keyframes orbit-turn {
-    to {
-        transform: rotate(154deg)
-    }
-}
-
-@keyframes arch-glow {
-    to {
-        transform: scale(1.1);
-        opacity: .55
-    }
-}
-
-@keyframes salon-fade {
-    from {
-        opacity: 0;
-        transform: scale(1.04)
-    }
-}
-
-@keyframes burst-turn {
-    to {
-        transform: rotate(30deg)
-    }
-}
-
-@keyframes pump-pop {
-    from {
-        transform: rotate(12deg) scale(.9)
-    }
-
-    70% {
-        transform: rotate(-6deg) scale(1.015)
-    }
-}
-
-@keyframes ledger-drift {
-    to {
-        background-position: 36px 0
-    }
-}
-
-@keyframes dining-light {
-    from {
-        transform: translateX(-12%)
-    }
-
-    to {
-        transform: translateX(12%)
-    }
-}
-
-@keyframes menu-open {
-    from {
-        transform: rotateY(-55deg);
-        opacity: 0
-    }
-
-    to {
-        transform: rotateY(0)
-    }
-}
-
-@keyframes pixel-scan {
-    from {
-        clip-path: inset(0 0 100%)
-    }
-
-    to {
-        clip-path: inset(0)
-    }
-}
-
-@keyframes scan-line {
-    0% {
-        top: 0;
-        opacity: 0
-    }
-
-    20%,
-    80% {
-        opacity: .8
-    }
-
-    100% {
-        top: calc(100% - 2px);
-        opacity: 0
-    }
-}
-
-@media(prefers-reduced-motion:no-preference) {
-    .folio-print {
-        transition: opacity 1.15s ease-in-out
-    }
-
-    [data-brand="devnik-ghana"] [data-depth="3"] {
-        transition: opacity .4s 1.05s
-    }
-
-    [data-brand="pump-chew"] [data-depth="3"] {
-        z-index: 4;
-        transform: translateY(-12%) rotate(-10deg);
-        transition: transform 1s ease-in-out, opacity .85s ease-in-out
-    }
-
-    [data-brand="financial-clinik"] [data-depth="2"] {
-        transform: translateX(104cqw) scale(.83)
-    }
-
-    [data-brand="the-organic-fork"] .print-stack {
-        animation: print-float 4.5s ease-in-out infinite alternate
-    }
-
-    [data-brand="the-organic-fork"] .print-orbit {
-        animation: orbit-turn 26s linear infinite
-    }
-
-    [data-brand="the-organic-fork"] .folio-print {
-        transition: transform 1.2s cubic-bezier(.4, 0, .2, 1), opacity .95s ease-in-out
-    }
-
-    [data-brand="tlwc"] .print-orbit {
-        animation: arch-glow 4s ease-in-out alternate infinite
-    }
-
-    [data-brand="tlwc"] .folio-print {
-        transition: opacity 1.1s
-    }
-
-    [data-brand="tlwc"] [data-depth="0"] {
-        animation: salon-fade 1.45s ease-in-out
-    }
-
-    [data-brand="pump-chew"] .print-orbit {
-        animation: burst-turn 9s linear infinite
-    }
-
-    [data-brand="pump-chew"] [data-depth="0"] {
-        animation: pump-pop 1.15s ease-in-out
-    }
-
-    [data-brand="financial-clinik"] .print-orbit {
-        animation: ledger-drift 5s linear infinite
-    }
-
-    [data-brand="financial-clinik"] .folio-print {
-        transition: transform 1.35s cubic-bezier(.45, 0, .2, 1), opacity 1s ease-in-out
-    }
-
-    [data-brand="7-high-restaurant"] .print-orbit {
-        animation: dining-light 4s ease-in-out infinite alternate
-    }
-
-    [data-brand="7-high-restaurant"] [data-depth="0"] {
-        animation: menu-open 1.45s cubic-bezier(.35, 0, .2, 1)
-    }
-
-    [data-brand="devnik-ghana"] [data-depth="0"] {
-        animation: pixel-scan 1.4s ease-in-out
-    }
-
-    [data-brand="devnik-ghana"] .print-stage[data-running="true"] [data-depth="0"]:after {
-        animation: scan-line 1.4s ease-in-out
-    }
-
-    .print-stage[data-running="false"] :is(.print-stack, .print-orbit) {
-        animation-play-state: paused
-    }
-}
-
-@media(max-width:760px) {
-    .project-wall {
-        display: flex;
-        flex-direction: column;
-        border-radius: 12px
-    }
-
-    .project-deck {
-        flex: none;
-        height: 68vw
-    }
-}
-
-.folio-end {
-    padding: 7% 0;
-    gap: 22px;
-    flex-wrap: wrap
-}
-
-.folio-end em {
-    color: #5033ec;
-    font-style: normal
-}
-
-.folio-end a {
-    background: #5033ec;
-    color: white;
-    font: 500 16px "Petrov Sans", sans-serif;
-    border-radius: 40px;
-    padding: 15px 26px
-}
-
-.folio-end a:hover {
-    background: #16141e
-}
-
-@media(max-width:800px) {
-    .folio-inner {
-        width: 91%
-    }
-
-    .folio-tools button {
-        padding: 10px 14px;
-        font-size: 14px
-    }
-}
-
-@media(max-width:650px) {
-    .folio-title {
-        padding: 36px 0 40px
-    }
-
-    .folio-title h1 {
-        font-size: 18vw;
-        line-height: .95
-    }
-
-    .folio-title h1 span {
-        display: block;
-        width: max-content;
-        margin: 4px 0 0 .12em
-    }
-
-    .folio-eyes {
-        width: 28%;
-        align-self: flex-end;
-        margin-bottom: 1%
-    }
-
-    .folio-tools {
-        margin-bottom: 20px
-    }
-
-    .folio-tools {
-        flex-wrap: nowrap;
-        gap: 8px
-    }
-
-    .folio-tools>div {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        flex: 1;
-        gap: 7px
-    }
-
-    .folio-tools button {
-        font-size: 14px;
-        text-align: center;
-        padding: 11px 4px
-    }
-}
-
-/* Full-site responsive: 320px through 2560px */
-@media (max-width: 1100px) {
-    .wrap {
-        padding: 0 22px
-    }
-
-    .hero {
-        padding-left: 22px;
-        padding-right: 22px
-    }
-}
-
-@media (max-width: 900px) {
-    .wrap {
-        padding: 0 20px
-    }
-
-    .hero {
-        padding-left: 20px;
-        padding-right: 20px
-    }
-
-    .page-hero {
-        padding: 48px 0 10px
-    }
-
-    .page-hero h1,
-    .case-detail-hero h1,
-    .about-page-hero h1 {
-        max-width: 18ch
-    }
-
-    .why-stage {
-        max-width: 280px
-    }
-
-    .svc-card small,
-    .svc-card h3,
-    .svc-card p,
-    .svc-more {
-        margin-left: 18px;
-        margin-right: 18px
-    }
-
-    footer nav a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 40px;
-        padding: 6px 0
-    }
-}
-
-@media (max-width: 760px) {
-    .wrap {
-        padding: 0 16px
-    }
-
-    .hero {
-        padding: 8px 16px 0
-    }
-
-    .hero .txt {
-        margin-top: 22px;
-        padding-bottom: 40px
-    }
-
-    .hero h1 {
-        font-size: clamp(15px, 4.6vw, 22px);
-        letter-spacing: .04em;
-        white-space: normal
-    }
-
-    .logo img {
-        height: 46px
-    }
-
-    nav {
-        height: 70px
-    }
-
-    nav ul {
-        top: 70px;
-        height: calc(100dvh - 70px);
-        padding: 20px 16px
-    }
-
-    .work-globe-hero {
-        height: calc(100dvh - 70px - env(safe-area-inset-top, 0px))
-    }
-
-    section {
-        padding: 56px 0
-    }
-
-    .head {
-        margin-bottom: 28px
-    }
-
-    .head h2 {
-        font-size: clamp(26px, 7.4vw, 36px)
-    }
-
-    .stats strong {
-        font-size: clamp(34px, 10vw, 46px)
-    }
-
-    .stats span {
-        font-size: 14px
-    }
-
-    .clients-kicker {
-        font-size: 11px;
-        letter-spacing: .16em;
-        padding: 0 16px
-    }
-
-    .why {
-        gap: 28px
-    }
-
-    .why-stage {
-        max-width: min(100%, 260px)
-    }
-
-    .pill {
-        margin-top: 40px;
-        padding-top: 28px;
-        gap: 24px
-    }
-
-    .page-hero h1 {
-        font-size: clamp(30px, 8.6vw, 42px)
-    }
-
-    .cases .case-logo {
-        min-height: 140px;
-        padding: 12px
-    }
-
-    .cases img {
-        height: 120px
-    }
-
-    .cases h3 {
-        font-size: 22px
-    }
-
-    .svc-card h3 {
-        font-size: 22px
-    }
-
-    .svc-intro .im {
-        min-height: 0
-    }
-
-    .case-detail-hero .case-logo {
-        min-height: 160px;
-        padding: 18px
-    }
-
-    .edit-wrap {
-        width: 92%
-    }
-
-    .enquiry {
-        padding: 12px
-    }
-
-    footer {
-        padding: 40px 0 24px
-    }
-
-    footer .foot-logo {
-        height: 42px
-    }
-
-    .foot-bottom {
-        margin-top: 28px;
-        padding-top: 18px
-    }
-}
-
-@media (max-width: 480px) {
-    .hero h1 {
-        font-size: clamp(15px, 4.8vw, 18px)
-    }
-
-    .acts .btn {
-        min-height: 44px
-    }
-
-    .enquiry-card,
-    .enquiry-card.contact-square {
-        width: 100%;
-        max-height: calc(100dvh - 24px);
-        padding: 24px 18px
-    }
-
-    .contact-square .contact-form h2 {
-        font-size: 22px
-    }
-
-    .contact-square .contact-foot {
-        flex-wrap: wrap
-    }
-}
-
-@media (max-width: 359px) {
-    .wrap {
-        padding: 0 14px
-    }
-
-    .hero {
-        padding-left: 14px;
-        padding-right: 14px
-    }
-
-    .hero h1 {
-        font-size: 14px;
-        letter-spacing: .03em
-    }
-
-    .page-hero h1 {
-        font-size: 28px
-    }
-
-    .head h2 {
-        font-size: 24px
-    }
-
-    .stats strong {
-        font-size: 32px
-    }
-
-    .clients-card {
-        width: 148px;
-        height: 78px
-    }
-}
-
-@media (max-height: 700px) {
-    .enquiry-card.contact-square {
-        aspect-ratio: auto;
-        max-height: calc(100dvh - 24px);
-        overflow: auto
-    }
-}
-
-@media (min-width: 1600px) {
-
-    .wrap,
-    .hero {
-        max-width: min(92vw, 1680px)
-    }
-
-    .hero .art {
-        width: min(100%, 1420px)
-    }
-
-    .hero h1 {
-        font-size: clamp(36px, 2.4vw, 52px)
-    }
-
-    .hero .txt {
-        max-width: 980px;
-        margin-top: 40px;
-        padding-bottom: 80px
-    }
-
-    body {
-        font-size: 18px
-    }
-
-    .head {
-        max-width: 820px;
-        margin-bottom: 56px
-    }
-
-    .head h2 {
-        font-size: clamp(42px, 3.1vw, 64px)
-    }
-
-    .page-hero {
-        padding: 88px 0 20px
-    }
-
-    .page-hero h1 {
-        font-size: clamp(52px, 4vw, 80px)
-    }
-
-    .about-hero-art-wrap {
-        max-width: min(96vw, 1880px)
-    }
-
-    .about-hero-copy {
-        gap: 36px 72px;
-        padding-top: 52px
-    }
-
-    .why {
-        gap: 42px
-    }
-
-    .why-stage {
-        max-width: 380px
-    }
-
-    .clients-card {
-        width: 228px;
-        height: 108px
-    }
-
-    .clients-card img {
-        max-height: 66px
-    }
-
-    .home-services-stage {
-        --card-size: clamp(148px, 8.2cqw, 196px);
-        --card-height: clamp(214px, 12.4cqw, 286px)
-    }
-
-    .work-page .wrap {
-        max-width: min(92vw, 1760px)
-    }
-
-    .folio-inner {
-        max-width: 1760px
-    }
-
-    .look-layout {
-        max-width: 1760px
-    }
-
-    .edit-wrap {
-        max-width: 1680px
-    }
-
-    .svc-card h3 {
-        font-size: 26px
-    }
-
-    .cases h3 {
-        font-size: 26px
-    }
-}
-
-@media (min-width: 2200px) {
-
-    .wrap,
-    .hero {
-        max-width: min(90vw, 2040px)
-    }
-
-    .hero .art {
-        width: min(100%, 1720px)
-    }
-
-    .hero h1 {
-        font-size: clamp(44px, 2.2vw, 60px)
-    }
-
-    .about-hero-art-wrap {
-        max-width: min(94vw, 2160px)
-    }
-
-    .why-stage {
-        max-width: 440px
-    }
-
-    .clients-card {
-        width: 252px;
-        height: 118px;
-        padding: 12px 18px
-    }
-
-    .home-services-stage {
-        --card-size: clamp(176px, 7.6cqw, 228px);
-        --card-height: clamp(256px, 11.6cqw, 332px)
-    }
-
-    .work-page .wrap,
-    .folio-inner,
-    .look-layout,
-    .edit-wrap {
-        max-width: min(90vw, 2040px)
-    }
-
-    .work-globe-hero {
-        min-height: 860px
-    }
-
-    .svc-card .im {
-        aspect-ratio: 16/9
-    }
-
-    .cases .case-logo {
-        min-height: 220px
-    }
-
-    .cases img {
-        height: 180px
-    }
-}
+                                        .home-more {
+                                            margin-top: 34px;
+                                            text-align: center
+                                        }
+
+                                        .home-collab img {
+                                            width: 100%;
+                                            height: auto;
+                                            border-radius: 6px;
+                                            margin: 0 auto
+                                        }
+
+                                        .work-page .wrap {
+                                            max-width: 1480px
+                                        }
+
+                                        .work-page .grid {
+                                            display: grid;
+                                            grid-template-columns: 1fr 1fr;
+                                            gap: 28px;
+                                            align-items: start;
+                                            columns: unset
+                                        }
+
+                                        .work-page .grid.g1 {
+                                            grid-template-columns: 1fr
+                                        }
+
+                                        .work-page .grid .card:last-child:nth-child(odd) {
+                                            grid-column: 1 / -1
+                                        }
+
+                                        .work-page .card {
+                                            margin: 0
+                                        }
+
+                                        .work-page .card b {
+                                            padding: 40px 20px 16px;
+                                            font-size: 16px
+                                        }
+
+                                        .home-work {
+                                            display: grid;
+                                            grid-template-columns: repeat(3, 1fr);
+                                            gap: 22px
+                                        }
+
+                                        .home-work .card {
+                                            margin: 0
+                                        }
+
+                                        .home-work .card img {
+                                            width: 100%;
+                                            aspect-ratio: 380/182;
+                                            object-fit: cover;
+                                            object-position: center
+                                        }
+
+                                        .home-services {
+                                            position: relative;
+                                            height: 240vh;
+                                            background: #020308;
+                                            color: #fff;
+                                            padding: 0
+                                        }
+
+                                        .home-services-sticky {
+                                            position: sticky;
+                                            top: 0;
+                                            height: 100dvh;
+                                            overflow: hidden;
+                                            background: #020308;
+                                            padding: 0
+                                        }
+
+                                        .home-services-stage {
+                                            position: absolute;
+                                            left: 50%;
+                                            bottom: 0;
+                                            transform: translateX(-50%);
+                                            width: max(100%, calc(100dvh * 2400 / 1169));
+                                            aspect-ratio: 2400 / 1169;
+                                            background: url(/images/services-planet.jpg) center / 100% 100% no-repeat;
+                                            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+                                            mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+                                            container-type: inline-size;
+                                            --orbit-r: 31.8cqw;
+                                            --card-size: clamp(100px, 9.8cqw, 164px);
+                                            --card-height: clamp(148px, 14.4cqw, 238px)
+                                        }
+
+                                        .planet-motto {
+                                            position: absolute;
+                                            left: 48.76%;
+                                            bottom: 18.5cqw;
+                                            transform: translateX(-50%);
+                                            margin: 0;
+                                            font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
+                                            font-style: italic;
+                                            font-weight: 500;
+                                            font-size: clamp(20px, 2.8cqw, 44px);
+                                            letter-spacing: .01em;
+                                            line-height: 1.1;
+                                            text-align: center;
+                                            white-space: nowrap;
+                                            background: var(--g);
+                                            -webkit-background-clip: text;
+                                            background-clip: text;
+                                            color: transparent;
+                                            pointer-events: none;
+                                            z-index: 2
+                                        }
+
+                                        .planet-orbit {
+                                            position: absolute;
+                                            left: 48.76%;
+                                            bottom: -2.27cqw;
+                                            width: 0;
+                                            height: 0
+                                        }
+
+                                        .planet-service {
+                                            position: absolute;
+                                            left: 0;
+                                            top: 0;
+                                            width: var(--card-size);
+                                            height: var(--card-height);
+                                            border-radius: 18px;
+                                            padding: 0;
+                                            border: 0;
+                                            overflow: hidden;
+                                            display: block;
+                                            background: transparent;
+                                            opacity: var(--box-opacity, 0.16);
+                                            transform-origin: 0 0;
+                                            transform: rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--orbit-r))) translate(-50%, -100%);
+                                            will-change: transform, opacity;
+                                            text-decoration: none
+                                        }
+
+                                        .planet-service img {
+                                            display: block;
+                                            width: 100%;
+                                            height: 100%;
+                                            object-fit: cover
+                                        }
+
+                                        .home-services .home-more {
+                                            position: absolute;
+                                            left: 50%;
+                                            bottom: 20px;
+                                            transform: translateX(-50%);
+                                            width: max-content;
+                                            padding: 0;
+                                            z-index: 5;
+                                            margin: 0
+                                        }
+
+                                        .home-services .btn.o {
+                                            color: #fff;
+                                            border-color: rgba(255, 255, 255, 0.55);
+                                            background: rgba(5, 6, 15, 0.45);
+                                            white-space: nowrap
+                                        }
+
+                                        @media (max-width: 900px) {
+                                            .home-services-stage {
+                                                width: 150vw;
+                                                --orbit-r: 32.64cqw;
+                                                --card-size: clamp(78px, 12.5cqw, 128px);
+                                                --card-height: clamp(116px, 18.5cqw, 188px)
+                                            }
+                                        }
+
+                                        @media (max-width: 720px) {
+                                            .home-services {
+                                                height: 200vh
+                                            }
+
+                                            .home-services-stage {
+                                                width: 165vw;
+                                                --orbit-r: 32.64cqw;
+                                                --card-size: clamp(70px, 13.5cqw, 98px);
+                                                --card-height: clamp(104px, 20cqw, 144px)
+                                            }
+
+                                            .planet-motto {
+                                                font-size: clamp(14px, 3.2cqw, 22px)
+                                            }
+
+                                            .planet-orbit {
+                                                left: 48.76%;
+                                                bottom: -2.27cqw
+                                            }
+
+                                            .planet-service {
+                                                border-radius: 12px;
+                                                padding: 0
+                                            }
+
+                                            .home-services .home-more {
+                                                bottom: 12px
+                                            }
+
+                                            .home-services .btn.o {
+                                                padding: 8px 18px;
+                                                font-size: 12px;
+                                                letter-spacing: 1px
+                                            }
+                                        }
+
+                                        .svc-intro {
+                                            display: grid;
+                                            grid-template-columns: 1.05fr .95fr;
+                                            gap: 48px;
+                                            align-items: center
+                                        }
+
+                                        .svc-intro .im {
+                                            border-radius: 12px;
+                                            aspect-ratio: 16/11;
+                                            overflow: hidden;
+                                            background: var(--g);
+                                            position: relative;
+                                            min-height: 280px;
+                                            max-width: 100%
+                                        }
+
+                                        .svc-intro .im img {
+                                            width: 100%;
+                                            height: 100%;
+                                            object-fit: cover
+                                        }
+
+                                        .svc-intro small,
+                                        .svc-lists small,
+                                        .svc-related .other-services h3 {
+                                            display: block;
+                                            color: var(--indigo);
+                                            letter-spacing: 2px;
+                                            font-size: 12px;
+                                            text-transform: uppercase;
+                                            margin-bottom: 12px;
+                                            font-style: normal;
+                                            font-family: "Petrov Sans", sans-serif;
+                                            font-weight: 500
+                                        }
+
+                                        .svc-intro h2,
+                                        .svc-lists h2 {
+                                            font-size: clamp(28px, 3vw, 42px);
+                                            margin-bottom: 14px
+                                        }
+
+                                        .svc-intro p,
+                                        .svc-lists p {
+                                            color: var(--mute);
+                                            margin: 0
+                                        }
+
+                                        .svc-split {
+                                            display: grid;
+                                            grid-template-columns: 1fr 1fr;
+                                            gap: 48px
+                                        }
+
+                                        .check-list {
+                                            list-style: none;
+                                            margin: 22px 0 0;
+                                            padding: 0;
+                                            display: grid;
+                                            gap: 10px
+                                        }
+
+                                        .check-list li {
+                                            position: relative;
+                                            padding-left: 28px;
+                                            color: var(--ink)
+                                        }
+
+                                        .check-list li::before {
+                                            content: "";
+                                            position: absolute;
+                                            left: 0;
+                                            top: .55em;
+                                            width: 14px;
+                                            height: 8px;
+                                            border-left: 2px solid var(--indigo);
+                                            border-bottom: 2px solid var(--indigo);
+                                            transform: rotate(-45deg)
+                                        }
+
+                                        .need-list {
+                                            list-style: none;
+                                            margin: 0;
+                                            padding: 0;
+                                            display: grid;
+                                            grid-template-columns: 1fr 1fr;
+                                            gap: 18px
+                                        }
+
+                                        .need-list li {
+                                            display: grid;
+                                            grid-template-columns: 48px 1fr;
+                                            gap: 14px;
+                                            align-items: start;
+                                            background: var(--marble);
+                                            border-radius: 14px;
+                                            padding: 18px
+                                        }
+
+                                        .need-list b {
+                                            color: var(--indigo);
+                                            letter-spacing: 1px
+                                        }
+
+                                        .process-grid {
+                                            display: grid;
+                                            grid-template-columns: repeat(4, 1fr);
+                                            gap: 18px
+                                        }
+
+                                        .process-grid article {
+                                            background: #fff;
+                                            border: 1px solid var(--line);
+                                            border-radius: 14px;
+                                            padding: 22px
+                                        }
+
+                                        .process-grid b {
+                                            display: block;
+                                            color: var(--indigo);
+                                            margin-bottom: 12px;
+                                            letter-spacing: 1px
+                                        }
+
+                                        .process-grid h3 {
+                                            font-size: 22px;
+                                            margin-bottom: 10px
+                                        }
+
+                                        .process-grid p {
+                                            margin: 0;
+                                            color: var(--mute);
+                                            font-size: 15px
+                                        }
+
+                                        .svc-detail {
+                                            padding: 28px 0 36px
+                                        }
+
+                                        .svc-work {
+                                            padding: 0 0 80px
+                                        }
+
+                                        .svc-work-grid {
+                                            columns: 2;
+                                            column-gap: 18px
+                                        }
+
+                                        .svc-work-item {
+                                            display: block;
+                                            width: 100%;
+                                            margin: 0 0 18px;
+                                            padding: 0;
+                                            border: 0;
+                                            border-radius: 6px;
+                                            overflow: hidden;
+                                            background: var(--marble);
+                                            cursor: zoom-in;
+                                            break-inside: avoid
+                                        }
+
+                                        .svc-work-item img {
+                                            width: 100%;
+                                            transition: transform .6s
+                                        }
+
+                                        .svc-work-item:hover img {
+                                            transform: scale(1.03)
+                                        }
+
+                                        .not-found-actions {
+                                            display: flex;
+                                            gap: 12px;
+                                            flex-wrap: wrap;
+                                            padding-bottom: 40px
+                                        }
+
+                                        .sv ul {
+                                            list-style: none;
+                                            display: flex;
+                                            flex-wrap: wrap;
+                                            gap: 8px;
+                                            margin: 18px 24px 0;
+                                            padding: 0
+                                        }
+
+                                        .sv li {
+                                            font-size: 14px;
+                                            padding: 5px 14px;
+                                            border-radius: 20px;
+                                            background: var(--marble);
+                                            color: var(--indigo)
+                                        }
+
+                                        .chat {
+                                            display: flex;
+                                            flex-direction: column;
+                                            justify-content: center;
+                                            gap: 10px;
+                                            padding: 0 9%
+                                        }
+
+                                        .chat span {
+                                            align-self: flex-start;
+                                            background: #fff;
+                                            color: var(--ink);
+                                            padding: 9px 16px;
+                                            border-radius: 16px 16px 16px 4px;
+                                            font-size: 15px;
+                                            max-width: 78%;
+                                            animation: pop 8s infinite both
+                                        }
+
+                                        .chat span.r {
+                                            align-self: flex-end;
+                                            background: #d8f5e3;
+                                            border-radius: 16px 16px 4px 16px
+                                        }
+
+                                        .chat span:nth-child(2) {
+                                            animation-delay: .8s
+                                        }
+
+                                        .chat span:nth-child(3) {
+                                            animation-delay: 1.6s
+                                        }
+
+                                        .chat span:nth-child(4) {
+                                            animation-delay: 2.4s
+                                        }
+
+                                        @keyframes pop {
+                                            0% {
+                                                opacity: 0;
+                                                transform: translateY(10px)
+                                            }
+
+                                            8%,
+                                            85% {
+                                                opacity: 1;
+                                                transform: none
+                                            }
+
+                                            100% {
+                                                opacity: 0
+                                            }
+                                        }
+
+                                        .pl {
+                                            position: absolute;
+                                            left: 50%;
+                                            top: 50%;
+                                            width: 64px;
+                                            height: 64px;
+                                            margin: -32px;
+                                            border-radius: 50%;
+                                            background: #ffffffe6
+                                        }
+
+                                        .pl::after {
+                                            content: "";
+                                            position: absolute;
+                                            left: 25px;
+                                            top: 19px;
+                                            border: 13px solid transparent;
+                                            border-left: 20px solid var(--purple)
+                                        }
+
+                                        @media(max-width:900px) {
+
+                                            .why,
+                                            .pill {
+                                                grid-template-columns: 1fr
+                                            }
+
+                                            .stats {
+                                                grid-template-columns: 1fr;
+                                                gap: 22px 12px;
+                                                margin-bottom: 40px;
+                                                padding-bottom: 28px
+                                            }
+
+                                            .clients {
+                                                padding: 40px 0 48px
+                                            }
+
+                                            .clients-card {
+                                                width: 168px;
+                                                height: 86px;
+                                                padding: 8px 12px
+                                            }
+
+                                            .clients-card img {
+                                                max-height: 48px
+                                            }
+
+                                            .clients-card.dark img {
+                                                max-height: 68px
+                                            }
+
+                                            .svc-minimal-grid {
+                                                grid-template-columns: repeat(2, minmax(0, 1fr));
+
+                                                gap: 32px 20px .svc-accordion {
+                                                    flex-direction: column;
+                                                    height: auto;
+                                                    gap: 14px
+                                                }
+
+                                                .svc-panel,
+                                                .svc-panel.on {
+                                                    flex: none;
+                                                    width: 100%;
+                                                    aspect-ratio: 16 / 10
+                                                }
+
+                                                .svc-panel img {
+                                                    filter: brightness(.78)
+                                                }
+
+                                                .svc-panel-rail {
+                                                    display: none
+                                                }
+
+                                                .svc-panel-content {
+                                                    opacity: 1;
+                                                    transform: none;
+                                                    left: 20px;
+                                                    right: 20px;
+                                                    bottom: 20px
+                                                }
+
+                                                .svc-index-grid {
+                                                    grid-template-columns: repeat(2, minmax(0, 1fr))
+                                                }
+
+                                                .svc-intro,
+                                                .svc-split,
+                                                .need-list,
+                                                .process-grid,
+                                                .home-work,
+                                                .case-detail-split {
+                                                    grid-template-columns: 1fr
+                                                }
+
+                                                .svc-intro .im {
+                                                    min-height: 0;
+                                                    width: 100%
+                                                }
+
+                                                .svc-work-grid {
+                                                    columns: 2
+                                                }
+
+                                                .foot-top {
+                                                    grid-template-columns: 1fr;
+                                                    gap: 24px
+                                                }
+
+                                                .foot-contact {
+                                                    justify-items: start
+                                                }
+
+                                                .case-detail-hero {
+                                                    padding: 40px 0 20px
+                                                }
+                                            }
+                                            }
+
+                                            @media(max-width:560px) {
+
+                                                .svc-minimal-grid,
+                                                .svc-index-grid,
+                                                .cases,
+                                                .home-work {
+                                                    grid-template-columns: 1fr
+                                                }
+
+                                                .svc-work-grid {
+                                                    columns: 1
+                                                }
+                                            }
+
+                                            .logo {
+                                                animation: fl 6s ease-in-out infinite
+                                            }
+
+                                            @keyframes fl {
+                                                50% {
+                                                    transform: translateY(-2px)
+                                                }
+                                            }
+
+                                            .rv {
+                                                opacity: 0;
+                                                transform: translateY(28px);
+                                                transition: opacity .9s ease, transform .9s ease
+                                            }
+
+                                            .rv.in {
+                                                opacity: 1;
+                                                transform: none
+                                            }
+
+                                            .btn {
+                                                background-size: 200% 100%
+                                            }
+
+                                            .btn:hover {
+                                                background-position: 100% 0
+                                            }
+
+                                            :focus-visible {
+                                                outline: 2px solid var(--blue);
+                                                outline-offset: 3px
+                                            }
+
+                                            .about-page-hero {
+                                                padding: 0 0 56px;
+                                                background: #fff
+                                            }
+
+                                            .about-hero-art-wrap {
+                                                max-width: 1440px;
+                                                margin: 0 auto;
+                                                background: #fff
+                                            }
+
+                                            .about-hero-art {
+                                                display: block;
+                                                width: 100%;
+                                                height: auto;
+                                                object-fit: contain;
+                                                object-position: center;
+                                                background: #fff
+                                            }
+
+                                            .about-hero-copy {
+                                                display: grid;
+                                                grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+                                                gap: 28px 56px;
+                                                align-items: end;
+                                                padding-top: 42px
+                                            }
+
+                                            .about-page-hero h1 {
+                                                max-width: 16ch
+                                            }
+
+                                            .about-hero-aside p {
+                                                margin: 0;
+                                                color: var(--mute);
+                                                max-width: 46ch
+                                            }
+
+                                            .about-hero-aside .acts {
+                                                margin-top: 22px
+                                            }
+
+                                            .about-story {
+                                                display: grid;
+                                                grid-template-columns: 1fr;
+                                                gap: 48px
+                                            }
+
+                                            .about-story small,
+                                            .about-cta small {
+                                                display: block;
+                                                color: var(--indigo);
+                                                letter-spacing: 2px;
+                                                font-size: 12px;
+                                                text-transform: uppercase;
+                                                margin-bottom: 12px
+                                            }
+
+                                            .about-story h2,
+                                            .about-cta h2 {
+                                                font-size: clamp(28px, 3.4vw, 44px);
+                                                margin-bottom: 14px
+                                            }
+
+                                            .about-story p,
+                                            .about-cta p {
+                                                color: var(--mute);
+                                                margin: 0;
+                                                max-width: 52ch
+                                            }
+
+                                            .about-collab img {
+                                                width: 100%;
+                                                height: auto;
+                                                border-radius: 6px;
+                                                margin: 0 auto
+                                            }
+
+                                            .about-services {
+                                                display: grid;
+                                                grid-template-columns: repeat(6, 1fr);
+                                                gap: 18px;
+                                                align-items: stretch
+                                            }
+
+                                            .about-services a {
+                                                grid-column: span 2;
+                                                display: flex;
+                                                flex-direction: column;
+                                                background: #fff;
+                                                border: 1px solid var(--line);
+                                                border-radius: 14px;
+                                                padding: 22px;
+                                                min-height: 168px
+                                            }
+
+                                            .about-services small {
+                                                display: block;
+                                                color: var(--indigo);
+                                                letter-spacing: 1.6px;
+                                                font-size: 12px;
+                                                margin-bottom: 8px
+                                            }
+
+                                            .about-services h3 {
+                                                font-size: 22px;
+                                                margin-bottom: 10px
+                                            }
+
+                                            .about-services p {
+                                                margin: 0;
+                                                color: var(--mute);
+                                                font-size: 15px
+                                            }
+
+                                            .about-services a:hover h3 {
+                                                color: var(--indigo)
+                                            }
+
+                                            .about-cta {
+                                                text-align: center
+                                            }
+
+                                            .about-cta p {
+                                                margin: 0 auto 28px
+                                            }
+
+                                            .about-contact {
+                                                display: flex;
+                                                flex-wrap: wrap;
+                                                justify-content: center;
+                                                gap: 8px 22px;
+                                                margin-top: 28px;
+                                                color: var(--mute);
+                                                font-size: 15px
+                                            }
+
+                                            .about-contact a:hover {
+                                                color: var(--indigo)
+                                            }
+
+                                            @media(max-width:900px) {
+
+                                                .about-story,
+                                                .about-services {
+                                                    grid-template-columns: 1fr
+                                                }
+
+                                                .about-services a {
+                                                    grid-column: auto
+                                                }
+
+                                                .about-page-hero {
+                                                    padding: 0 0 36px
+                                                }
+
+                                                .about-hero-copy {
+                                                    grid-template-columns: 1fr;
+                                                    gap: 16px;
+                                                    padding-top: 28px
+                                                }
+
+                                                .about-page-hero h1 {
+                                                    max-width: 16ch
+                                                }
+                                            }
+
+                                            @media(prefers-reduced-motion:reduce) {
+                                                * {
+                                                    animation: none !important;
+                                                    transition: none !important
+                                                }
+                                            }
+
+                                            /* Work gallery */
+                                            .folio {
+                                                background: #faf9f5;
+                                                color: #16141e;
+                                                padding: 0
+                                            }
+
+                                            .folio-inner {
+                                                width: 89%;
+                                                max-width: 1460px;
+                                                margin: auto
+                                            }
+
+                                            .folio-title,
+                                            .folio-tools,
+                                            .folio-tools>div,
+                                            .folio-end {
+                                                display: flex;
+                                                align-items: center;
+                                                justify-content: space-between
+                                            }
+
+                                            .folio-title {
+                                                padding: 5.4% 0 5%
+                                            }
+
+                                            .folio-title h1 {
+                                                font: 700 min(10.7vw, 175px)/1 "Petrov Sans", Arial, sans-serif;
+                                                letter-spacing: -.071em;
+                                                margin-left: -.05em
+                                            }
+
+                                            .folio-title h1 span {
+                                                display: inline-block;
+                                                position: relative;
+                                                color: #5033ec;
+                                                margin-left: .07em
+                                            }
+
+                                            .folio-title h1 svg {
+                                                position: absolute;
+                                                width: 123%;
+                                                left: -10%;
+                                                top: -9%;
+                                                fill: none;
+                                                stroke: #5033ec;
+                                                stroke-width: 4;
+                                                stroke-linecap: round;
+                                                pointer-events: none
+                                            }
+
+                                            .folio-eyes {
+                                                width: 15%;
+                                                margin-right: 1%
+                                            }
+
+                                            .folio-eyes .pupil {
+                                                transform: translate(var(--dx, -7px), var(--dy, 6px));
+                                                transition: transform .12s ease-out
+                                            }
+
+                                            .work-globe-hero {
+                                                position: relative;
+                                                width: 100%;
+                                                height: calc(100dvh - 78px - env(safe-area-inset-top, 0px));
+                                                min-height: 520px;
+                                                overflow: hidden;
+                                                background: #faf9f5;
+                                                margin-bottom: 42px;
+                                                cursor: grab;
+                                                touch-action: pan-y pinch-zoom;
+                                                transition: filter .35s ease
+                                            }
+
+                                            .work-globe-hero.zoomed {
+                                                filter: blur(10px)
+                                            }
+
+                                            .work-globe-hero:active {
+                                                cursor: grabbing
+                                            }
+
+                                            .work-globe-center {
+                                                position: absolute;
+                                                inset: 0;
+                                                z-index: 500;
+                                                display: flex;
+                                                flex-direction: column;
+                                                align-items: center;
+                                                justify-content: center;
+                                                text-align: center;
+                                                width: min(92vw, 42rem);
+                                                margin: auto;
+                                                padding: 0 20px;
+                                                pointer-events: none
+                                            }
+
+                                            .work-globe-center h1 {
+                                                font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
+                                                font-style: normal;
+                                                font-weight: 500;
+                                                font-size: clamp(42px, 7.4vw, 108px);
+                                                line-height: .86;
+                                                letter-spacing: -.045em;
+                                                color: #111118;
+                                                background: none;
+                                                -webkit-background-clip: border-box;
+                                                background-clip: border-box
+                                            }
+
+                                            .work-globe-center p {
+                                                margin: 18px auto 0;
+                                                max-width: 34ch;
+                                                color: var(--mute);
+                                                font-size: clamp(13px, 1.15vw, 17px);
+                                                line-height: 1.45
+                                            }
+
+                                            .work-globe-layer {
+                                                position: absolute;
+                                                inset: 0;
+                                                pointer-events: none;
+                                                perspective: 1100px
+                                            }
+
+                                            .work-globe-card {
+                                                position: absolute;
+                                                left: 50%;
+                                                top: 50%;
+                                                width: clamp(128px, 15vw, 216px);
+                                                translate: -50% -50%;
+                                                border-radius: 28px;
+                                                overflow: hidden;
+                                                pointer-events: auto;
+                                                cursor: pointer;
+                                                padding: 0;
+                                                border: 0;
+                                                background: #eceae3;
+                                                will-change: transform, opacity;
+                                                transform-origin: 50% 50%
+                                            }
+
+                                            .work-globe-card img {
+                                                display: block;
+                                                width: 100%;
+                                                height: 100%;
+                                                max-width: none;
+                                                object-fit: cover;
+                                                pointer-events: none;
+                                                user-select: none
+                                            }
+
+                                            .work-globe-modal {
+                                                position: fixed;
+                                                inset: 0;
+                                                z-index: 95;
+                                                background: rgba(255, 255, 255, 0.72);
+                                                backdrop-filter: blur(12px);
+                                                display: grid;
+                                                place-items: center;
+                                                padding: 28px;
+                                                cursor: zoom-out
+                                            }
+
+                                            .work-globe-modal-inner {
+                                                max-width: min(860px, 92vw);
+                                                cursor: default
+                                            }
+
+                                            .work-globe-modal-inner p {
+                                                margin: 0 0 12px;
+                                                font-size: 14px;
+                                                color: #111118;
+                                                letter-spacing: .01em
+                                            }
+
+                                            .work-globe-modal-inner img {
+                                                display: block;
+                                                width: 100%;
+                                                max-height: 76vh;
+                                                object-fit: contain;
+                                                border-radius: 18px
+                                            }
+
+                                            @media (min-width: 761px) and (max-width: 1199px) {
+                                                .work-globe-card {
+                                                    width: clamp(128px, 14.5vw, 148px);
+                                                    border-radius: 22px
+                                                }
+                                            }
+
+                                            @media (min-width: 1600px) {
+                                                .work-globe-hero {
+                                                    min-height: 720px
+                                                }
+
+                                                .work-globe-card {
+                                                    width: clamp(216px, 12.2vw, 336px);
+                                                    border-radius: 34px
+                                                }
+
+                                                .work-globe-center h1 {
+                                                    font-size: clamp(88px, 6.2vw, 132px)
+                                                }
+                                            }
+
+                                            @media (max-width: 760px),
+                                            (max-height: 500px) and (orientation: landscape) {
+                                                .work-globe-hero {
+                                                    min-height: 480px;
+                                                    margin-bottom: 28px
+                                                }
+
+                                                .work-globe-center {
+                                                    width: min(92vw, 25rem)
+                                                }
+
+                                                .work-globe-center::before {
+                                                    content: "";
+                                                    position: absolute;
+                                                    left: 50%;
+                                                    top: 50%;
+                                                    width: min(92vw, 22rem);
+                                                    height: 15rem;
+                                                    transform: translate(-50%, -50%);
+                                                    background: radial-gradient(rgba(250, 249, 245, 0.96) 0%, rgba(250, 249, 245, 0.82) 46%, rgba(250, 249, 245, 0) 76%);
+                                                    filter: blur(4px);
+                                                    pointer-events: none;
+                                                    z-index: -1
+                                                }
+
+                                                .work-globe-center h1 {
+                                                    font-size: clamp(40px, 13.8vw, 64px);
+                                                    line-height: .84
+                                                }
+
+                                                .work-globe-center p {
+                                                    width: min(82vw, 20rem);
+                                                    margin-top: 14px;
+                                                    font-size: 13px
+                                                }
+
+                                                .work-globe-card {
+                                                    width: clamp(78px, 28.5vw, 118px);
+                                                    border-radius: 12px
+                                                }
+                                            }
+
+                                            @media (min-width: 360px) and (max-width: 760px) {
+                                                .work-globe-card {
+                                                    width: clamp(84px, 30vw, 126px)
+                                                }
+                                            }
+
+                                            @media (max-width: 359px) {
+                                                .work-globe-hero {
+                                                    min-height: 460px
+                                                }
+
+                                                .work-globe-center h1 {
+                                                    font-size: clamp(34px, 13.2vw, 46px)
+                                                }
+
+                                                .work-globe-card {
+                                                    width: clamp(70px, 26vw, 92px);
+                                                    border-radius: 10px
+                                                }
+                                            }
+
+                                            @media (max-height: 500px) and (orientation: landscape) {
+                                                .work-globe-center h1 {
+                                                    font-size: clamp(32px, 12vh, 48px)
+                                                }
+
+                                                .work-globe-card {
+                                                    width: clamp(64px, 22vh, 92px)
+                                                }
+                                            }
+
+                                            .folio button {
+                                                cursor: pointer;
+                                                background: none;
+                                                color: inherit;
+                                                border: none;
+                                                padding: 0;
+                                                text-align: left;
+                                                font: inherit
+                                            }
+
+                                            .folio-tools {
+                                                margin-bottom: 26px;
+                                                gap: 16px;
+                                                flex-wrap: wrap
+                                            }
+
+                                            .folio-tools>div {
+                                                gap: 8px;
+                                                flex-wrap: wrap;
+                                                justify-content: flex-start
+                                            }
+
+                                            .folio-tools button {
+                                                font: 500 15px "Petrov Sans", sans-serif;
+                                                border-radius: 40px;
+                                                border: 1px solid #cecdc8;
+                                                padding: 10px 21px
+                                            }
+
+                                            .folio-tools button:hover {
+                                                border-color: #16141e
+                                            }
+
+                                            .folio-tools button[aria-pressed=true] {
+                                                background: #16141e;
+                                                color: white;
+                                                border-color: #16141e
+                                            }
+
+                                            .project-wall {
+                                                display: grid;
+                                                grid-template-columns: repeat(12, minmax(0, 1fr));
+                                                grid-auto-rows: min(33vw, 540px);
+                                                overflow: hidden;
+                                                border-radius: 18px
+                                            }
+
+                                            .project-deck {
+                                                grid-column: span 6;
+                                                min-width: 0
+                                            }
+
+                                            .project-deck:is(:nth-child(6n+1), :nth-child(6n+4)) {
+                                                grid-column: span 7
+                                            }
+
+                                            .project-deck:is(:nth-child(6n+2), :nth-child(6n+3)) {
+                                                grid-column: span 5
+                                            }
+
+                                            .project-wall:has(>:last-child:nth-child(odd)) .project-deck:nth-last-child(-n+3) {
+                                                grid-column: span 4
+                                            }
+
+                                            .project-deck {
+                                                --ground: #87b363;
+                                                --glow: #e3f5bc
+                                            }
+
+                                            .project-deck[data-brand="tlwc"] {
+                                                --ground: #b86145;
+                                                --glow: #ffdab4
+                                            }
+
+                                            .project-deck[data-brand="pump-chew"] {
+                                                --ground: #ff83be;
+                                                --glow: #ffebb9
+                                            }
+
+                                            .project-deck[data-brand="financial-clinik"] {
+                                                --ground: #6f94c3;
+                                                --glow: #dbf6ff
+                                            }
+
+                                            .project-deck[data-brand="7-high-restaurant"] {
+                                                --ground: #90735f;
+                                                --glow: #f2d5a5
+                                            }
+
+                                            .project-deck[data-brand="devnik-ghana"] {
+                                                --ground: #34aaa2;
+                                                --glow: #bcffe3
+                                            }
+
+                                            .print-stage {
+                                                position: relative;
+                                                isolation: isolate;
+                                                overflow: hidden;
+                                                height: 100%;
+                                                container-type: size;
+                                                background: radial-gradient(ellipse at 45% 37%, var(--glow), var(--ground) 89%);
+                                                display: grid;
+                                                place-items: center
+                                            }
+
+                                            .print-stack {
+                                                width: 100%;
+                                                height: 100%;
+                                                display: grid;
+                                                place-items: center;
+                                                position: absolute;
+                                                pointer-events: none
+                                            }
+
+                                            .folio-print {
+                                                grid-area: 1/1;
+                                                aspect-ratio: var(--ratio);
+                                                width: min(81%, calc(78cqh * var(--ratio)));
+                                                background: white;
+                                                border: clamp(3px, .41vw, 7px) solid white
+                                            }
+
+                                            .folio-print img {
+                                                width: 100%;
+                                                height: 100%;
+                                                object-fit: contain
+                                            }
+
+                                            .folio-print {
+                                                opacity: 0
+                                            }
+
+                                            .folio-print[data-depth="0"] {
+                                                z-index: 3;
+                                                opacity: 1
+                                            }
+
+                                            .print-orbit {
+                                                position: absolute;
+                                                pointer-events: none
+                                            }
+
+                                            /* Organic Fork - loose photographic prints */
+                                            [data-brand="the-organic-fork"] .print-orbit {
+                                                width: 118%;
+                                                height: 56%;
+                                                border: 1px solid #fff8;
+                                                border-radius: 50%;
+                                                transform: rotate(-26deg)
+                                            }
+
+                                            [data-brand="the-organic-fork"] .print-orbit:before {
+                                                content: "";
+                                                position: absolute;
+                                                inset: 7px -6px;
+                                                border: 1px solid #fff5;
+                                                border-radius: 50%;
+                                                transform: rotate(-5deg)
+                                            }
+
+                                            [data-brand="the-organic-fork"] [data-depth="0"] {
+                                                transform: rotate(-3deg)
+                                            }
+
+                                            [data-brand="the-organic-fork"] [data-depth="1"] {
+                                                opacity: 1;
+                                                z-index: 2;
+                                                transform: translate(8%, -1%) rotate(10deg) scale(.94)
+                                            }
+
+                                            [data-brand="the-organic-fork"] [data-depth="2"] {
+                                                opacity: 1;
+                                                transform: translate(-9%, 2%) rotate(-13deg) scale(.88)
+                                            }
+
+                                            [data-brand="the-organic-fork"] [data-depth="3"] {
+                                                z-index: 4;
+                                                transform: translate(-23%, 7%) rotate(-12deg)
+                                            }
+
+                                            /* TLWC - rose-gold arches and a slow dissolve */
+                                            [data-brand="tlwc"] .print-orbit {
+                                                width: 64%;
+                                                height: 125%;
+                                                top: 6%;
+                                                border: 2px solid #ffe1b7;
+                                                border-radius: 50% 50% 0 0
+                                            }
+
+                                            [data-brand="tlwc"] .folio-print {
+                                                border: 1px solid #ffdbab
+                                            }
+
+                                            /* Pump Chew - comic sunburst */
+                                            [data-brand="pump-chew"] .print-orbit {
+                                                width: 155%;
+                                                aspect-ratio: 1;
+                                                background: repeating-conic-gradient(#ff3b9100 0 9deg, #fffb9077 9deg 15deg);
+                                                border-radius: 50%
+                                            }
+
+                                            [data-brand="pump-chew"] .folio-print {
+                                                transform: rotate(-5deg);
+                                                border: 3px solid #16141e
+                                            }
+
+                                            [data-brand="pump-chew"] [data-depth="1"] {
+                                                opacity: 1;
+                                                transform: rotate(12deg) scale(.9);
+                                                z-index: 1
+                                            }
+
+                                            /* Financial Clinik - horizontal slide tray */
+                                            [data-brand="financial-clinik"] .print-orbit {
+                                                inset: 0;
+                                                background: linear-gradient(#fff4 1px, transparent 1px), linear-gradient(90deg, #fff4 1px, transparent 1px);
+                                                background-size: 36px 36px
+                                            }
+
+                                            [data-brand="financial-clinik"] .folio-print {
+                                                border: 0;
+                                                border-radius: 6px;
+                                                overflow: hidden
+                                            }
+
+                                            [data-brand="financial-clinik"] [data-depth="1"] {
+                                                opacity: .68;
+                                                transform: translateX(57cqw) scale(.83)
+                                            }
+
+                                            [data-brand="financial-clinik"] [data-depth="3"] {
+                                                opacity: .68;
+                                                transform: translateX(-57cqw) scale(.83)
+                                            }
+
+
+                                            /* 7 High - hinged menu pages under a warm spotlight */
+                                            [data-brand="7-high-restaurant"] .print-stage {
+                                                background: #251c19
+                                            }
+
+                                            [data-brand="7-high-restaurant"] .print-orbit {
+                                                width: 130%;
+                                                height: 145%;
+                                                background: radial-gradient(ellipse, #d7ab74 0, transparent 67%)
+                                            }
+
+                                            [data-brand="7-high-restaurant"] .print-stack {
+                                                perspective: 1000px
+                                            }
+
+                                            [data-brand="7-high-restaurant"] .folio-print {
+                                                transform-origin: left center;
+                                                border: 1px solid #d6ac72
+                                            }
+
+                                            /* Devnik Ghana - scan across a digital grid */
+                                            [data-brand="devnik-ghana"] .print-stage {
+                                                background: radial-gradient(ellipse, #145c59, #041d26)
+                                            }
+
+                                            [data-brand="devnik-ghana"] .print-orbit {
+                                                inset: -22px;
+                                                background: radial-gradient(#71ffbf7a 1px, transparent 1.5px) 0 0/20px 20px
+                                            }
+
+                                            [data-brand="devnik-ghana"] .folio-print {
+                                                position: relative;
+                                                border: 1px solid #60ffcd
+                                            }
+
+                                            [data-brand="devnik-ghana"] [data-depth="0"]:after {
+                                                content: "";
+                                                position: absolute;
+                                                left: 0;
+                                                z-index: 4;
+                                                width: 100%;
+                                                height: 2px;
+                                                background: #89ffdd;
+                                                opacity: 0
+                                            }
+
+                                            .folio-end h2 {
+                                                font: 700 clamp(24px, 2.45vw, 42px)/1.07 "Petrov Sans", Arial, sans-serif;
+                                                letter-spacing: -.055em
+                                            }
+
+                                            @keyframes print-float {
+                                                from {
+                                                    transform: translateY(-1.25%) rotate(-1deg)
+                                                }
+
+                                                to {
+                                                    transform: translateY(1.25%) rotate(1deg)
+                                                }
+                                            }
+
+                                            @keyframes orbit-turn {
+                                                to {
+                                                    transform: rotate(154deg)
+                                                }
+                                            }
+
+                                            @keyframes arch-glow {
+                                                to {
+                                                    transform: scale(1.1);
+                                                    opacity: .55
+                                                }
+                                            }
+
+                                            @keyframes salon-fade {
+                                                from {
+                                                    opacity: 0;
+                                                    transform: scale(1.04)
+                                                }
+                                            }
+
+                                            @keyframes burst-turn {
+                                                to {
+                                                    transform: rotate(30deg)
+                                                }
+                                            }
+
+                                            @keyframes pump-pop {
+                                                from {
+                                                    transform: rotate(12deg) scale(.9)
+                                                }
+
+                                                70% {
+                                                    transform: rotate(-6deg) scale(1.015)
+                                                }
+                                            }
+
+                                            @keyframes ledger-drift {
+                                                to {
+                                                    background-position: 36px 0
+                                                }
+                                            }
+
+                                            @keyframes dining-light {
+                                                from {
+                                                    transform: translateX(-12%)
+                                                }
+
+                                                to {
+                                                    transform: translateX(12%)
+                                                }
+                                            }
+
+                                            @keyframes menu-open {
+                                                from {
+                                                    transform: rotateY(-55deg);
+                                                    opacity: 0
+                                                }
+
+                                                to {
+                                                    transform: rotateY(0)
+                                                }
+                                            }
+
+                                            @keyframes pixel-scan {
+                                                from {
+                                                    clip-path: inset(0 0 100%)
+                                                }
+
+                                                to {
+                                                    clip-path: inset(0)
+                                                }
+                                            }
+
+                                            @keyframes scan-line {
+                                                0% {
+                                                    top: 0;
+                                                    opacity: 0
+                                                }
+
+                                                20%,
+                                                80% {
+                                                    opacity: .8
+                                                }
+
+                                                100% {
+                                                    top: calc(100% - 2px);
+                                                    opacity: 0
+                                                }
+                                            }
+
+                                            @media(prefers-reduced-motion:no-preference) {
+                                                .folio-print {
+                                                    transition: opacity 1.15s ease-in-out
+                                                }
+
+                                                [data-brand="devnik-ghana"] [data-depth="3"] {
+                                                    transition: opacity .4s 1.05s
+                                                }
+
+                                                [data-brand="pump-chew"] [data-depth="3"] {
+                                                    z-index: 4;
+                                                    transform: translateY(-12%) rotate(-10deg);
+                                                    transition: transform 1s ease-in-out, opacity .85s ease-in-out
+                                                }
+
+                                                [data-brand="financial-clinik"] [data-depth="2"] {
+                                                    transform: translateX(104cqw) scale(.83)
+                                                }
+
+                                                [data-brand="the-organic-fork"] .print-stack {
+                                                    animation: print-float 4.5s ease-in-out infinite alternate
+                                                }
+
+                                                [data-brand="the-organic-fork"] .print-orbit {
+                                                    animation: orbit-turn 26s linear infinite
+                                                }
+
+                                                [data-brand="the-organic-fork"] .folio-print {
+                                                    transition: transform 1.2s cubic-bezier(.4, 0, .2, 1), opacity .95s ease-in-out
+                                                }
+
+                                                [data-brand="tlwc"] .print-orbit {
+                                                    animation: arch-glow 4s ease-in-out alternate infinite
+                                                }
+
+                                                [data-brand="tlwc"] .folio-print {
+                                                    transition: opacity 1.1s
+                                                }
+
+                                                [data-brand="tlwc"] [data-depth="0"] {
+                                                    animation: salon-fade 1.45s ease-in-out
+                                                }
+
+                                                [data-brand="pump-chew"] .print-orbit {
+                                                    animation: burst-turn 9s linear infinite
+                                                }
+
+                                                [data-brand="pump-chew"] [data-depth="0"] {
+                                                    animation: pump-pop 1.15s ease-in-out
+                                                }
+
+                                                [data-brand="financial-clinik"] .print-orbit {
+                                                    animation: ledger-drift 5s linear infinite
+                                                }
+
+                                                [data-brand="financial-clinik"] .folio-print {
+                                                    transition: transform 1.35s cubic-bezier(.45, 0, .2, 1), opacity 1s ease-in-out
+                                                }
+
+                                                [data-brand="7-high-restaurant"] .print-orbit {
+                                                    animation: dining-light 4s ease-in-out infinite alternate
+                                                }
+
+                                                [data-brand="7-high-restaurant"] [data-depth="0"] {
+                                                    animation: menu-open 1.45s cubic-bezier(.35, 0, .2, 1)
+                                                }
+
+                                                [data-brand="devnik-ghana"] [data-depth="0"] {
+                                                    animation: pixel-scan 1.4s ease-in-out
+                                                }
+
+                                                [data-brand="devnik-ghana"] .print-stage[data-running="true"] [data-depth="0"]:after {
+                                                    animation: scan-line 1.4s ease-in-out
+                                                }
+
+                                                .print-stage[data-running="false"] :is(.print-stack, .print-orbit) {
+                                                    animation-play-state: paused
+                                                }
+                                            }
+
+                                            @media(max-width:760px) {
+                                                .project-wall {
+                                                    display: flex;
+                                                    flex-direction: column;
+                                                    border-radius: 12px
+                                                }
+
+                                                .project-deck {
+                                                    flex: none;
+                                                    height: 68vw
+                                                }
+                                            }
+
+                                            .folio-end {
+                                                padding: 7% 0;
+                                                gap: 22px;
+                                                flex-wrap: wrap
+                                            }
+
+                                            .folio-end em {
+                                                color: #5033ec;
+                                                font-style: normal
+                                            }
+
+                                            .folio-end a {
+                                                background: #5033ec;
+                                                color: white;
+                                                font: 500 16px "Petrov Sans", sans-serif;
+                                                border-radius: 40px;
+                                                padding: 15px 26px
+                                            }
+
+                                            .folio-end a:hover {
+                                                background: #16141e
+                                            }
+
+                                            @media(max-width:800px) {
+                                                .folio-inner {
+                                                    width: 91%
+                                                }
+
+                                                .folio-tools button {
+                                                    padding: 10px 14px;
+                                                    font-size: 14px
+                                                }
+                                            }
+
+                                            @media(max-width:650px) {
+                                                .folio-title {
+                                                    padding: 36px 0 40px
+                                                }
+
+                                                .folio-title h1 {
+                                                    font-size: 18vw;
+                                                    line-height: .95
+                                                }
+
+                                                .folio-title h1 span {
+                                                    display: block;
+                                                    width: max-content;
+                                                    margin: 4px 0 0 .12em
+                                                }
+
+                                                .folio-eyes {
+                                                    width: 28%;
+                                                    align-self: flex-end;
+                                                    margin-bottom: 1%
+                                                }
+
+                                                .folio-tools {
+                                                    margin-bottom: 20px
+                                                }
+
+                                                .folio-tools {
+                                                    flex-wrap: nowrap;
+                                                    gap: 8px
+                                                }
+
+                                                .folio-tools>div {
+                                                    display: grid;
+                                                    grid-template-columns: 1fr 1fr;
+                                                    flex: 1;
+                                                    gap: 7px
+                                                }
+
+                                                .folio-tools button {
+                                                    font-size: 14px;
+                                                    text-align: center;
+                                                    padding: 11px 4px
+                                                }
+                                            }
+
+                                            /* Full-site responsive: 320px through 2560px */
+                                            @media (max-width: 1100px) {
+                                                .wrap {
+                                                    padding: 0 22px
+                                                }
+
+                                                .hero {
+                                                    padding-left: 22px;
+                                                    padding-right: 22px
+                                                }
+                                            }
+
+                                            @media (max-width: 900px) {
+                                                .wrap {
+                                                    padding: 0 20px
+                                                }
+
+                                                .hero {
+                                                    padding-left: 20px;
+                                                    padding-right: 20px
+                                                }
+
+                                                .page-hero {
+                                                    padding: 48px 0 10px
+                                                }
+
+                                                .page-hero h1,
+                                                .case-detail-hero h1,
+                                                .about-page-hero h1 {
+                                                    max-width: 18ch
+                                                }
+
+                                                .why-stage {
+                                                    max-width: 280px
+                                                }
+
+                                                footer nav a {
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    min-height: 40px;
+                                                    padding: 6px 0
+                                                }
+                                            }
+
+                                            @media (max-width: 760px) {
+                                                .wrap {
+                                                    padding: 0 16px
+                                                }
+
+                                                .hero {
+                                                    padding: 8px 16px 0
+                                                }
+
+                                                .hero .txt {
+                                                    margin-top: 22px;
+                                                    padding-bottom: 40px
+                                                }
+
+                                                .hero h1 {
+                                                    font-size: clamp(15px, 4.6vw, 22px);
+                                                    letter-spacing: .04em;
+                                                    white-space: normal
+                                                }
+
+                                                .logo img {
+                                                    height: 46px
+                                                }
+
+                                                nav {
+                                                    height: 70px
+                                                }
+
+                                                nav ul {
+                                                    top: 70px;
+                                                    height: calc(100dvh - 70px);
+                                                    padding: 20px 16px
+                                                }
+
+                                                .work-globe-hero {
+                                                    height: calc(100dvh - 70px - env(safe-area-inset-top, 0px))
+                                                }
+
+                                                section {
+                                                    padding: 56px 0
+                                                }
+
+                                                .head {
+                                                    margin-bottom: 28px
+                                                }
+
+                                                .head h2 {
+                                                    font-size: clamp(26px, 7.4vw, 36px)
+                                                }
+
+                                                .stats strong {
+                                                    font-size: clamp(34px, 10vw, 46px)
+                                                }
+
+                                                .stats span {
+                                                    font-size: 14px
+                                                }
+
+                                                .clients-kicker {
+                                                    font-size: 11px;
+                                                    letter-spacing: .16em;
+                                                    padding: 0 16px
+                                                }
+
+                                                .why {
+                                                    gap: 28px
+                                                }
+
+                                                .why-stage {
+                                                    max-width: min(100%, 260px)
+                                                }
+
+                                                .pill {
+                                                    margin-top: 40px;
+                                                    padding-top: 28px;
+                                                    gap: 24px
+                                                }
+
+                                                .page-hero h1 {
+                                                    font-size: clamp(30px, 8.6vw, 42px)
+                                                }
+
+                                                .cases .case-logo {
+                                                    min-height: 140px;
+                                                    padding: 12px
+                                                }
+
+                                                .cases img {
+                                                    height: 120px
+                                                }
+
+                                                .cases h3 {
+                                                    font-size: 22px
+                                                }
+
+                                                .svc-card h3 {
+                                                    font-size: 22px
+                                                }
+
+                                                .svc-intro .im {
+                                                    min-height: 0
+                                                }
+
+                                                .case-detail-hero .case-logo {
+                                                    min-height: 160px;
+                                                    padding: 18px
+                                                }
+
+                                                .edit-wrap {
+                                                    width: 92%
+                                                }
+
+                                                .enquiry {
+                                                    padding: 12px
+                                                }
+
+                                                footer {
+                                                    padding: 40px 0 24px
+                                                }
+
+                                                footer .foot-logo {
+                                                    height: 42px
+                                                }
+
+                                                .foot-bottom {
+                                                    margin-top: 28px;
+                                                    padding-top: 18px
+                                                }
+                                            }
+
+                                            @media (max-width: 480px) {
+                                                .hero h1 {
+                                                    font-size: clamp(15px, 4.8vw, 18px)
+                                                }
+
+                                                .acts .btn {
+                                                    min-height: 44px
+                                                }
+
+                                                .enquiry-card,
+                                                .enquiry-card.contact-square {
+                                                    width: 100%;
+                                                    max-height: calc(100dvh - 24px);
+                                                    padding: 24px 18px
+                                                }
+
+                                                .contact-square .contact-form h2 {
+                                                    font-size: 22px
+                                                }
+
+                                                .contact-square .contact-foot {
+                                                    flex-wrap: wrap
+                                                }
+                                            }
+
+                                            @media (max-width: 359px) {
+                                                .wrap {
+                                                    padding: 0 14px
+                                                }
+
+                                                .hero {
+                                                    padding-left: 14px;
+                                                    padding-right: 14px
+                                                }
+
+                                                .hero h1 {
+                                                    font-size: 14px;
+                                                    letter-spacing: .03em
+                                                }
+
+                                                .page-hero h1 {
+                                                    font-size: 28px
+                                                }
+
+                                                .head h2 {
+                                                    font-size: 24px
+                                                }
+
+                                                .stats strong {
+                                                    font-size: 32px
+                                                }
+
+                                                .clients-card {
+                                                    width: 148px;
+                                                    height: 78px
+                                                }
+                                            }
+
+                                            @media (max-height: 700px) {
+                                                .enquiry-card.contact-square {
+                                                    aspect-ratio: auto;
+                                                    max-height: calc(100dvh - 24px);
+                                                    overflow: auto
+                                                }
+                                            }
+
+                                            @media (min-width: 1600px) {
+
+                                                .wrap,
+                                                .hero {
+                                                    max-width: min(92vw, 1680px)
+                                                }
+
+                                                .hero .art {
+                                                    width: min(100%, 1420px)
+                                                }
+
+                                                .hero h1 {
+                                                    font-size: clamp(36px, 2.4vw, 52px)
+                                                }
+
+                                                .hero .txt {
+                                                    max-width: 980px;
+                                                    margin-top: 40px;
+                                                    padding-bottom: 80px
+                                                }
+
+                                                body {
+                                                    font-size: 18px
+                                                }
+
+                                                .head {
+                                                    max-width: 820px;
+                                                    margin-bottom: 56px
+                                                }
+
+                                                .head h2 {
+                                                    font-size: clamp(42px, 3.1vw, 64px)
+                                                }
+
+                                                .page-hero {
+                                                    padding: 88px 0 20px
+                                                }
+
+                                                .page-hero h1 {
+                                                    font-size: clamp(52px, 4vw, 80px)
+                                                }
+
+                                                .about-hero-art-wrap {
+                                                    max-width: min(96vw, 1880px)
+                                                }
+
+                                                .about-hero-copy {
+                                                    gap: 36px 72px;
+                                                    padding-top: 52px
+                                                }
+
+                                                .why {
+                                                    gap: 42px
+                                                }
+
+                                                .why-stage {
+                                                    max-width: 380px
+                                                }
+
+                                                .clients-card {
+                                                    width: 228px;
+                                                    height: 108px
+                                                }
+
+                                                .clients-card img {
+                                                    max-height: 66px
+                                                }
+
+                                                .home-services-stage {
+                                                    --card-size: clamp(148px, 8.2cqw, 196px);
+                                                    --card-height: clamp(214px, 12.4cqw, 286px)
+                                                }
+
+                                                .work-page .wrap {
+                                                    max-width: min(92vw, 1760px)
+                                                }
+
+                                                .folio-inner {
+                                                    max-width: 1760px
+                                                }
+
+                                                .look-layout {
+                                                    max-width: 1760px
+                                                }
+
+                                                .edit-wrap {
+                                                    max-width: 1680px
+                                                }
+
+                                                .svc-card h3 {
+                                                    font-size: 26px
+                                                }
+
+                                                .cases h3 {
+                                                    font-size: 26px
+                                                }
+                                            }
+
+                                            @media (min-width: 2200px) {
+
+                                                .wrap,
+                                                .hero {
+                                                    max-width: min(90vw, 2040px)
+                                                }
+
+                                                .hero .art {
+                                                    width: min(100%, 1720px)
+                                                }
+
+                                                .hero h1 {
+                                                    font-size: clamp(44px, 2.2vw, 60px)
+                                                }
+
+                                                .about-hero-art-wrap {
+                                                    max-width: min(94vw, 2160px)
+                                                }
+
+                                                .why-stage {
+                                                    max-width: 440px
+                                                }
+
+                                                .clients-card {
+                                                    width: 252px;
+                                                    height: 118px;
+                                                    padding: 12px 18px
+                                                }
+
+                                                .home-services-stage {
+                                                    --card-size: clamp(176px, 7.6cqw, 228px);
+                                                    --card-height: clamp(256px, 11.6cqw, 332px)
+                                                }
+
+                                                .work-page .wrap,
+                                                .folio-inner,
+                                                .look-layout,
+                                                .edit-wrap {
+                                                    max-width: min(90vw, 2040px)
+                                                }
+
+                                                .work-globe-hero {
+                                                    min-height: 860px
+                                                }
+
+                                                .svc-card .im {
+                                                    aspect-ratio: 16/9
+                                                }
+
+                                                .cases .case-logo {
+                                                    min-height: 220px
+                                                }
+
+                                                .cases img {
+                                                    height: 180px
+                                                }
+                                            }

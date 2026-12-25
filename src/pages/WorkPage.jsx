@@ -1,367 +1,641 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import AppLink from "../components/AppLink";
-import ProjectDeck from "../components/ProjectDeck";
-import { ARTWORK, FRAME_RATIOS, IMAGES, WORK, WORK_COVERS, WORK_FILTERS } from "../data/work";
-import { caseSlug } from "../utils/routing";
+import "./WorkPage.css";
 
-const HERO_FRAME_IDS = [
-  1014, 1095, 1096, 1132, 1378, 1379, 870, 1426, 867, 979, 1188,
-  1213, 1012, 868, 1130, 1041, 1047, 1053, 1425, 1065, 1071,
+const BAND_IMAGES = [
+  { src: "/work-page/jewel2.webp", w: 506, h: 634 },
+  { src: "/work-page/tl-a3.webp", w: 480, h: 644 },
+  { src: "/work-page/fc-s5.webp", w: 876, h: 985 },
+  { src: "/work-page/of-tee.webp", w: 864, h: 941 },
+  { src: "/work-page/jub2.webp", w: 622, h: 624 },
+  { src: "/work-page/devnik1.webp", w: 451, h: 468 },
+  { src: "/work-page/tl-a1.webp", w: 482, h: 644 },
+  { src: "/work-page/jewel3.webp", w: 588, h: 648 },
+  { src: "/work-page/fc-s2.webp", w: 868, h: 868 },
+  { src: "/work-page/jub1.webp", w: 622, h: 624 },
 ];
 
-const TITLE_BY_FRAME = Object.fromEntries(
-  WORK.flatMap(([key, title]) => (ARTWORK[key] || [key]).map((id) => [String(id), title]))
-);
+const PACKAGING_ITEMS = [
+  { src: "/work-page/ketchup.webp", w: 1400, h: 677, title: "Surabhi", sub: "Tomato ketchup", big: true },
+  { src: "/work-page/bites.webp", w: 1400, h: 677, title: "Bite's", sub: "Cookies" },
+  { src: "/work-page/natura.webp", w: 1400, h: 677, title: "Natura", sub: "Fruit juice" },
+  { src: "/work-page/chutney2.webp", w: 1400, h: 677, title: "Surabhi", sub: "Schezwan chutney", big: true },
+  { src: "/work-page/coffee.webp", w: 1400, h: 677, title: "Thai Coffee", sub: "Coffee" },
+  { src: "/work-page/plink.webp", w: 1400, h: 677, title: "Plink", sub: "Skin care" },
+  { src: "/work-page/ghee.webp", w: 1400, h: 677, title: "Goodness", sub: "A2 ghee", big: true },
+  { src: "/work-page/milk1.webp", w: 1017, h: 572, title: "Goodness", sub: "A2 milk bottle" },
+  { src: "/work-page/milk2.webp", w: 1022, h: 572, title: "Goodness", sub: "A2 milk carton" },
+  { src: "/work-page/verity.webp", w: 1050, h: 792, title: "Verity", sub: "Perfume", big: true },
+  { src: "/work-page/vigor.webp", w: 1083, h: 720, title: "Urban Vigor", sub: "Hair care" },
+  { src: "/work-page/clear.webp", w: 1083, h: 720, title: "Body Lotion", sub: "Skin care" },
+  { src: "/work-page/obrya.webp", w: 1400, h: 677, title: "Obrja Bites", sub: "Cookies", big: true },
+  { src: "/work-page/honey.webp", w: 1400, h: 677, title: "Organic Honey", sub: "Food" },
+  { src: "/work-page/amla.webp", w: 1400, h: 677, title: "Amla Candy", sub: "Confectionery" },
+  { src: "/work-page/chutney1.webp", w: 1400, h: 677, title: "Surabhi", sub: "Chutney pouch" },
+  { src: "/work-page/pretzel.webp", w: 1400, h: 677, title: "Flat Pretzels", sub: "Snacks" },
+];
 
-const HERO_CARDS = HERO_FRAME_IDS.map((id) => ({
-  id: String(id),
-  title: TITLE_BY_FRAME[String(id)] || "Selected work",
-  src: `/images/portfolio/${id}.jpg`,
-  ratio: FRAME_RATIOS[id] || 1.5,
-}));
+const WEBSITES = [
+  { href: "https://www.financialclinik.in", src: "/work-page/web-fc.webp", w: 588, h: 871, title: "Financial Clinik" },
+  { href: "https://www.tlwccanada.ca", src: "/work-page/web-tlwc.webp", w: 588, h: 871, title: "TLWC" },
+  { href: "https://www.devnikghana.com", src: "/work-page/web-devnik.webp", w: 589, h: 871, title: "Devnik Ghana" },
+  { href: "https://www.swastikrealtygroup.com", src: "/work-page/web-swastik.webp", w: 589, h: 871, title: "Swastik Realty Group" },
+];
 
-const AUTO_SPEED = (2 * Math.PI) / 56000;
+const CATEGORIES = [
+  ["campaigns", "Campaigns"],
+  ["packaging", "Packaging"],
+  ["identity", "Identity"],
+  ["websites", "Websites"],
+];
 
-function clamp(value, min, max) {
-  return Math.min(Math.max(value, min), max);
-}
+export default function WorkPage({ onContact }) {
+  const rootRef = useRef(null);
+  const heroRef = useRef(null);
+  const trailRef = useRef(null);
+  const navRef = useRef(null);
+  const inkRef = useRef(null);
+  const barRef = useRef(null);
 
-function hypot3(v) {
-  return Math.hypot(v.x, v.y, v.z);
-}
+  const [activeNav, setActiveNav] = useState("campaigns");
+  const [shotIndex, setShotIndex] = useState(null);
 
-function normalize3(v) {
-  const length = hypot3(v);
-  return length < 1e-9 ? { x: 0, y: 0, z: 0 } : { x: v.x / length, y: v.y / length, z: v.z / length };
-}
-
-function normalizeQ(q) {
-  const length = Math.hypot(q.x, q.y, q.z, q.w);
-  return length < 1e-9
-    ? { x: 0, y: 0, z: 0, w: 1 }
-    : { x: q.x / length, y: q.y / length, z: q.z / length, w: q.w / length };
-}
-
-function multiplyQ(a, b) {
-  return normalizeQ({
-    x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
-    y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
-    z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
-    w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
-  });
-}
-
-function axisAngle(axis, angle) {
-  const n = normalize3(axis);
-  const half = angle / 2;
-  const s = Math.sin(half);
-  return normalizeQ({ x: n.x * s, y: n.y * s, z: n.z * s, w: Math.cos(half) });
-}
-
-function rotatePoint(point, q) {
-  const n = normalizeQ(q);
-  const tx = 2 * (n.y * point.z - n.z * point.y);
-  const ty = 2 * (n.z * point.x - n.x * point.z);
-  const tz = 2 * (n.x * point.y - n.y * point.x);
-  return {
-    x: point.x + n.w * tx + (n.y * tz - n.z * ty),
-    y: point.y + n.w * ty + (n.z * tx - n.x * tz),
-    z: point.z + n.w * tz + (n.x * ty - n.y * tx),
-  };
-}
-
-function fibonacciSphere(count) {
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  return Array.from({ length: count }, (_, index) => {
-    const y = 1 - (2 * (index + 0.5)) / count;
-    const radius = Math.sqrt(Math.max(0, 1 - y * y));
-    return {
-      x: Math.cos(index * golden) * radius,
-      y,
-      z: Math.sin(index * golden) * radius,
-    };
-  });
-}
-
-function projectFrames([key, title]) {
-  const ids = ARTWORK[key] || [key];
-  return ids.map((id, index) => ({
-    ratio: FRAME_RATIOS[id],
-    src: IMAGES[id] || `/images/portfolio/${id}.jpg`,
-    title: ids.length > 1 ? `${title} (${index + 1}/${ids.length})` : title,
-  }));
-}
-
-export default function WorkPage({ workGroups }) {
-  const [playing, setPlaying] = useState(() =>
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  const allShots = useMemo(
+    () => [
+      { src: "/work-page/jewel1.webp", caption: "A&B Jewels" },
+      { src: "/work-page/jewel2.webp", caption: "A&B Jewels" },
+      { src: "/work-page/jewel3.webp", caption: "A&B Jewels" },
+      { src: "/work-page/noble1.webp", caption: "Noble Hospital" },
+      { src: "/work-page/noble2.webp", caption: "Noble Hospital" },
+      { src: "/work-page/noble3.webp", caption: "Noble Hospital" },
+      { src: "/work-page/noble4.webp", caption: "Noble Hospital" },
+      { src: "/work-page/jub1.webp", caption: "Jubilee" },
+      { src: "/work-page/jub2.webp", caption: "Jubilee" },
+      { src: "/work-page/jub3.webp", caption: "Jubilee" },
+      ...PACKAGING_ITEMS.map((item) => ({
+        src: item.src,
+        caption: `${item.title} · ${item.sub}`,
+      })),
+      { src: "/work-page/high1.webp", caption: "7 High" },
+      { src: "/work-page/high2.webp", caption: "7 High" },
+      { src: "/work-page/high3.webp", caption: "7 High" },
+      { src: "/work-page/pump.webp", caption: "Pump Chew" },
+      { src: "/work-page/noble5.webp", caption: "Noble Hospital" },
+    ],
+    []
   );
-  const [activeCard, setActiveCard] = useState(null);
-  const stageRef = useRef(null);
-  const motionRef = useRef({
-    orientation: axisAngle({ x: 1, y: 0, z: 0 }, -0.07),
-    dragging: false,
-    dragged: false,
-    lastX: 0,
-    lastY: 0,
-    lastTime: 0,
-    pointerId: null,
-    resumeAt: 0,
-  });
 
+  // Scroll progress bar & category intersection observer
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => setPlaying(!motion.matches);
-    motion.addEventListener("change", syncMotion);
-    return () => motion.removeEventListener("change", syncMotion);
+    const root = rootRef.current;
+    if (!root) return undefined;
+
+    const updateBar = () => {
+      if (!barRef.current) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      barRef.current.style.transform = `scaleX(${window.scrollY / max})`;
+    };
+    updateBar();
+    window.addEventListener("scroll", updateBar, { passive: true });
+
+    const sectionIo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveNav(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    root.querySelectorAll("section.s").forEach((s) => sectionIo.observe(s));
+
+    return () => {
+      window.removeEventListener("scroll", updateBar);
+      sectionIo.disconnect();
+    };
   }, []);
 
+  // Update sticky nav ink underline
   useEffect(() => {
-    if (!activeCard) return undefined;
-    const onKey = (event) => {
-      if (event.key === "Escape") setActiveCard(null);
+    const moveInk = () => {
+      const nav = navRef.current;
+      const ink = inkRef.current;
+      if (!nav || !ink) return;
+      const btn = nav.querySelector("button.on");
+      ink.style.opacity = btn ? "1" : "0";
+      if (btn) {
+        ink.style.transform = `translateX(${btn.offsetLeft}px) scaleX(${btn.offsetWidth})`;
+      }
+    };
+    moveInk();
+    window.addEventListener("resize", moveInk);
+    return () => window.removeEventListener("resize", moveInk);
+  }, [activeNav]);
+
+  // Scroll reveal animations
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !("IntersectionObserver" in window)) return undefined;
+
+    root.classList.add("js");
+    const revealEls = root.querySelectorAll(".shot,.sh,.pj-head,figcaption,.site,.wk-cta>*");
+    revealEls.forEach((el) => {
+      if (!el.matches(".shot,.sh")) el.classList.add("r");
+    });
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        let n = 0;
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const delay = Math.min(n++, 5) * 90;
+          el.style.setProperty("--d", `${delay}ms`);
+          el.classList.add("in");
+          io.unobserve(el);
+          window.setTimeout(() => el.classList.add("done"), 1700 + delay);
+        });
+      },
+      { rootMargin: "0px 0px -6% 0px" }
+    );
+
+    revealEls.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // Hero cursor trail & background parallax
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const hero = heroRef.current;
+    const box = trailRef.current;
+    if (!hero || !box) return undefined;
+
+    const trailSources = Array.from(
+      new Set([
+        ...BAND_IMAGES.map((i) => i.src),
+        ...PACKAGING_ITEMS.map((i) => i.src),
+      ])
+    );
+
+    let n = 0;
+    let z = 0;
+    let last = null;
+    let user = 0;
+    const E = "cubic-bezier(.16,1,.3,1)";
+
+    const drop = (x, y, dx, dy) => {
+      const img = new Image();
+      img.src = trailSources[n++ % trailSources.length];
+      img.alt = "";
+      img.style.zIndex = String(++z);
+      box.appendChild(img);
+
+      const w = img.offsetWidth / 2;
+      const q = img.offsetWidth * 0.625;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const r = Math.max(-12, Math.min(12, ux * 10 + (n % 2 ? 3 : -3)));
+      const at = (ox, oy, s, rr) =>
+        `translate(${x - w + ox}px,${y - q + oy}px) rotate(${rr}deg) scale(${s})`;
+
+      img
+        .animate(
+          [
+            {
+              opacity: 0,
+              transform: at(-ux * 70, -uy * 70, 0.6, 0),
+              clipPath: "inset(40% 40% 40% 40%)",
+            },
+            {
+              opacity: 1,
+              transform: at(0, 0, 1, r),
+              clipPath: "inset(0% 0% 0% 0%)",
+              offset: 0.3,
+            },
+            {
+              opacity: 1,
+              transform: at(ux * 18, uy * 18, 1, r),
+              clipPath: "inset(0% 0% 0% 0%)",
+              offset: 0.68,
+            },
+            {
+              opacity: 0,
+              transform: at(ux * 30, uy * 30 + 70, 0.75, r * 1.6),
+              clipPath: "inset(0% 0% 0% 0%)",
+            },
+          ],
+          { duration: 1700, easing: E, fill: "both" }
+        )
+        .addEventListener("finish", () => img.remove());
+
+      while (box.children.length > 10) box.firstChild.remove();
+    };
+
+    const onPointerMove = (e) => {
+      const b = hero.getBoundingClientRect();
+      if (performance.now() - user > 2500) last = null;
+      user = performance.now();
+      const x = e.clientX - b.left;
+      const y = e.clientY - b.top;
+      if (!last) {
+        last = [x, y];
+      } else {
+        const dx = x - last[0];
+        const dy = y - last[1];
+        if (Math.hypot(dx, dy) > 95) {
+          drop(x, y, dx, dy);
+          last = [x, y];
+        }
+      }
+    };
+
+    hero.addEventListener("pointermove", onPointerMove);
+    return () => hero.removeEventListener("pointermove", onPointerMove);
+  }, []);
+
+  // Lightbox keyboard navigation
+  useEffect(() => {
+    if (shotIndex === null) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") setShotIndex(null);
+      else if (e.key === "ArrowRight") setShotIndex((i) => (i + 1) % allShots.length);
+      else if (e.key === "ArrowLeft")
+        setShotIndex((i) => (i - 1 + allShots.length) % allShots.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeCard]);
+  }, [shotIndex, allShots.length]);
 
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return undefined;
-    const nodes = Array.from(stage.querySelectorAll(".work-globe-card"));
-    const points = fibonacciSphere(nodes.length);
-    const layout = {
-      width: 0,
-      height: 0,
-      cardWidth: 0,
-      radiusX: 0,
-      radiusY: 0,
-      radiusZ: 0,
-      centerOffsetY: 0,
-    };
-    let raf = 0;
-    let last = performance.now();
+  const openShotBySrc = (src) => {
+    const idx = allShots.findIndex((s) => s.src === src);
+    setShotIndex(idx >= 0 ? idx : 0);
+  };
 
-    const measure = () => {
-      const rect = stage.getBoundingClientRect();
-      const mobile = window.innerWidth <= 760 || window.innerHeight <= 560;
-      const cardWidth = nodes[0]?.offsetWidth || (mobile ? 96 : 180);
-      const gap = mobile ? clamp(cardWidth * 0.045, 6, 14) : clamp(cardWidth * 0.08, 10, 18);
-      const radiusXBase = Math.max((rect.width - cardWidth - 2 * gap) / 2, 1);
-      const maxCardHeight = Math.max(...nodes.map((node) => node.offsetHeight || 0), cardWidth);
-      const padTop = clamp(rect.height * (mobile ? 0.016 : 0.022), mobile ? 8 : 12, mobile ? 14 : 18);
-      const padBottom = clamp(rect.height * (mobile ? 0.012 : 0.018), mobile ? 6 : 10, mobile ? 12 : 16);
-      const radiusYBase = Math.max((rect.height - maxCardHeight - padTop - padBottom) / 2, 1);
-      const spread = 3.6 / Math.sqrt(11.96);
-      layout.width = rect.width;
-      layout.height = rect.height;
-      layout.cardWidth = cardWidth;
-      layout.radiusX = radiusXBase / spread;
-      layout.radiusY = radiusYBase / spread;
-      layout.radiusZ = Math.sqrt(layout.radiusX * layout.radiusY);
-      layout.centerOffsetY = (padTop - padBottom) / 2;
-    };
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
-    const render = (now) => {
-      const dt = Math.min(Math.max(now - last, 0), 80);
-      last = now;
-      const motion = motionRef.current;
-      if (playing && !motion.dragging && !activeCard && now >= motion.resumeAt) {
-        motion.orientation = multiplyQ(axisAngle({ x: 0, y: 1, z: 0 }, dt * AUTO_SPEED), motion.orientation);
-      }
-
-      const { radiusX, radiusY, radiusZ, centerOffsetY } = layout;
-      if (radiusX > 0 && radiusY > 0 && radiusZ > 0) {
-        const perspective = 3.6 * radiusZ;
-        const projected = points.map((point) => {
-          const rotated = rotatePoint(point, motion.orientation);
-          const x = rotated.x * radiusX;
-          const y = rotated.y * radiusY;
-          const z = rotated.z * radiusZ;
-          const scale = perspective / Math.max(perspective - z, 1.6 * radiusZ);
-          return {
-            z,
-            x: x * scale,
-            y: -y * scale + centerOffsetY,
-          };
-        });
-        const order = projected.map((_, index) => index).sort((a, b) => projected[a].z - projected[b].z);
-        const zIndex = Array(projected.length);
-        order.forEach((index, rank) => {
-          zIndex[index] = projected[index].z >= 0 ? 520 + rank : 200 + rank;
-        });
-
-        nodes.forEach((node, index) => {
-          const item = projected[index];
-          const depth = clamp((item.z / radiusZ + 1) / 2, 0, 1);
-          const eased = clamp((depth - 0.12) / 0.44, 0, 1);
-          const smooth = eased * eased * (3 - 2 * eased);
-          node.style.transform = `translate3d(${item.x.toFixed(2)}px, ${item.y.toFixed(2)}px, 0) scale(${(0.88 + 0.12 * smooth).toFixed(4)})`;
-          node.style.opacity = (0.38 + 0.62 * smooth).toFixed(3);
-          node.style.zIndex = String(zIndex[index]);
-        });
-      }
-
-      raf = window.requestAnimationFrame(render);
-    };
-
-    measure();
-    raf = window.requestAnimationFrame(render);
-    const observer = new ResizeObserver(measure);
-    observer.observe(stage);
-    window.addEventListener("resize", measure);
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf);
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [playing, activeCard]);
-
-  const [filter, setFilter] = useState("all");
-  const groups = WORK_COVERS.map((cover) => {
-    const group = workGroups.find((items) => items.some(([key]) => key === cover));
-    return group
-      .filter(([, , type]) => filter === "all" || type === filter)
-      .sort(([a], [b]) => Number(b === cover) - Number(a === cover));
-  }).filter((group) => group.length);
-  const decks = groups.map((group) => group.flatMap(projectFrames));
-
-  function onPointerDown(event) {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    const motion = motionRef.current;
-    motion.pointerId = event.pointerId;
-    motion.dragging = false;
-    motion.dragged = false;
-    motion.lastX = event.clientX;
-    motion.lastY = event.clientY;
-    motion.lastTime = performance.now();
-  }
-
-  function onPointerMove(event) {
-    const motion = motionRef.current;
-    if (motion.pointerId !== event.pointerId) return;
-    const dx = event.clientX - motion.lastX;
-    const dy = event.clientY - motion.lastY;
-    if (!motion.dragging) {
-      if (Math.hypot(dx, dy) < (event.pointerType === "touch" ? 10 : 6)) return;
-      if (event.pointerType === "touch" && Math.abs(dy) > Math.abs(dx) * 1.2) {
-        motion.pointerId = null;
-        return;
-      }
-      motion.dragging = true;
-      motion.dragged = true;
-      stageRef.current?.setPointerCapture?.(event.pointerId);
-    }
-    const width = clamp(stageRef.current?.clientWidth || 390, 390, 1000);
-    const sensitivity = clamp(3.45 / width, 0.00345, 0.00885);
-    const yaw = dx * sensitivity;
-    const pitch = dy * sensitivity * 0.9 * (event.pointerType === "touch" ? 0.85 : 1);
-    const amount = Math.hypot(pitch, yaw);
-    if (amount > 0) {
-      motion.orientation = multiplyQ(axisAngle({ x: pitch, y: yaw, z: 0 }, amount), motion.orientation);
-    }
-    motion.lastX = event.clientX;
-    motion.lastY = event.clientY;
-    motion.lastTime = performance.now();
-  }
-
-  function onPointerUp(event) {
-    const motion = motionRef.current;
-    if (motion.pointerId !== event.pointerId) return;
-    motion.pointerId = null;
-    motion.dragging = false;
-    motion.resumeAt = performance.now() + 900;
-  }
-
-  function openCard(card, event) {
-    if (motionRef.current.dragged) {
-      event.preventDefault();
-      motionRef.current.dragged = false;
-      return;
-    }
-    setActiveCard(card);
-  }
+  const currentShot = shotIndex !== null ? allShots[shotIndex] : null;
 
   return (
-    <section className="folio" id="work">
-      <div
-        className={`work-globe-hero${activeCard ? " zoomed" : ""}`}
-        ref={stageRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-      >
-        <div className="work-globe-center">
-          <h1>
-            Selected
-            <br />
-            work.
-          </h1>
-          <p>
-            Identities, campaigns, websites and social worlds we have built for
-            our clients.
-          </p>
-        </div>
+    <div ref={rootRef} className="wk-page">
+      <div ref={barRef} className="wk-bar" aria-hidden="true" />
 
-        <div className="work-globe-layer" aria-label="Featured work gallery">
-          {HERO_CARDS.map((card) => (
-            <button
-              key={card.id}
-              type="button"
-              className="work-globe-card"
-              style={{ aspectRatio: `${card.ratio} / 1` }}
-              onClick={(event) => openCard(card, event)}
-              aria-label={`View ${card.title}`}
-            >
-              <img src={card.src} alt="" />
-            </button>
-          ))}
-        </div>
+      <div ref={heroRef} className="wk-hero">
+        <div ref={trailRef} className="trail" aria-hidden="true" />
+        <small>Mindfull · Our work</small>
+        <h1 aria-label="Made to be remembered.">
+          <span className="w wk-nowrap" aria-hidden="true">
+            <span style={{ "--i": 0 }}>Made to be</span>
+          </span>
+          <br />
+          <span className="w" aria-hidden="true">
+            <span style={{ "--i": 1 }}>remembered.</span>
+          </span>
+        </h1>
+        <p>Campaigns, packaging, identities and websites.</p>
       </div>
 
-      {activeCard ? (
-        <div
-          className="work-globe-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeCard.title}
-          onClick={() => setActiveCard(null)}
-        >
-          <div className="work-globe-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <p>{activeCard.title}</p>
-            <img src={activeCard.src} alt={activeCard.title} />
+      <div className="band" aria-hidden="true">
+        <div className="track">
+          <div>
+            {BAND_IMAGES.map((img, i) => (
+              <img key={`a-${i}`} src={img.src} width={img.w} height={img.h} alt="" />
+            ))}
           </div>
-        </div>
-      ) : null}
-
-      <div className="folio-inner">
-        <div className="folio-tools">
-          <div role="group" aria-label="Filter portfolio">
-            {WORK_FILTERS.map(([id, label]) => (
-              <button key={id} aria-pressed={filter === id} onClick={() => setFilter(id)}>
-                {label}
-              </button>
+          <div>
+            {BAND_IMAGES.map((img, i) => (
+              <img key={`b-${i}`} src={img.src} width={img.w} height={img.h} alt="" />
             ))}
           </div>
         </div>
-        <div className="project-wall">
-          {groups.map((group, index) => (
-            <ProjectDeck
-              key={filter + group[0][0]}
-              frames={decks[index]}
-              playing={playing}
-              brand={caseSlug(group[0][1].split(" \u00b7 ")[0])}
-            />
+      </div>
+
+      <nav ref={navRef} className="wk-nav" aria-label="Work categories">
+        {CATEGORIES.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            className={activeNav === id ? "on" : undefined}
+            onClick={() => scrollToSection(id)}
+          >
+            {label}
+          </button>
+        ))}
+        <i ref={inkRef} className="ink" aria-hidden="true" />
+      </nav>
+
+      <section className="s" id="campaigns">
+        <div className="sh">
+          <i>01</i>
+          <h2>Campaigns</h2>
+          <p>Ideas built to stop the eye, across magazines, hoardings and social media.</p>
+        </div>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>A&amp;B Jewels</h3>
+            <small>Jewellery · Dubai</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.993 }}
+                onClick={() => openShotBySrc("/work-page/jewel1.webp")}
+              >
+                <img loading="lazy" src="/work-page/jewel1.webp" width={580} height={584} alt="A&B Jewels" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.798 }}
+                onClick={() => openShotBySrc("/work-page/jewel2.webp")}
+              >
+                <img loading="lazy" src="/work-page/jewel2.webp" width={506} height={634} alt="A&B Jewels" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.907 }}
+                onClick={() => openShotBySrc("/work-page/jewel3.webp")}
+              >
+                <img loading="lazy" src="/work-page/jewel3.webp" width={588} height={648} alt="A&B Jewels" />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>Noble Hospital</h3>
+            <small>Healthcare</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 2.016 }}
+                onClick={() => openShotBySrc("/work-page/noble1.webp")}
+              >
+                <img loading="lazy" src="/work-page/noble1.webp" width={996} height={494} alt="Noble Hospital" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 2.026 }}
+                onClick={() => openShotBySrc("/work-page/noble2.webp")}
+              >
+                <img loading="lazy" src="/work-page/noble2.webp" width={1001} height={494} alt="Noble Hospital" />
+              </button>
+            </div>
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 2.019 }}
+                onClick={() => openShotBySrc("/work-page/noble3.webp")}
+              >
+                <img loading="lazy" src="/work-page/noble3.webp" width={957} height={474} alt="Noble Hospital" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 1.903 }}
+                onClick={() => openShotBySrc("/work-page/noble4.webp")}
+              >
+                <img loading="lazy" src="/work-page/noble4.webp" width={902} height={474} alt="Noble Hospital" />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>Jubilee</h3>
+            <small>Senior living</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.997 }}
+                onClick={() => openShotBySrc("/work-page/jub1.webp")}
+              >
+                <img loading="lazy" src="/work-page/jub1.webp" width={622} height={624} alt="Jubilee" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.997 }}
+                onClick={() => openShotBySrc("/work-page/jub2.webp")}
+              >
+                <img loading="lazy" src="/work-page/jub2.webp" width={622} height={624} alt="Jubilee" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 0.997 }}
+                onClick={() => openShotBySrc("/work-page/jub3.webp")}
+              >
+                <img loading="lazy" src="/work-page/jub3.webp" width={622} height={624} alt="Jubilee" />
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section className="s dark" id="packaging">
+        <div className="sh">
+          <i>02</i>
+          <h2>Packaging</h2>
+          <p>Packs designed to stand out on the shelf and tell you what is inside.</p>
+        </div>
+        <div className="packs">
+          {PACKAGING_ITEMS.map((item) => (
+            <figure key={item.src} className={`pk${item.big ? " big" : ""}`}>
+              <button
+                type="button"
+                className="shot"
+                onClick={() => openShotBySrc(item.src)}
+              >
+                <img
+                  loading="lazy"
+                  src={item.src}
+                  width={item.w}
+                  height={item.h}
+                  alt={`${item.title} ${item.sub}`}
+                />
+              </button>
+              <figcaption>
+                <b>{item.title}</b>
+                <span>{item.sub}</span>
+              </figcaption>
+            </figure>
           ))}
         </div>
-        <div className="folio-end">
-          <h2>
-            Behind the <em>work.</em>
-          </h2>
-          <AppLink href="/case-studies">Explore case studies &#8599;</AppLink>
+      </section>
+
+      <section className="s" id="identity">
+        <div className="sh">
+          <i>03</i>
+          <h2>Identity</h2>
+          <p>Logos and the things they live on, from uniforms to storefronts.</p>
         </div>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>7 High</h3>
+            <small>Restaurant</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 1.991 }}
+                onClick={() => openShotBySrc("/work-page/high1.webp")}
+              >
+                <img loading="lazy" src="/work-page/high1.webp" width={1095} height={550} alt="7 High" />
+              </button>
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 1.989 }}
+                onClick={() => openShotBySrc("/work-page/high2.webp")}
+              >
+                <img loading="lazy" src="/work-page/high2.webp" width={1094} height={550} alt="7 High" />
+              </button>
+            </div>
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 5.96 }}
+                onClick={() => openShotBySrc("/work-page/high3.webp")}
+              >
+                <img loading="lazy" src="/work-page/high3.webp" width={1800} height={302} alt="7 High" />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>Pump Chew</h3>
+            <small>Energy gum</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 2.381 }}
+                onClick={() => openShotBySrc("/work-page/pump.webp")}
+              >
+                <img loading="lazy" src="/work-page/pump.webp" width={1400} height={588} alt="Pump Chew" />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article className="pj">
+          <div className="pj-head">
+            <h3>Noble Hospital</h3>
+            <small>Brand applications</small>
+          </div>
+          <div className="rows">
+            <div className="row">
+              <button
+                type="button"
+                className="shot"
+                style={{ "--r": 3.114 }}
+                onClick={() => openShotBySrc("/work-page/noble5.webp")}
+              >
+                <img loading="lazy" src="/work-page/noble5.webp" width={1800} height={578} alt="Noble Hospital" />
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section className="s wk-websites" id="websites">
+        <div className="sh">
+          <i>04</i>
+          <h2>Websites</h2>
+          <p>Sites that carry each brand onto every screen.</p>
+        </div>
+        <div className="sites">
+          {WEBSITES.map((site) => (
+            <a
+              key={site.title}
+              className="site"
+              href={site.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <figure>
+                <img
+                  loading="lazy"
+                  src={site.src}
+                  width={site.w}
+                  height={site.h}
+                  alt={`${site.title} website`}
+                />
+              </figure>
+              <h3>{site.title}</h3>
+              <span>Visit site ↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <div className="wk-cta">
+        <h2>Let’s make yours next.</h2>
+        <a href="#contact" onClick={onContact}>
+          Start a project
+        </a>
+        <AppLink href="/case-studies">Read case studies</AppLink>
       </div>
-    </section>
+
+      {currentShot ? (
+        <div
+          className="wk-dialog"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Image preview"
+          onClick={() => setShotIndex(null)}
+        >
+          <div className="wk-dialog-inner" onClick={(e) => e.stopPropagation()}>
+            <button type="button" onClick={() => setShotIndex(null)}>
+              Close ✕
+            </button>
+            <img src={currentShot.src} alt={currentShot.caption} />
+            <p>
+              <button
+                type="button"
+                aria-label="Previous"
+                onClick={() =>
+                  setShotIndex((i) => (i - 1 + allShots.length) % allShots.length)
+                }
+              >
+                ←
+              </button>
+              <span>{currentShot.caption}</span>
+              <button
+                type="button"
+                aria-label="Next"
+                onClick={() => setShotIndex((i) => (i + 1) % allShots.length)}
+              >
+                →
+              </button>
+            </p>
+          </div>
+        </div>
+      ) : null}
+    </div>
   );
 }
