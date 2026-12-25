@@ -710,38 +710,74 @@ details ul {
 }
 
 footer {
-    background: #0d0b22;
+    background: #05060f;
     color: #9a9bb8;
-    padding: 36px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 56px 0 32px;
     font-size: 14px;
-    letter-spacing: .4px
+    letter-spacing: .3px
 }
 
 footer .wrap {
+    display: block
+}
+
+.foot-top {
     display: grid;
-    grid-template-columns: 1.2fr 2fr auto;
-    align-items: center;
-    gap: 18px
+    grid-template-columns: 1.3fr 1.6fr 1fr;
+    align-items: start;
+    gap: 32px
+}
+
+.foot-brand p {
+    margin: 10px 0 0;
+    max-width: 30ch;
+    color: #7f82a3;
+    font-size: 14px;
+    line-height: 1.55
 }
 
 footer .foot-logo {
-    height: 52px;
-    width: auto;
-    margin-bottom: 6px
-}
-
-footer span {
-    display: block
+    height: 48px;
+    width: auto
 }
 
 footer nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px
+    gap: 10px 22px;
+    padding-top: 6px
 }
 
-footer nav a:hover {
+footer nav a,
+.foot-contact a {
+    color: #c2c4dc;
+    transition: color .2s
+}
+
+footer nav a:hover,
+.foot-contact a:hover {
     color: #fff
+}
+
+.foot-contact {
+    display: grid;
+    gap: 8px;
+    justify-items: end;
+    padding-top: 4px
+}
+
+.foot-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #6d7091;
+    font-size: 13px
 }
 
 .cases {
@@ -2232,6 +2268,8 @@ footer nav a:hover {
     left: 50%;
     bottom: 20px;
     transform: translateX(-50%);
+    width: max-content;
+    padding: 0;
     z-index: 5;
     margin: 0
 }
@@ -2239,7 +2277,8 @@ footer nav a:hover {
 .home-services .btn.o {
     color: #fff;
     border-color: rgba(255, 255, 255, 0.55);
-    background: rgba(5, 6, 15, 0.45)
+    background: rgba(5, 6, 15, 0.45);
+    white-space: nowrap
 }
 
 @media (max-width: 900px) {
@@ -2275,6 +2314,16 @@ footer nav a:hover {
     .planet-service {
         border-radius: 12px;
         padding: 0
+    }
+
+    .home-services .home-more {
+        bottom: 12px
+    }
+
+    .home-services .btn.o {
+        padding: 8px 18px;
+        font-size: 12px;
+        letter-spacing: 1px
     }
 }
 
@@ -2605,8 +2654,13 @@ footer nav a:hover {
         columns: 2
     }
 
-    footer .wrap {
-        grid-template-columns: 1fr
+    .foot-top {
+        grid-template-columns: 1fr;
+        gap: 24px
+    }
+
+    .foot-contact {
+        justify-items: start
     }
 
     .case-detail-hero {
@@ -3842,11 +3896,16 @@ footer nav a:hover {
     }
 
     footer {
-        padding: 28px 0
+        padding: 40px 0 24px
     }
 
     footer .foot-logo {
-        height: 44px
+        height: 42px
+    }
+
+    .foot-bottom {
+        margin-top: 28px;
+        padding-top: 18px
     }
 }
 

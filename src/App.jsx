@@ -213,17 +213,39 @@ export default function App() {
 
       <footer>
         <div className="wrap">
-          <div>
-            <img className="foot-logo" src="/images/mindfull-logo-white.png" alt="Mindfull — Design · Digital · Branding" />
-          </div>
-          <nav aria-label="Footer">
-            {NAV_LINKS.map(([label, href]) => (
-              <AppLink href={href} key={href}>
-                {label}
+          <div className="foot-top">
+            <div className="foot-brand">
+              <AppLink href="/" aria-label="Mindfull home">
+                <img
+                  className="foot-logo"
+                  src="/images/mindfull-logo-white.png"
+                  alt="Mindfull — Design · Digital · Branding"
+                />
               </AppLink>
-            ))}
-          </nav>
-          <span>© {new Date().getFullYear()} Mindfull</span>
+              <p>Branding, digital, websites &amp; AI automation crafted with purpose.</p>
+            </div>
+            <nav aria-label="Footer">
+              {NAV_LINKS.map(([label, href]) => (
+                <AppLink href={href} key={href}>
+                  {label}
+                </AppLink>
+              ))}
+              <a href="#contact" onClick={goContact}>
+                Contact Us
+              </a>
+            </nav>
+            <div className="foot-contact">
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+              <a href={CONTACT.whatsapp} target="_blank" rel="noreferrer">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+          <div className="foot-bottom">
+            <span>© {new Date().getFullYear()} Mindfull. All rights reserved.</span>
+            <span>Design · Digital · Branding</span>
+          </div>
         </div>
       </footer>
 
