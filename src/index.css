@@ -323,7 +323,7 @@ nav ul a.on {
 }
 
 .band {
-    background: #111111;
+    background: var(--g);
     color: #fff;
     overflow: hidden;
     white-space: nowrap;

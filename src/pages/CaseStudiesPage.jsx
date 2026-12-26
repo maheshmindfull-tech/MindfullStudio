@@ -22,7 +22,6 @@ export default function CaseStudiesPage() {
               <img src={item.cover} alt={item.title} />
             </figure>
             <div>
-              <i>{item.roman}</i>
               <small>{item.category}</small>
               <h2>{item.title}</h2>
               <p>{item.summary}</p>

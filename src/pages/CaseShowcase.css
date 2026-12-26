@@ -153,15 +153,16 @@
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  padding-bottom: 6px;
+  padding-bottom: 4px;
   color: var(--ink);
-  background: #111111 left bottom / 40px 2px no-repeat;
-  transition: background-size 0.5s;
+  background: transparent;
+  border-bottom: 1px solid var(--ink);
+  transition: opacity 0.25s;
 }
 
 .cs-list .work:hover span,
 .cs-list .work:focus-visible span {
-  background-size: 100% 2px;
+  opacity: 0.65;
 }
 
 /* Case Study Detail Landing Page (.cs-detail) */

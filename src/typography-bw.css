@@ -24,66 +24,43 @@ label {
 }
 
 body,
-h1,
-h2,
-h3,
-h4,
-.gt,
-.why h3,
-.pill h3,
-.head h2,
 .head p,
 .why p,
 .pill p,
-.page-hero h1,
 .page-hero p,
 .page-hero small,
 .cases small,
 .cases .case-more,
 .svc-page,
-.svc-page .svc-hero h1,
 .svc-page .svc-hero p,
 .svc-page .svc-hero nav a,
 .svc-page em,
-.svc-page .copy h2,
 .svc-page .copy p,
 .svc-page .copy li,
 .cs-list,
 .cs-list .top small,
-.cs-list .top h1,
 .cs-list .top p,
 .cs-list .work i,
 .cs-list .work small,
-.cs-list .work h2,
 .cs-list .work p,
 .cs-list .work em,
 .cs-list .work span,
 .cs-detail,
 .cs-detail .ch small,
-.cs-detail .ch h2,
 .cs-detail .ch p,
 .cs-detail .mascot small,
-.cs-detail .mascot h2,
 .cs-detail .mascot p,
 .wk-page,
 .wk-page .sh i,
-.wk-page .sh h2,
 .wk-page .sh p,
-.wk-page .pj-head h3,
 .wk-page .pj-head small,
-.wk-page .site h3,
 .wk-page .site span,
-.wk-page .wk-cta h2,
 .wk-page .wk-cta a,
 .wk-page .wk-nav button,
 .wk-page .wk-nav button.on,
-.look-intro h1,
 .look-intro h1 span,
-.edit-heading h2,
 .edit-heading span,
 .edit-copy small,
-.edit-copy h3,
-.folio-title h1,
 .folio-title h1 span,
 .folio-end em,
 nav ul a,
@@ -95,8 +72,50 @@ nav ul a.on {
   color: #111111;
 }
 
-.cs-list .work span {
-  background: #111111 left bottom / 40px 2px no-repeat;
+/* Signature Mindfull Gradient Headings */
+h1,
+h2,
+h3,
+h4,
+.gt,
+.why h3,
+.pill h3,
+.head h2,
+.page-hero h1,
+.about-page-hero h1,
+.svc-page .svc-hero h1,
+.svc-page .copy h2,
+.cs-list .top h1,
+.cs-list .work h2,
+.cs-detail .ch h2,
+.cs-detail .mascot h2,
+.wk-page .sh h2,
+.wk-page .pj-head h3,
+.wk-page .site h3,
+.wk-page .wk-cta h2,
+.look-intro h1,
+.edit-heading h2,
+.edit-copy h3,
+.folio-title h1 {
+  background: linear-gradient(90deg, #0B63C5, #7A0A96);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-services h2,
+.home-services h3,
+.svc-page .svc-cta h2,
+.cs-detail .hero h1,
+.cs-detail .next strong,
+.wk-page .wk-hero h1,
+.wk-page .dark .sh h2,
+.about-dark-band h2,
+.about-dark-band h3 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #ffffff;
 }
 
 /* White text on dark surfaces */
@@ -107,8 +126,6 @@ header.over-hero:not(.s):not(.open) nav ul a,
 .band,
 .band span,
 .home-services,
-.home-services h2,
-.home-services h3,
 .home-services p,
 .home-services span,
 .planet-motto,
@@ -121,28 +138,25 @@ footer span,
 .svc-page .svc-hero nav a:hover,
 .svc-page .svc-hero nav a:focus-visible,
 .svc-page .svc-cta,
-.svc-page .svc-cta h2,
 .cs-detail .hero,
-.cs-detail .hero h1,
 .cs-detail .hero p,
 .cs-detail .hero li,
 .cs-detail .back,
 .cs-detail .visit,
 .cs-detail .next,
 .cs-detail .next small,
-.cs-detail .next strong,
 .wk-page .wk-hero,
 .wk-page .wk-hero small,
-.wk-page .wk-hero h1,
 .wk-page .wk-hero p,
 .wk-page .dark,
 .wk-page .dark .sh i,
-.wk-page .dark .sh h2,
 .wk-page .dark .sh p,
 .wk-page .dark figcaption b,
 .wk-page .dark figcaption span,
 .wk-page .wk-cta a:first-of-type,
-.wk-page .wk-cta a:hover,
+.wk-page .wk-cta a:hover {
+  color: #ffffff;
+}
 .wk-dialog-inner p,
 .wk-dialog-inner span,
 .look-links a,
@@ -254,4 +268,103 @@ footer span,
 
 .corp-filters button {
   border-color: #d0d0d0;
+}
+
+/* About Page Dark Bands & Centered Heading */
+.about-dark-band {
+  background: #000000;
+  color: #ffffff;
+}
+
+.about-dark-sep {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-dark-band small,
+.about-dark-band h2,
+.about-dark-band p {
+  color: #ffffff;
+}
+
+.about-think-head {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.about-story-center {
+  justify-items: center;
+  text-align: center;
+}
+
+.about-story-center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-single-line {
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .about-single-line {
+    white-space: normal;
+  }
+}
+
+.about-page-hero h1 {
+  max-width: none;
+  font-size: clamp(28px, 3.2vw, 44px);
+}
+
+/* Remove hover effects from all images across the website */
+img:hover,
+.card:hover img,
+.svc-work-item:hover img,
+.edit-products article:has(.edit-enquire:hover) img,
+.cs-list .work:hover figure img,
+.cs-list .work:focus-visible figure img,
+.cs-detail .shot:hover img,
+.svc-page .ex:hover .stage img,
+.svc-page .ex:hover .arch,
+.wk-page .shot:hover img,
+.wk-page .site:hover img,
+.wk-page.js .shot.done:hover img {
+  transform: none !important;
+  filter: none !important;
+}
+
+.svc-page .ex:hover .video img {
+  transform: translateZ(1px) !important;
+}
+
+/* Who we are 2-column layout with right-side statue */
+.about-story.about-story-split {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.about-story-art {
+  display: flex;
+  justify-content: center;
+}
+
+.about-story-art img {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .about-story.about-story-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-story-art img {
+    max-width: 320px;
+  }
 }

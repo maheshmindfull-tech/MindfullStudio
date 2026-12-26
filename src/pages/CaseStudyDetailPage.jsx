@@ -114,7 +114,7 @@ export default function CaseStudyDetailPage({ study, onOpen }) {
             <section className="mascot" key={section.kicker}>
               <img src={section.img} alt={section.imgAlt} />
               <div>
-                <small>{section.kicker}</small>
+                <small>{section.kicker.replace(/^\d+\s*·\s*/, "")}</small>
                 <h2>{section.title}</h2>
                 <p>{section.copy}</p>
               </div>
@@ -125,7 +125,7 @@ export default function CaseStudyDetailPage({ study, onOpen }) {
         return (
           <section className="ch" key={section.kicker}>
             <div className="ch-head">
-              <small>{section.kicker}</small>
+              <small>{section.kicker.replace(/^\d+\s*·\s*/, "")}</small>
               <h2>{section.title}</h2>
               <p>{section.copy}</p>
             </div>

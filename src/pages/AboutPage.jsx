@@ -41,7 +41,11 @@ export default function AboutPage({ onContact }) {
         <div className="wrap about-hero-copy">
           <div>
             <small>About</small>
-            <h1>Every great brand begins with a thought.</h1>
+            <h1>
+              Every great brand
+              <br />
+              begins with a thought.
+            </h1>
           </div>
           <div className="about-hero-aside">
             <p>
@@ -60,25 +64,38 @@ export default function AboutPage({ onContact }) {
         </div>
       </section>
 
-      <section className="soft">
-        <div className="wrap about-story">
+      <section>
+        <div className="wrap about-story about-story-split">
           <div>
             <small>Who we are</small>
-            <h2>We are thinkers, creators and brand builders.</h2>
+            <h2>
+              We are thinkers, creators
+              <br />
+              and brand builders.
+            </h2>
             <p>
               Mindfull is a creative agency bringing together branding, digital
               and design to build a meaningful brand experience. We look deeper
               than the brief, so every identity we make carries meaning.
             </p>
           </div>
+          <div className="about-story-art">
+            <img
+              src="/images/who-we-are.jpeg"
+              alt="Marble thinker statue holding a golden apple"
+              loading="lazy"
+            />
+          </div>
         </div>
       </section>
 
-      <section>
-        <div className="wrap about-story">
+      <section className="about-dark-band about-dark-sep">
+        <div className="wrap about-story about-story-center">
           <div>
             <small>Our philosophy</small>
-            <h2>Think beyond ordinary. Create with purpose.</h2>
+            <h2 className="about-single-line">
+              Think beyond ordinary. Create with purpose.
+            </h2>
             <p>
               We transform visions into identities, ideas into experiences and
               businesses into powerful brands.
@@ -89,12 +106,8 @@ export default function AboutPage({ onContact }) {
 
       <section id="about">
         <div className="wrap">
-          <div className="head">
+          <div className="head about-think-head">
             <h2>The way Mindfull thinks.</h2>
-            <p>
-              Observation, exploration and transformation guide every brief,
-              from the first conversation to the finished brand.
-            </p>
           </div>
           <div className="why">
             <figure>

@@ -70,7 +70,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>01</em>
           <h2>Branding &amp; creative design</h2>
           <p>Your name, logo and look, so people recognise you.</p>
           <ul>
@@ -104,7 +103,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>02</em>
           <h2>Digital marketing</h2>
           <p>We run your social pages so the right people find you.</p>
           <ul>
@@ -140,7 +138,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>03</em>
           <h2>Website design</h2>
           <p>A website that looks good and works on every screen.</p>
           <ul>
@@ -175,7 +172,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>04</em>
           <h2>AI &amp; intelligent automation</h2>
           <p>Repeat tasks run on their own, so your team saves time.</p>
           <ul>
@@ -213,7 +209,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>05</em>
           <h2>Video &amp; UGC content</h2>
           <p>Real, creator-style videos that show your product in use.</p>
           <ul>
@@ -243,7 +238,6 @@ export default function ServicesPage({ onContact }) {
           />
         </div>
         <div className="copy">
-          <em>06</em>
           <h2>Package design</h2>
           <p>Packaging that gets noticed on the shelf before it is opened.</p>
           <ul>
