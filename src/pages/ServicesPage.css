@@ -17,23 +17,39 @@
   min-height: calc(100dvh - 79px);
   display: flex;
   align-items: center;
-  background: #fff url(/services-page/hero-bg.jpg) right bottom / auto 100% no-repeat;
+  overflow: hidden;
+  background: #fff;
   color: var(--ink);
   padding: 48px 6vw;
   border-bottom: 1px solid #eceaf3;
+}
+
+.svc-page .svc-hero-photo {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
 }
 
 .svc-page .svc-hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.92) 45%, rgba(255, 255, 255, 0) 70%);
   pointer-events: none;
 }
 
 .svc-page .svc-hero-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
@@ -66,6 +82,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   max-width: 680px;
+  height: auto;
   margin: 36px 0 0;
 }
 
@@ -475,14 +492,29 @@
   translate: 0 0;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 980px) {
   .svc-page .svc-hero {
-    background-size: cover;
-    background-position: right center;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0;
+  }
+
+  .svc-page .svc-hero-photo {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    order: 2;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin-top: 28px;
+    object-fit: contain;
+    object-position: center bottom;
   }
 
   .svc-page .svc-hero::before {
-    background: rgba(255, 255, 255, 0.82);
+    display: none;
   }
 
   .svc-page .svc-hero nav {
@@ -519,6 +551,45 @@
 
   .svc-page .video .orbit i {
     transform: rotateY(var(--a)) translateZ(168px);
+  }
+}
+
+@media (max-width: 420px) {
+  .svc-page .svc-hero {
+    padding: 28px 16px 0;
+    min-height: 0;
+  }
+
+  .svc-page .svc-hero h1 {
+    font-size: clamp(28px, 10vw, 40px);
+  }
+
+  .svc-page .svc-hero nav a {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .svc-page .svc-hero {
+    min-height: 0;
+    padding: 20px 5vw 0;
+    align-items: stretch;
+  }
+
+  .svc-page .svc-hero-photo {
+    position: relative;
+    order: 2;
+    width: min(100%, 520px);
+    height: auto;
+    margin: 16px auto 0;
+  }
+
+  .svc-page .svc-hero::before {
+    display: none;
+  }
+
+  .svc-page .svc-hero nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

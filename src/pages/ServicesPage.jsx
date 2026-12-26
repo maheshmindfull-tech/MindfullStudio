@@ -29,6 +29,11 @@ export default function ServicesPage({ onContact }) {
   return (
     <div ref={rootRef} className="svc-page">
       <div className="svc-hero">
+        <img
+          className="svc-hero-photo"
+          src="/services-page/hero-bg.jpg"
+          alt=""
+        />
         <div className="svc-hero-inner">
           <h1>Our services</h1>
           <p>What do you need today? Pick one.</p>

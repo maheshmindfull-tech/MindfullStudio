@@ -512,3 +512,23 @@ h3,
 .cs-list .cs-card span {
   color: #ffffff;
 }
+
+@media (max-width: 520px) {
+  .pill {
+    overflow: hidden;
+  }
+
+  .pill-art {
+    max-width: min(100%, 220px);
+  }
+
+  .pill-art-lg,
+  .pill-art-lg:hover {
+    transform: scale(1.08) !important;
+  }
+
+  .pill-art-xl,
+  .pill-art-xl:hover {
+    transform: scale(1.12) !important;
+  }
+}
