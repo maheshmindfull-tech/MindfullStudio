@@ -80,6 +80,16 @@ nav ul a.on {
   color: #111111;
 }
 
+header.dark nav ul a:hover:not(.on) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+header.dark nav ul a.on {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
 .wk-page .wk-nav button.on {
   background: transparent;
   color: #111111;

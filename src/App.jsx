@@ -57,7 +57,7 @@ export default function App() {
       }
       const r = darkSection.getBoundingClientRect();
       const headerH = document.querySelector("header")?.getBoundingClientRect().height || 78;
-      setOverDark(r.top <= 10 && r.bottom > headerH);
+      setOverDark(r.top <= headerH && r.bottom > headerH);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -158,6 +158,7 @@ export default function App() {
           className={[
             scrolled ? "s" : "",
             menuOpen ? "open" : "",
+            overDark && !menuOpen ? "dark" : "",
             path === "/work" ? "work-header" : "",
           ]
             .filter(Boolean)
