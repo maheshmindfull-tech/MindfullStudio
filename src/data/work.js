@@ -15,6 +15,9 @@ export const WORK = [
   ["pc", "Pump Chew · Brand identity & campaign", "brand"],
   ["h7", "7 High Restaurant · Campaign", "creative"],
   ["h7b", "7 High Restaurant · Brand identity", "brand"],
+  ["jub", "Jubilee · Senior living campaign", "creative"],
+  ["nob", "Noble Hospital · Healthcare campaign", "creative"],
+  ["abj", "A&B Jewels · Luxury jewellery campaign", "creative"],
 ];
 
 export const IMAGES = {
@@ -34,6 +37,9 @@ export const IMAGES = {
   pc: "/images/pc.jpg",
   h7: "/images/h7.jpg",
   h7b: "/images/h7b.jpg",
+  jub: "/work-page/jub1.webp",
+  nob: "/work-page/noble1.webp",
+  abj: "/work-page/jewel1.webp",
 };
 
 export const WORK_FILTERS = [

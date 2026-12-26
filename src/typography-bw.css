@@ -45,6 +45,7 @@ body,
 .cs-list .work p,
 .cs-list .work em,
 .cs-list .work span,
+.cs-list .cs-card,
 .cs-detail,
 .cs-detail .ch small,
 .cs-detail .ch p,
@@ -80,8 +81,8 @@ nav ul a.on {
 }
 
 .wk-page .wk-nav button.on {
-  background: #111111;
-  color: #ffffff;
+  background: transparent;
+  color: #111111;
 }
 
 /* Signature Mindfull Gradient Headings */
@@ -506,4 +507,8 @@ h3,
   background: #ffffff;
   border-color: #ffffff;
   color: #111111;
+}
+
+.cs-list .cs-card span {
+  color: #ffffff;
 }

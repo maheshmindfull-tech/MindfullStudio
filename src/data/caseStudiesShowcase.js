@@ -8,6 +8,7 @@ export const CASE_STUDY_LIST = [
       "A brand identity rooted in the soil, from the first leaf sketch to hoardings and Instagram.",
     tagsLine: "Logo & identity · Mascot · Outdoor · Website · Social media",
     cover: "/case-studies-page/of-web.webp",
+    card: "/case-studies-page/of-mascot.webp",
   },
   {
     slug: "tlwc",
@@ -18,6 +19,7 @@ export const CASE_STUDY_LIST = [
       "A rose-gold visual world for a family salon and MedSpa, carried from print to screen.",
     tagsLine: "Catalogue · Campaign · Social media · Website",
     cover: "/case-studies-page/tl-c3.webp",
+    card: "/case-studies-page/tl-a1.webp",
   },
   {
     slug: "financial-clinik",
@@ -28,6 +30,62 @@ export const CASE_STUDY_LIST = [
       "Money made easier to understand, through pictures and stories people already know.",
     tagsLine: "Storytelling · Campaign · Brochure · Social media · Website",
     cover: "/case-studies-page/fc-bro.webp",
+    card: "/case-studies-page/fc-s1.webp",
+  },
+  {
+    slug: "7-high-restaurant",
+    roman: "IV",
+    category: "Restaurant · Pune",
+    title: "7 High Restaurant",
+    summary:
+      "A restaurant identity with a confident line, The Height of Good Taste.",
+    tagsLine: "Brand identity · Campaign",
+    cover: "/work-page/high1.webp",
+    card: "/work-page/high1.webp",
+  },
+  {
+    slug: "devnik-ghana",
+    roman: "V",
+    category: "Technology · Ghana",
+    title: "Devnik Ghana",
+    summary:
+      "A digital identity built around speed, precision and dependable technology.",
+    tagsLine: "Social creatives · Website",
+    cover: "/work-page/devnik1.webp",
+    card: "/work-page/devnik1.webp",
+  },
+  {
+    slug: "jubilee",
+    roman: "VI",
+    category: "Senior living · Luxury community",
+    title: "Jubilee",
+    summary:
+      "A warm campaign for a senior living community, from comfort to companionship.",
+    tagsLine: "Campaign · Brand communication",
+    cover: "/work-page/jub1.webp",
+    card: "/work-page/jub1.webp",
+  },
+  {
+    slug: "noble-hospital",
+    roman: "VII",
+    category: "Healthcare · Orthopaedics",
+    title: "Noble Hospital",
+    summary:
+      "A healthcare campaign about care, recovery and being there for every move.",
+    tagsLine: "Campaign · Healthcare",
+    cover: "/work-page/noble1.webp",
+    card: "/work-page/noble1.webp",
+  },
+  {
+    slug: "a-b-jewels",
+    roman: "VIII",
+    category: "Luxury jewellery · Dubai",
+    title: "A&B Jewels",
+    summary:
+      "A jewellery identity built around timeless elegance and contemporary craft.",
+    tagsLine: "Campaign · Luxury branding",
+    cover: "/work-page/jewel1.webp",
+    card: "/work-page/jewel1.webp",
   },
 ];
 

@@ -13,16 +13,77 @@
   background: #fff;
   color: var(--ink);
   min-height: 100vh;
-  padding: 0 6vw 96px;
+  padding: 0;
 }
 
 .cs-list .top {
-  max-width: 1180px;
-  margin: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   text-align: center;
-  padding: 64px 0 clamp(250px, 27vw, 340px);
-  border-bottom: 1px solid var(--line);
-  background: #fff url(/case-studies-page/hero-bg.jpg) center bottom / min(100%, 1180px) auto no-repeat;
+  min-height: calc(100dvh - 78px);
+  height: calc(100dvh - 78px);
+  padding: clamp(36px, 7vh, 72px) 6vw 0;
+  border-bottom: 0;
+  overflow: hidden;
+  background: #fff url(/case-studies-page/hero-bg.jpg) center bottom / auto min(78vh, 860px) no-repeat;
+}
+
+.cs-reel {
+  height: calc(100vh + (var(--count) - 1) * 78vh);
+  background: #1a2f9a url(/case-studies-page/cards-bg.png) center / cover no-repeat;
+}
+
+.cs-stage {
+  position: sticky;
+  top: 78px;
+  height: calc(100vh - 78px);
+  overflow: hidden;
+  perspective: 1600px;
+  background: #1a2f9a url(/case-studies-page/cards-bg.png) center / cover no-repeat;
+}
+
+.cs-card {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(26vw, 340px);
+  color: #111111;
+  text-decoration: none;
+  transform:
+    translate(-50%, -50%)
+    translate3d(var(--x, 0px), 0, var(--z, 0px))
+    rotateY(var(--ry, 0deg))
+    scale(var(--s, 1));
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.cs-card figure {
+  margin: 0;
+  aspect-ratio: 3 / 4.12;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.16);
+}
+
+.cs-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cs-card span {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #ffffff;
 }
 
 .cs-list small,
@@ -178,13 +239,18 @@
 .cs-detail .hero {
   max-width: none;
   width: 100%;
+  min-height: 100dvh;
   margin: 0;
   background: var(--c);
   color: #fff;
-  padding: 32px 24px 72px;
+  padding: 40px 24px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .cs-detail .in {
+  width: 100%;
   max-width: 1200px;
   margin: auto;
 }
@@ -275,6 +341,7 @@
 .cs-detail .hero .art {
   width: 100%;
   height: auto;
+  max-height: min(62vh, 560px);
   margin: 0;
   border-radius: 18px;
   box-shadow: 0 30px 60px #0006;
@@ -322,6 +389,35 @@
   line-height: 1.6;
   margin: 0;
   color: #111111;
+}
+
+.cs-detail .cs-rect {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.cs-detail .cs-rect-row {
+  display: grid;
+  width: 100%;
+  gap: 0;
+}
+
+.cs-detail .cs-rect .shot {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+}
+
+.cs-detail .cs-rect .shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .cs-detail .g {
@@ -434,8 +530,25 @@
 
 @media (max-width: 860px) {
   .cs-list .top {
-    padding: 48px 0 clamp(165px, 40vw, 240px);
-    background-size: min(115%, 620px) auto;
+    width: 100%;
+    min-height: calc(100dvh - 78px);
+    height: calc(100dvh - 78px);
+    padding: 36px 6vw 0;
+    background-size: auto min(56vh, 500px);
+  }
+
+  .cs-card {
+    width: min(64vw, 260px);
+    top: 46%;
+  }
+
+  .cs-card figure {
+    border-radius: 22px;
+  }
+
+  .cs-card span {
+    margin-top: 12px;
+    font-size: 13px;
   }
 
   .cs-list .work,
@@ -455,8 +568,20 @@
 }
 
 @media (max-width: 960px) {
+  .cs-detail .hero {
+    min-height: 100dvh;
+    padding: 28px 20px 36px;
+    align-items: flex-start;
+  }
+
   .cs-detail .cols {
     grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 28px;
+  }
+
+  .cs-detail .hero .art {
+    max-height: 42vh;
   }
 
   .cs-detail .five,
@@ -509,5 +634,31 @@
   .cs-list *,
   .cs-detail * {
     transition: none !important;
+  }
+
+  .cs-reel {
+    height: auto;
+  }
+
+  .cs-stage {
+    position: relative;
+    top: 0;
+    height: auto;
+    display: flex;
+    gap: 28px;
+    overflow-x: auto;
+    padding: 48px 6vw 72px;
+    perspective: none;
+    background: #1a2f9a url(/case-studies-page/cards-bg.png) center / cover no-repeat;
+  }
+
+  .cs-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 0 0 min(78vw, 320px);
+    transform: none;
+    opacity: 1 !important;
+    pointer-events: auto !important;
   }
 }

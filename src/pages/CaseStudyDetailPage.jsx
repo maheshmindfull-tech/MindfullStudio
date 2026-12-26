@@ -1,4 +1,5 @@
 import AppLink from "../components/AppLink";
+import CaseGallery from "../components/CaseGallery";
 import { CASE_STUDY_DETAILS } from "../data/caseStudiesShowcase";
 import { IMAGES } from "../data/work";
 import { caseSlug, workForClient } from "../utils/routing";
@@ -43,18 +44,14 @@ export default function CaseStudyDetailPage({ study, onOpen }) {
             <h2>{title}</h2>
             <p>{copy}</p>
           </div>
-          <div className={`g ${items.length >= 2 ? "two" : "one"}`}>
-            {items.map(([key, itemTitle]) => (
-              <button
-                key={key}
-                className="shot"
-                type="button"
-                onClick={() => onOpen({ src: IMAGES[key], title: itemTitle })}
-              >
-                <img loading="lazy" src={IMAGES[key]} alt={itemTitle} />
-              </button>
-            ))}
-          </div>
+          <CaseGallery
+            shots={items.map(([key, itemTitle]) => ({
+              src: IMAGES[key],
+              alt: itemTitle,
+              title: itemTitle,
+            }))}
+            onOpen={onOpen}
+          />
         </section>
         <AppLink
           className="next"
@@ -129,18 +126,7 @@ export default function CaseStudyDetailPage({ study, onOpen }) {
               <h2>{section.title}</h2>
               <p>{section.copy}</p>
             </div>
-            <div className={`g ${section.layout}`}>
-              {section.shots.map((shot) => (
-                <button
-                  key={shot.src}
-                  className={`shot${shot.paper ? " paper" : ""}`}
-                  type="button"
-                  onClick={() => onOpen({ src: shot.src, title: shot.alt })}
-                >
-                  <img loading="lazy" src={shot.src} alt={shot.alt} />
-                </button>
-              ))}
-            </div>
+            <CaseGallery shots={section.shots} onOpen={onOpen} />
           </section>
         );
       })}
