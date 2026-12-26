@@ -86,8 +86,7 @@ body::before {
 }
 
 header {
-    position: sticky;
-    top: env(safe-area-inset-top, 0px);
+    position: relative;
     z-index: 50;
     background: transparent;
     border-bottom: 1px solid transparent;
@@ -95,19 +94,21 @@ header {
 }
 
 header.open {
+    position: fixed;
+    inset: env(safe-area-inset-top, 0px) 0 auto;
     background: #fff;
     border-color: var(--line)
 }
 
 header.over-hero {
-    position: fixed;
+    position: absolute;
     inset: env(safe-area-inset-top, 0px) 0 auto
 }
 
 header.over-hero.s {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    border-color: var(--line)
+    background: transparent;
+    backdrop-filter: none;
+    border-color: transparent
 }
 
 header.dark {

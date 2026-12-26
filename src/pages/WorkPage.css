@@ -187,7 +187,7 @@
 /* Sticky Category Nav */
 .wk-page .wk-nav {
   position: sticky;
-  top: 74px;
+  top: 0;
   z-index: 5;
   background: #fffffff2;
   border-block: 1px solid #e6e3dd;
@@ -231,7 +231,7 @@
 /* Sections */
 .wk-page section.s {
   padding: 120px 5vw;
-  scroll-margin-top: 130px;
+  scroll-margin-top: 60px;
 }
 
 .wk-page section.s.wk-websites {
