@@ -393,10 +393,15 @@
   margin-top: 84px;
   padding: 56px 24px 0;
   display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 520px);
+  grid-template-columns: minmax(0, 300px) minmax(0, 680px);
   gap: 64px;
   justify-content: center;
   align-items: center;
+}
+
+.cs-detail .mascot h2 {
+  white-space: nowrap;
+  font-size: clamp(24px, 2.6vw, 36px);
 }
 
 .cs-detail .mascot img {
@@ -472,6 +477,10 @@
     grid-template-columns: 1fr;
     gap: 24px;
     text-align: center;
+  }
+
+  .cs-detail .mascot h2 {
+    white-space: normal;
   }
 
   .cs-detail .mascot img {

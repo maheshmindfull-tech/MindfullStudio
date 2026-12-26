@@ -184,54 +184,53 @@
   }
 }
 
-/* Sticky Category Nav */
+/* Category Filter Pills */
 .wk-page .wk-nav {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: #fffffff2;
-  border-block: 1px solid #e6e3dd;
+  position: static;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(16px, 5vw, 64px);
-  padding: 0 12px;
+  gap: 8px;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  margin: 0 auto 12px;
+  padding: 6px;
+  border: 1px solid #e2e4ee;
+  border-radius: 999px;
+  background: #f4f5f9;
 }
 
 .wk-page .wk-nav button {
-  background: none;
+  background: transparent;
   border: 0;
-  border-bottom: 1px solid transparent;
-  margin-bottom: -1px;
-  padding: 20px 0;
+  border-radius: 999px;
+  padding: 10px 20px;
   cursor: pointer;
-  font: 400 11px "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  letter-spacing: 0.2em;
+  font: 400 12px "Petrov Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #555555;
-  transition: color 0.3s;
+  color: #111111;
+  transition: background 0.25s, color 0.25s;
 }
 
-.wk-page .wk-nav button.on,
 .wk-page .wk-nav button:hover {
-  color: #141414;
+  background: rgba(17, 17, 17, 0.08);
+  color: #111111;
+}
+
+.wk-page .wk-nav button.on {
+  background: #111111;
+  color: #ffffff;
 }
 
 .wk-page .ink {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  height: 1px;
-  width: 1px;
-  background: #111111;
-  transform-origin: left;
-  opacity: 0;
-  transition: transform 0.6s var(--e), opacity 0.3s;
+  display: none;
 }
 
 /* Sections */
 .wk-page section.s {
   padding: 120px 5vw;
-  scroll-margin-top: 60px;
+  scroll-margin-top: 138px;
 }
 
 .wk-page section.s.wk-websites {

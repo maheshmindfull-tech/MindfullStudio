@@ -207,14 +207,17 @@ export default function HomePage({ marqueeItems }) {
           </div>
           <div className="pill">
             <div>
+              <img className="pill-art" src="/images/pill-depth.jpeg" alt="Depth" loading="lazy" />
               <h3>Depth</h3>
               <p>We go beyond the brief to find the real opportunity.</p>
             </div>
             <div>
+              <img className="pill-art pill-art-xl" src="/images/pill-integration.jpeg" alt="Integration" loading="lazy" />
               <h3>Integration</h3>
               <p>We connect what others keep separate.</p>
             </div>
             <div>
+              <img className="pill-art pill-art-lg" src="/images/pill-purpose.jpeg" alt="Purpose" loading="lazy" />
               <h3>Purpose</h3>
               <p>We create with intention, for lasting value.</p>
             </div>
@@ -229,7 +232,7 @@ export default function HomePage({ marqueeItems }) {
 
       <section id="method" className="soft">
         <div className="wrap">
-          <div className="head">
+          <div className="head about-think-head">
             <h2>How we work.</h2>
             <p>A thoughtful process, from first question to finished creation.</p>
           </div>

@@ -150,9 +150,6 @@ export default function App() {
   else if (path === "/corporate") page = <CorporatePage onContact={goContact} />;
   else if (path !== "/") page = <NotFoundPage />;
 
-  const isWorkPage = path === "/work";
-  const heroOverlayDark = isWorkPage && !scrolled && !menuOpen;
-
   return (
     <>
       {!caseStudy ? (
@@ -161,8 +158,7 @@ export default function App() {
           className={[
             scrolled ? "s" : "",
             menuOpen ? "open" : "",
-            isWorkPage ? "over-hero" : "",
-            (overDark || heroOverlayDark) && !menuOpen ? "dark" : "",
+            path === "/work" ? "work-header" : "",
           ]
             .filter(Boolean)
             .join(" ")}

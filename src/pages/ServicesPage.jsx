@@ -47,7 +47,7 @@ export default function ServicesPage({ onContact }) {
             </a>
             <a href="#ai">
               <span>I need to save time</span>
-              <small>AI &amp; intelligent automation</small>
+              <small>AI &amp; Automation</small>
             </a>
             <a href="#video">
               <span>I need videos</span>
@@ -65,13 +65,21 @@ export default function ServicesPage({ onContact }) {
         <div className="stage brand">
           <div className="arch"></div>
           <img
-            src="/services-page/brand.webp"
+            src="/services-page/service-1.jpeg"
             alt="Marble philosophers planning around a table"
           />
         </div>
         <div className="copy">
-          <h2>Branding &amp; creative design</h2>
-          <p>Your name, logo and look, so people recognise you.</p>
+          <h2>
+            Branding &amp;
+            <br />
+            creative design
+          </h2>
+          <p>
+            Your name, logo and look,
+            <br />
+            so people recognise you.
+          </p>
           <ul>
             <li>Brand strategy and positioning</li>
             <li>Logo design and brand identity</li>
@@ -83,7 +91,7 @@ export default function ServicesPage({ onContact }) {
             data-s="Branding & creative design"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -98,7 +106,7 @@ export default function ServicesPage({ onContact }) {
             ↗
           </b>
           <img
-            src="/services-page/digital.webp"
+            src="/services-page/service-2.jpeg"
             alt="Three colourful statues working on a laptop"
           />
         </div>
@@ -116,7 +124,7 @@ export default function ServicesPage({ onContact }) {
             data-s="Digital marketing"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -133,13 +141,17 @@ export default function ServicesPage({ onContact }) {
             <u></u>
           </div>
           <img
-            src="/services-page/web.webp"
+            src="/services-page/service-3.jpeg"
             alt="Statue relaxing on a red lounger with a laptop"
           />
         </div>
         <div className="copy">
           <h2>Website design</h2>
-          <p>A website that looks good and works on every screen.</p>
+          <p>
+            A website that looks good and works
+            <br />
+            on every screen.
+          </p>
           <ul>
             <li>Website development</li>
             <li>UI/UX design</li>
@@ -151,7 +163,7 @@ export default function ServicesPage({ onContact }) {
             data-s="Website design"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -167,12 +179,12 @@ export default function ServicesPage({ onContact }) {
             <circle cx="360" cy="300" r="9" />
           </svg>
           <img
-            src="/services-page/ai.webp"
+            src="/services-page/service-4.jpeg"
             alt="Purple figure with flower goggles"
           />
         </div>
         <div className="copy">
-          <h2>AI &amp; intelligent automation</h2>
+          <h2>AI &amp; Automation</h2>
           <p>Repeat tasks run on their own, so your team saves time.</p>
           <ul>
             <li>AI-powered automation</li>
@@ -185,7 +197,7 @@ export default function ServicesPage({ onContact }) {
             data-s="AI & intelligent automation"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -204,7 +216,7 @@ export default function ServicesPage({ onContact }) {
             <i style={{ "--a": "315deg" }}></i>
           </div>
           <img
-            src="/services-page/video.webp?v=original"
+            src="/services-page/service-5.jpeg"
             alt="Statue with headphones blowing a bubble"
           />
         </div>
@@ -222,7 +234,7 @@ export default function ServicesPage({ onContact }) {
             data-s="Video & UGC content"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -233,7 +245,7 @@ export default function ServicesPage({ onContact }) {
           <b className="box one" aria-hidden="true"></b>
           <b className="box two" aria-hidden="true"></b>
           <img
-            src="/services-page/pack.webp"
+            src="/services-page/service-6.jpeg"
             alt="Purple leopard holding a can"
           />
         </div>
@@ -251,7 +263,7 @@ export default function ServicesPage({ onContact }) {
             data-s="Package design"
             onClick={onContact}
           >
-            Talk to us about this <span>→</span>
+            More
           </a>
         </div>
       </section>
@@ -259,7 +271,7 @@ export default function ServicesPage({ onContact }) {
       <section id="contact" className="svc-cta">
         <h2>Not sure which one you need?</h2>
         <a className="btn" href="#contact" onClick={onContact}>
-          Ask us →
+          Ask us
         </a>
       </section>
     </div>

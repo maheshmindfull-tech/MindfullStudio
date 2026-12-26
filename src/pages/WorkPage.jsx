@@ -51,8 +51,6 @@ const CATEGORIES = [
 
 export default function WorkPage({ onContact }) {
   const rootRef = useRef(null);
-  const heroRef = useRef(null);
-  const trailRef = useRef(null);
   const navRef = useRef(null);
   const inkRef = useRef(null);
   const barRef = useRef(null);
@@ -162,97 +160,6 @@ export default function WorkPage({ onContact }) {
     return () => io.disconnect();
   }, []);
 
-  // Hero cursor trail & background parallax
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    const hero = heroRef.current;
-    const box = trailRef.current;
-    if (!hero || !box) return undefined;
-
-    const trailSources = Array.from(
-      new Set([
-        ...BAND_IMAGES.map((i) => i.src),
-        ...PACKAGING_ITEMS.map((i) => i.src),
-      ])
-    );
-
-    let n = 0;
-    let z = 0;
-    let last = null;
-    let user = 0;
-    const E = "cubic-bezier(.16,1,.3,1)";
-
-    const drop = (x, y, dx, dy) => {
-      const img = new Image();
-      img.src = trailSources[n++ % trailSources.length];
-      img.alt = "";
-      img.style.zIndex = String(++z);
-      box.appendChild(img);
-
-      const w = img.offsetWidth / 2;
-      const q = img.offsetWidth * 0.625;
-      const len = Math.hypot(dx, dy) || 1;
-      const ux = dx / len;
-      const uy = dy / len;
-      const r = Math.max(-12, Math.min(12, ux * 10 + (n % 2 ? 3 : -3)));
-      const at = (ox, oy, s, rr) =>
-        `translate(${x - w + ox}px,${y - q + oy}px) rotate(${rr}deg) scale(${s})`;
-
-      img
-        .animate(
-          [
-            {
-              opacity: 0,
-              transform: at(-ux * 70, -uy * 70, 0.6, 0),
-              clipPath: "inset(40% 40% 40% 40%)",
-            },
-            {
-              opacity: 1,
-              transform: at(0, 0, 1, r),
-              clipPath: "inset(0% 0% 0% 0%)",
-              offset: 0.3,
-            },
-            {
-              opacity: 1,
-              transform: at(ux * 18, uy * 18, 1, r),
-              clipPath: "inset(0% 0% 0% 0%)",
-              offset: 0.68,
-            },
-            {
-              opacity: 0,
-              transform: at(ux * 30, uy * 30 + 70, 0.75, r * 1.6),
-              clipPath: "inset(0% 0% 0% 0%)",
-            },
-          ],
-          { duration: 1700, easing: E, fill: "both" }
-        )
-        .addEventListener("finish", () => img.remove());
-
-      while (box.children.length > 10) box.firstChild.remove();
-    };
-
-    const onPointerMove = (e) => {
-      const b = hero.getBoundingClientRect();
-      if (performance.now() - user > 2500) last = null;
-      user = performance.now();
-      const x = e.clientX - b.left;
-      const y = e.clientY - b.top;
-      if (!last) {
-        last = [x, y];
-      } else {
-        const dx = x - last[0];
-        const dy = y - last[1];
-        if (Math.hypot(dx, dy) > 95) {
-          drop(x, y, dx, dy);
-          last = [x, y];
-        }
-      }
-    };
-
-    hero.addEventListener("pointermove", onPointerMove);
-    return () => hero.removeEventListener("pointermove", onPointerMove);
-  }, []);
-
   // Lightbox keyboard navigation
   useEffect(() => {
     if (shotIndex === null) return undefined;
@@ -281,8 +188,7 @@ export default function WorkPage({ onContact }) {
     <div ref={rootRef} className="wk-page">
       <div ref={barRef} className="wk-bar" aria-hidden="true" />
 
-      <div ref={heroRef} className="wk-hero">
-        <div ref={trailRef} className="trail" aria-hidden="true" />
+      <div className="wk-hero">
         <small>Mindfull · Our work</small>
         <h1 aria-label="Made to be remembered.">
           <span className="w wk-nowrap" aria-hidden="true">

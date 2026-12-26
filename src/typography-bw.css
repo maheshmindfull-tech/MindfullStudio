@@ -57,19 +57,31 @@ body,
 .wk-page .site span,
 .wk-page .wk-cta a,
 .wk-page .wk-nav button,
-.wk-page .wk-nav button.on,
 .look-intro h1 span,
 .edit-heading span,
 .edit-copy small,
 .folio-title h1 span,
 .folio-end em,
-nav ul a,
-nav ul a:hover,
-nav ul a.on {
+nav ul a {
   background-image: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
   color: #111111;
+}
+
+nav ul a:hover:not(.on) {
+  background: rgba(17, 17, 17, 0.06);
+  color: #111111;
+}
+
+nav ul a.on {
+  background: #eaecf2;
+  color: #111111;
+}
+
+.wk-page .wk-nav button.on {
+  background: #111111;
+  color: #ffffff;
 }
 
 /* Signature Mindfull Gradient Headings */
@@ -336,7 +348,7 @@ img:hover,
 }
 
 .svc-page .ex:hover .video img {
-  transform: translateZ(1px) !important;
+  transform: none !important;
 }
 
 /* Who we are 2-column layout with right-side statue */
@@ -367,4 +379,131 @@ img:hover,
   .about-story-art img {
     max-width: 320px;
   }
+}
+
+/* Depth, Integration, Purpose pillar images */
+.pill {
+  align-items: start;
+}
+
+.pill-art {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin: 0 auto 22px;
+  display: block;
+}
+
+.pill-art-lg,
+.pill-art-lg:hover {
+  transform: scale(1.28) !important;
+  transform-origin: center;
+}
+
+.pill-art-xl,
+.pill-art-xl:hover {
+  transform: scale(1.48) !important;
+  transform-origin: center;
+}
+
+.about-think-head p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-cta-visual {
+  padding: 0;
+  text-align: center;
+}
+
+.about-cta-visual img {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+@media (min-width: 901px) {
+  .about-hero-aside {
+    justify-self: start;
+    text-align: left;
+    padding-left: 56px;
+  }
+}
+
+/* Work page navbar matches Work hero gradient background */
+header.work-header {
+  background: linear-gradient(90deg, #0a62b8, #760690);
+  border-bottom-color: transparent;
+}
+
+header.work-header .logo img {
+  filter: brightness(0) invert(1);
+}
+
+header.work-header nav ul a {
+  color: #ffffff;
+}
+
+header.work-header nav ul a:hover:not(.on) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+header.work-header nav ul a.on {
+  background: #ffffff;
+  color: #111111;
+}
+
+header.work-header .menu-btn span {
+  background: #ffffff;
+}
+
+@media (max-width: 900px) {
+  header.work-header nav ul.open {
+    background: linear-gradient(90deg, #0a62b8, #760690);
+  }
+}
+
+/* Prevent descender clipping (g, y, j, p, q) on gradient-clipped headings */
+h1,
+h2,
+h3,
+.svc-page .copy h2,
+.cs-list .work h2,
+.cs-detail .ch h2,
+.wk-page .sh h2 {
+  line-height: 1.24;
+  padding-bottom: 0.08em;
+}
+
+/* Services page outline buttons matching theme gradient */
+.svc-page .btn {
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(90deg, #0b63c5, #7a0a96) border-box;
+  border: 1.5px solid transparent;
+  color: #3a3ca8;
+  font-size: 14px;
+  padding: 10px 24px;
+}
+
+.svc-page .btn:hover {
+  background: linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(90deg, #0b63c5, #7a0a96) border-box;
+  border-color: transparent;
+  color: #3a3ca8;
+}
+
+.svc-page .svc-cta .btn {
+  background: transparent;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+}
+
+.svc-page .svc-cta .btn:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
 }

@@ -6,10 +6,11 @@ import { CONTACT, STEPS } from "../data/site";
 
 export default function AboutPage({ onContact }) {
   const observationVideo = useRef(null);
+  const explorationVideo = useRef(null);
   const transformationVideo = useRef(null);
 
   useEffect(() => {
-    const videos = [observationVideo.current, transformationVideo.current].filter(Boolean);
+    const videos = [observationVideo.current, explorationVideo.current, transformationVideo.current].filter(Boolean);
     if (!videos.length) return undefined;
     const cleanups = videos.map((video) => {
       video.muted = true;
@@ -133,10 +134,17 @@ export default function AboutPage({ onContact }) {
             </figure>
             <figure>
               <div className="why-stage">
-                <img
-                  className="why-exploration"
-                  src="/images/why-exploration.jpg?v=full"
-                  alt="Exploration"
+                <video
+                  ref={explorationVideo}
+                  className="why-motion why-exploration"
+                  src="/videos/exploration.mp4?v=full"
+                  poster="/images/why-exploration-poster.jpg?v=full"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  aria-label="Exploration"
                 />
               </div>
               <h3>Exploration</h3>
@@ -169,6 +177,7 @@ export default function AboutPage({ onContact }) {
           </div>
           <div className="pill">
             <div>
+              <img className="pill-art" src="/images/pill-depth.jpeg" alt="Depth" loading="lazy" />
               <h3>Depth</h3>
               <p>
                 We go beyond the brief. We look deeper to uncover the true
@@ -176,6 +185,7 @@ export default function AboutPage({ onContact }) {
               </p>
             </div>
             <div>
+              <img className="pill-art pill-art-xl" src="/images/pill-integration.jpeg" alt="Integration" loading="lazy" />
               <h3>Integration</h3>
               <p>
                 We connect what others keep separate. We bring strategy,
@@ -183,6 +193,7 @@ export default function AboutPage({ onContact }) {
               </p>
             </div>
             <div>
+              <img className="pill-art pill-art-lg" src="/images/pill-purpose.jpeg" alt="Purpose" loading="lazy" />
               <h3>Purpose</h3>
               <p>
                 We create with intention. Every creation is designed to deliver
@@ -195,7 +206,7 @@ export default function AboutPage({ onContact }) {
 
       <section className="soft">
         <div className="wrap">
-          <div className="head">
+          <div className="head about-think-head">
             <h2>How we work.</h2>
             <p>A thoughtful process, from first question to finished creation.</p>
           </div>
@@ -252,6 +263,16 @@ export default function AboutPage({ onContact }) {
               WhatsApp
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="about-cta-visual">
+        <div className="wrap">
+          <img
+            src="/images/extra-conversation.jpeg"
+            alt="Marble statue checking a smartphone notification"
+            loading="lazy"
+          />
         </div>
       </section>
     </>
