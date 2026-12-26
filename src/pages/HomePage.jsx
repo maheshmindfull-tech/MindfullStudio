@@ -246,7 +246,6 @@ export default function HomePage({ marqueeItems }) {
       <section className="home-services" ref={servicesSection}>
         <div className="home-services-sticky">
           <div className="home-services-stage">
-            <p className="planet-motto">We Are Believers</p>
             <div className="planet-orbit" aria-label="Services">
               {SERVICES.map((service) => (
                 <AppLink

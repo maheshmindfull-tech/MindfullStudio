@@ -1,9 +1,9 @@
 :root {
-    --blue: #0B63C5;
-    --indigo: #3A3CA8;
-    --purple: #7A0A96;
-    --ink: #17182E;
-    --mute: #6B6E85;
+    --blue: #111111;
+    --indigo: #111111;
+    --purple: #111111;
+    --ink: #111111;
+    --mute: #555555;
     --marble: #F4F5F9;
     --line: #E2E4EE;
     --g: linear-gradient(90deg, #0B63C5, #7A0A96);
@@ -57,10 +57,10 @@ h3 {
     font-weight: 300;
     line-height: 1.1;
     margin: 0;
-    background: var(--g);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #111111
 }
 
 .wrap {
@@ -70,10 +70,10 @@ h3 {
 }
 
 .gt {
-    background: var(--g);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #111111
 }
 
 body::before {
@@ -230,8 +230,8 @@ nav ul a.on {
     padding: 13px 28px;
     border: 0;
     border-radius: 40px;
-    background: var(--g);
-    color: #fff;
+    background: #111111;
+    color: #ffffff;
     font: 400 14px "Petrov Sans", sans-serif;
     letter-spacing: 1.5px;
     cursor: pointer;
@@ -244,8 +244,8 @@ nav ul a.on {
 
 .btn.o {
     background: none;
-    color: var(--indigo);
-    border: 1.5px solid var(--indigo)
+    color: #111111;
+    border: 1.5px solid #111111
 }
 
 .hero {
@@ -322,7 +322,7 @@ nav ul a.on {
 }
 
 .band {
-    background: var(--g);
+    background: #111111;
     color: #fff;
     overflow: hidden;
     white-space: nowrap;
@@ -586,7 +586,7 @@ details ul {
 
 .chips button.on,
 .chips button:hover {
-    background: var(--g);
+    background: #111111;
     color: #fff;
     border-color: transparent
 }
@@ -731,7 +731,7 @@ details ul {
 
 footer {
     background: #05060f;
-    color: #9a9bb8;
+    color: #d0d0d0;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     padding: 56px 0 32px;
     font-size: 14px;
@@ -752,7 +752,7 @@ footer .wrap {
 .foot-brand p {
     margin: 10px 0 0;
     max-width: 30ch;
-    color: #7f82a3;
+    color: #c8c8c8;
     font-size: 14px;
     line-height: 1.55
 }
@@ -771,7 +771,7 @@ footer nav {
 
 footer nav a,
 .foot-contact a {
-    color: #c2c4dc;
+    color: #e6e6e6;
     transition: color .2s
 }
 
@@ -796,7 +796,7 @@ footer nav a:hover,
     margin-top: 40px;
     padding-top: 22px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
-    color: #6d7091;
+    color: #bdbdbd;
     font-size: 13px
 }
 
@@ -826,7 +826,7 @@ footer nav a:hover,
 
 .cases .case-card:hover {
     transform: translateY(-3px);
-    border-color: #cfd3e6
+    border-color: #cfcfcf
 }
 
 .cases .case-logo {
@@ -1017,7 +1017,7 @@ footer nav a:hover,
 }
 
 .look-intro h1 span {
-    color: #4933e7;
+    color: #111111;
     position: relative
 }
 
@@ -1069,7 +1069,7 @@ footer nav a:hover,
 
 .look-links a:hover,
 .look-controls button:hover {
-    background: #4933e7;
+    background: #111111;
     color: white
 }
 
@@ -1204,7 +1204,7 @@ footer nav a:hover,
 
 .look-strip span:before {
     content: "\2733";
-    color: #dcd4ff;
+    color: #ffffff;
     font-size: 26px
 }
 
@@ -1295,7 +1295,7 @@ footer nav a:hover,
 }
 
 .edit-heading span {
-    color: #4933e7
+    color: #111111
 }
 
 .edit-wrap button {
@@ -1310,7 +1310,7 @@ footer nav a:hover,
 .edit-toggle {
     border-radius: 40px;
     padding: 4px;
-    background: #f1eff7
+    background: #f2f2f2
 }
 
 .edit-toggle button,
@@ -1346,20 +1346,20 @@ footer nav a:hover,
 }
 
 .corp-filters button {
-    border: 1px solid #dcdbe4;
+    border: 1px solid #d0d0d0;
     border-radius: 40px;
     padding: 10px 21px;
     font-size: 15px
 }
 
 .corp-filters button:hover {
-    border-color: #4933e7
+    border-color: #111111
 }
 
 .corp-filters button[aria-pressed=true] {
-    background: #4933e7;
+    background: #111111;
     color: white;
-    border-color: #4933e7
+    border-color: #111111
 }
 
 .edit-tools>span,
@@ -1421,7 +1421,7 @@ footer nav a:hover,
 }
 
 .edit-copy small {
-    color: #4933e7;
+    color: #111111;
     display: block;
     font-size: 11px
 }
@@ -1434,12 +1434,12 @@ footer nav a:hover,
 
 .edit-copy p {
     margin: 0;
-    color: #615e6c;
+    color: #555555;
     font: 400 15px/1.45 "Petrov Sans", sans-serif
 }
 
 .edit-products .edit-enquire {
-    background: #e5dfff;
+    background: #ececec;
     font: 24px "Petrov Sans", Arial, sans-serif;
     margin-top: 9px
 }
@@ -1476,11 +1476,12 @@ footer nav a:hover,
 }
 
 .edit-products .edit-share:hover {
-    background: #e3ff57
+    background: #111111;
+    color: #ffffff
 }
 
 .edit-products .edit-enquire:is(:hover, :focus-visible) {
-    background: #4933e7;
+    background: #111111;
     color: white
 }
 
@@ -1549,7 +1550,7 @@ footer nav a:hover,
 
 .corp-why small,
 .process-art em {
-    color: #e3ff57;
+    color: #ffffff;
     font-style: normal
 }
 
@@ -1584,7 +1585,7 @@ footer nav a:hover,
 
 .edit-steps h3 button:hover,
 .edit-steps button[aria-expanded=true] span {
-    color: #e3ff57
+    color: #ffffff;
 }
 
 .edit-steps span {
@@ -1594,7 +1595,7 @@ footer nav a:hover,
 
 .edit-steps p {
     margin: -6px 36px 26px 42px;
-    color: #dcd7eb;
+    color: #e6e6e6;
     font: 400 17px/1.55 "Petrov Sans", sans-serif;
     max-width: 50ch
 }
@@ -1603,8 +1604,8 @@ footer nav a:hover,
     margin-top: 32px;
     border-radius: 40px;
     padding: 15px 26px;
-    background: #e3ff57;
-    color: #15131e
+    background: #111111;
+    color: #ffffff
 }
 
 .edit-steps .edit-quote:hover {
@@ -2208,8 +2209,9 @@ footer nav a:hover,
 }
 
 .svc-panel:hover .svc-panel-cta {
-    background: var(--g);
-    border-color: transparent
+    background: #111111;
+    border-color: #111111;
+    color: #ffffff
 }
 
 .svc-index-grid {
@@ -2369,10 +2371,10 @@ footer nav a:hover,
                                             line-height: 1.1;
                                             text-align: center;
                                             white-space: nowrap;
-                                            background: var(--g);
-                                            -webkit-background-clip: text;
-                                            background-clip: text;
-                                            color: transparent;
+                                            background: none;
+                                            -webkit-background-clip: border-box;
+                                            background-clip: border-box;
+                                            color: #ffffff;
                                             pointer-events: none;
                                             z-index: 2
                                         }
@@ -3102,7 +3104,7 @@ footer nav a:hover,
                                             .folio-title h1 span {
                                                 display: inline-block;
                                                 position: relative;
-                                                color: #5033ec;
+                                                color: #111111;
                                                 margin-left: .07em
                                             }
 
@@ -3112,7 +3114,7 @@ footer nav a:hover,
                                                 left: -10%;
                                                 top: -9%;
                                                 fill: none;
-                                                stroke: #5033ec;
+                                                stroke: #111111;
                                                 stroke-width: 4;
                                                 stroke-linecap: round;
                                                 pointer-events: none
@@ -3833,12 +3835,12 @@ footer nav a:hover,
                                             }
 
                                             .folio-end em {
-                                                color: #5033ec;
+                                                color: #111111;
                                                 font-style: normal
                                             }
 
                                             .folio-end a {
-                                                background: #5033ec;
+                                                background: #111111;
                                                 color: white;
                                                 font: 500 16px "Petrov Sans", sans-serif;
                                                 border-radius: 40px;

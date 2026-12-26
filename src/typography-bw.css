@@ -1,4 +1,4 @@
-/* Consistent Petrov Sans font, no italic, Black & White text colors */
+/* Black and white text and buttons across the site */
 html,
 body,
 h1,
@@ -17,16 +17,17 @@ button,
 input,
 textarea,
 figcaption,
-b {
+b,
+label {
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
-  font-style: normal !important;
+  font-style: normal;
 }
 
-/* Black text on light backgrounds */
 body,
 h1,
 h2,
 h3,
+h4,
 .gt,
 .why h3,
 .pill h3,
@@ -36,6 +37,10 @@ h3,
 .pill p,
 .page-hero h1,
 .page-hero p,
+.page-hero small,
+.cases small,
+.cases .case-more,
+.svc-page,
 .svc-page .svc-hero h1,
 .svc-page .svc-hero p,
 .svc-page .svc-hero nav a,
@@ -43,6 +48,7 @@ h3,
 .svc-page .copy h2,
 .svc-page .copy p,
 .svc-page .copy li,
+.cs-list,
 .cs-list .top small,
 .cs-list .top h1,
 .cs-list .top p,
@@ -52,12 +58,14 @@ h3,
 .cs-list .work p,
 .cs-list .work em,
 .cs-list .work span,
+.cs-detail,
 .cs-detail .ch small,
 .cs-detail .ch h2,
 .cs-detail .ch p,
 .cs-detail .mascot small,
 .cs-detail .mascot h2,
 .cs-detail .mascot p,
+.wk-page,
 .wk-page .sh i,
 .wk-page .sh h2,
 .wk-page .sh p,
@@ -69,38 +77,41 @@ h3,
 .wk-page .wk-cta a,
 .wk-page .wk-nav button,
 .wk-page .wk-nav button.on,
-nav ul a {
+.look-intro h1,
+.look-intro h1 span,
+.edit-heading h2,
+.edit-heading span,
+.edit-copy small,
+.edit-copy h3,
+.folio-title h1,
+.folio-title h1 span,
+.folio-end em,
+nav ul a,
+nav ul a:hover,
+nav ul a.on {
   background-image: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: #000000;
+  color: #111111;
 }
 
 .cs-list .work span {
-  background: linear-gradient(#000000, #000000) left bottom / 40px 2px no-repeat;
+  background: #111111 left bottom / 40px 2px no-repeat;
 }
 
-.svc-page em,
-.cs-list .top h1,
-.cs-list .work i,
-.cs-list .work h2,
-.svc-page .svc-hero h1 {
-  background: none;
-  -webkit-background-clip: border-box;
-  background-clip: border-box;
-  color: #000000;
-}
-
-/* White text on dark or gradient backgrounds */
+/* White text on dark surfaces */
 header.dark nav ul a,
 header.dark nav ul a:hover,
 header.dark nav ul a.on,
 header.over-hero:not(.s):not(.open) nav ul a,
+.band,
+.band span,
 .home-services,
 .home-services h2,
 .home-services h3,
 .home-services p,
 .home-services span,
+.planet-motto,
 footer,
 footer p,
 footer a,
@@ -124,6 +135,7 @@ footer span,
 .wk-page .wk-hero small,
 .wk-page .wk-hero h1,
 .wk-page .wk-hero p,
+.wk-page .dark,
 .wk-page .dark .sh i,
 .wk-page .dark .sh h2,
 .wk-page .dark .sh p,
@@ -132,90 +144,114 @@ footer span,
 .wk-page .wk-cta a:first-of-type,
 .wk-page .wk-cta a:hover,
 .wk-dialog-inner p,
-.wk-dialog-inner span {
+.wk-dialog-inner span,
+.look-links a,
+.look-strip,
+.corp-why,
+.corp-why h2,
+.corp-why h3,
+.corp-why small,
+.corp-why p,
+.edit-steps .edit-quote,
+.folio-end a {
   color: #ffffff;
 }
 
 .btn.o,
 .svc-page .svc-cta .btn,
 .wk-dialog-inner button {
-  color: #000000;
+  color: #111111;
 }
 
-/* Black & White Buttons Across All Pages */
+/* Black and white buttons */
 .btn,
-.svc-page .btn {
-  background: #000000;
+.svc-page .btn,
+.chips button.on,
+.chips button:hover,
+.corp-filters button[aria-pressed=true],
+.folio-tools button[aria-pressed=true],
+.folio-end a,
+.look-links a,
+.edit-steps .edit-quote,
+.edit-products .edit-enquire:is(:hover, :focus-visible) {
+  background: #111111;
   color: #ffffff;
-  border: 1px solid #000000;
+  border-color: #111111;
 }
 
 .btn:hover,
 .svc-page .btn:hover {
-  background: #1f1f1f;
+  background: #000000;
   color: #ffffff;
 }
 
 .btn.o {
   background: transparent;
-  color: #000000;
-  border: 1px solid #000000;
+  color: #111111;
+  border: 1.5px solid #111111;
 }
 
 .btn.o:hover {
-  background: #000000;
+  background: #111111;
   color: #ffffff;
 }
 
 .svc-page .svc-hero nav a:hover,
 .svc-page .svc-hero nav a:focus-visible {
-  background: #000000;
+  background: #111111;
   color: #ffffff;
-  border-color: #000000;
+  border-color: #111111;
 }
 
 .svc-page .svc-cta .btn {
   background: #ffffff;
-  color: #000000;
+  color: #111111;
   border: 1px solid #ffffff;
 }
 
 .svc-page .svc-cta .btn:hover {
   background: #e9e9e9;
-  color: #000000;
+  color: #111111;
 }
 
 .wk-page .wk-cta a {
   background: transparent;
-  color: #000000;
-  border: 1px solid #000000;
+  color: #111111;
+  border: 1px solid #111111;
 }
 
-.wk-page .wk-cta a:first-of-type {
-  background: #000000;
-  color: #ffffff;
-  border-color: #000000;
-}
-
+.wk-page .wk-cta a:first-of-type,
 .wk-page .wk-cta a:hover {
-  background: #000000;
-  border-color: #000000;
+  background: #111111;
+  border-color: #111111;
   color: #ffffff;
 }
 
-.home-services .btn {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
-}
-
+.home-services .btn,
 .home-services .btn.o {
   background: transparent;
   color: #ffffff;
   border-color: #ffffff;
 }
 
+.home-services .btn.o:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
 .wk-dialog-inner button {
   background: #ffffff;
-  color: #000000;
+  color: #111111;
+}
+
+.corp-filters button:hover {
+  border-color: #111111;
+}
+
+.svc-page .svc-hero nav a {
+  border-color: #d0d0d0;
+}
+
+.corp-filters button {
+  border-color: #d0d0d0;
 }

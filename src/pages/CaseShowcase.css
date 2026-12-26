@@ -1,13 +1,13 @@
 /* Case Studies List (#list) */
 .cs-list {
-  --blue: #0B63C5;
-  --indigo: #3A3CA8;
-  --purple: #7A0A96;
-  --ink: #17182E;
-  --mute: #6B6E85;
+  --blue: #111111;
+  --indigo: #111111;
+  --purple: #111111;
+  --ink: #111111;
+  --mute: #555555;
   --marble: #F4F5F9;
   --line: #E2E4EE;
-  --g: linear-gradient(90deg, #0B63C5, #7A0A96);
+  --g: #111111;
   font-family: "Petrov Sans", "Segoe UI", Arial, sans-serif;
   font-weight: 300;
   background: #fff;
@@ -43,10 +43,10 @@
   font-size: clamp(48px, 7vw, 92px);
   margin: 14px 0 12px;
   line-height: 1;
-  background: var(--g);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #111111;
 }
 
 .cs-list .top p {
@@ -106,10 +106,10 @@
   font-style: normal;
   font-weight: 400;
   font-size: 28px;
-  background: var(--g);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #111111;
   margin-bottom: 26px;
 }
 
@@ -123,10 +123,10 @@
   font-size: clamp(34px, 4.2vw, 56px);
   line-height: 1.05;
   margin: 10px 0 16px;
-  background: var(--g);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #111111;
 }
 
 .cs-list .work p {
@@ -155,7 +155,7 @@
   text-transform: uppercase;
   padding-bottom: 6px;
   color: var(--ink);
-  background: var(--g) left bottom / 40px 2px no-repeat;
+  background: #111111 left bottom / 40px 2px no-repeat;
   transition: background-size 0.5s;
 }
 
@@ -170,7 +170,7 @@
   font-weight: 300;
   font-size: 16px;
   line-height: 1.4;
-  color: #1d1838;
+  color: #111111;
   background: #fff;
 }
 
@@ -262,7 +262,7 @@
 }
 
 .cs-detail .visit {
-  color: var(--a);
+  color: #ffffff;
   font-weight: 400;
   text-decoration: none;
 }
@@ -299,7 +299,7 @@
 
 .cs-detail .ch small,
 .cs-detail .mascot small {
-  color: var(--c);
+  color: #111111;
 }
 
 .cs-detail .ch h2,
@@ -312,7 +312,7 @@
   background: none;
   -webkit-background-clip: border-box;
   background-clip: border-box;
-  color: var(--c);
+  color: #111111;
 }
 
 .cs-detail .ch p,
@@ -320,7 +320,7 @@
   font-size: 19px;
   line-height: 1.6;
   margin: 0;
-  color: #1d1838;
+  color: #111111;
 }
 
 .cs-detail .g {

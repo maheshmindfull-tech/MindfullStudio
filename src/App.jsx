@@ -15,7 +15,6 @@ import ServiceDetailPage from "./pages/ServiceDetailPage";
 import ServicesPage from "./pages/ServicesPage";
 import WorkPage from "./pages/WorkPage";
 import { caseSlug, groupWork, isNavActive, normalizePath } from "./utils/routing";
-import "./typography-bw.css";
 
 export default function App() {
   const [path, setPath] = useState(() => normalizePath(window.location.pathname));

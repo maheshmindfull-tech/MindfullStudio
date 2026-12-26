@@ -39,7 +39,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #a8874f;
+  background: #111111;
   z-index: 60;
   transform-origin: left;
   transform: scaleX(0);
@@ -99,7 +99,7 @@
 
 .wk-page .wk-hero p {
   font-size: 19px;
-  color: #e9e4ff;
+  color: #f2f2f2;
   line-height: 1.7;
   margin: 0;
   animation: wk-fade 1.2s var(--e) 0.7s both;
@@ -207,7 +207,7 @@
   font: 400 11px "Petrov Sans", "Segoe UI", Arial, sans-serif;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #77736c;
+  color: #555555;
   transition: color 0.3s;
 }
 
@@ -222,7 +222,7 @@
   bottom: -1px;
   height: 1px;
   width: 1px;
-  background: #a8874f;
+  background: #111111;
   transform-origin: left;
   opacity: 0;
   transition: transform 0.6s var(--e), opacity 0.3s;
@@ -256,7 +256,7 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: #a8874f66;
+  background: #11111166;
   transform-origin: left;
   transition: transform 1.6s var(--e) 0.2s;
 }
@@ -270,7 +270,7 @@
   font-style: normal;
   font-weight: 400;
   font-size: 24px;
-  color: #a8874f;
+  color: #111111;
 }
 
 .wk-page .sh h2 {
@@ -281,7 +281,7 @@
 .wk-page .sh p {
   font-size: 16px;
   line-height: 1.7;
-  color: #77736c;
+  color: #555555;
   margin: 0;
 }
 
@@ -310,7 +310,7 @@
 }
 
 .wk-page .pj-head small {
-  color: #77736c;
+  color: #555555;
 }
 
 .wk-page .rows {
@@ -351,11 +351,18 @@
 /* Packaging (dark) */
 .wk-page .dark {
   background: #121110;
-  color: #f4f0e8;
+  color: #f4f4f4;
 }
 
-.wk-page .dark .sh p {
-  color: #a9a39a;
+.wk-page .dark .sh i,
+.wk-page .dark .sh h2,
+.wk-page .dark figcaption b {
+  color: #ffffff;
+}
+
+.wk-page .dark .sh p,
+.wk-page .dark figcaption span {
+  color: #d0d0d0;
 }
 
 .wk-page .packs {
@@ -396,7 +403,7 @@
   font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #a9a39a;
+  color: #555555;
   text-align: right;
 }
 
@@ -446,7 +453,7 @@
   font-style: normal;
   font-weight: 400;
   font-size: 18px;
-  color: #8a6c38;
+  color: #111111;
   transition: transform 0.5s var(--e);
 }
 
@@ -486,8 +493,8 @@
 }
 
 .wk-page .wk-cta a:hover {
-  background: #a8874f;
-  border-color: #a8874f;
+  background: #111111;
+  border-color: #111111;
   color: #fff;
 }
 

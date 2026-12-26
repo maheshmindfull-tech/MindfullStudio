@@ -208,7 +208,7 @@ export default function ServicesPage({ onContact }) {
             <i style={{ "--a": "315deg" }}></i>
           </div>
           <img
-            src="/services-page/video.webp"
+            src="/services-page/video.webp?v=original"
             alt="Statue with headphones blowing a bubble"
           />
         </div>
