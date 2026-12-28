@@ -15,24 +15,77 @@ const BAND_IMAGES = [
   { src: "/work-page/jub1.webp", w: 622, h: 624 },
 ];
 
+const CAMPAIGNS = [
+  {
+    title: "A&B Jewels",
+    sub: "Jewellery · Dubai",
+    shots: [
+      { src: "/work-page/jewel1.webp", w: 580, h: 584 },
+      { src: "/work-page/jewel2.webp", w: 506, h: 634 },
+      { src: "/work-page/jewel3.webp", w: 588, h: 648 },
+    ],
+  },
+  {
+    title: "Noble Hospital",
+    sub: "Healthcare",
+    shots: [
+      { src: "/work-page/noble1.webp", w: 996, h: 494 },
+      { src: "/work-page/noble2.webp", w: 1001, h: 494 },
+      { src: "/work-page/noble3.webp", w: 957, h: 474 },
+      { src: "/work-page/noble4.webp", w: 902, h: 474 },
+    ],
+  },
+  {
+    title: "Jubilee",
+    sub: "Senior living",
+    shots: [
+      { src: "/work-page/jub1.webp", w: 622, h: 624 },
+      { src: "/work-page/jub2.webp", w: 622, h: 624 },
+      { src: "/work-page/jub3.webp", w: 622, h: 624 },
+    ],
+  },
+];
+
 const PACKAGING_ITEMS = [
-  { src: "/work-page/ketchup.webp", w: 1400, h: 677, title: "Surabhi", sub: "Tomato ketchup", big: true },
+  { src: "/work-page/ketchup.webp", w: 1400, h: 677, title: "Surabhi", sub: "Tomato ketchup" },
   { src: "/work-page/bites.webp", w: 1400, h: 677, title: "Bite's", sub: "Cookies" },
   { src: "/work-page/natura.webp", w: 1400, h: 677, title: "Natura", sub: "Fruit juice" },
-  { src: "/work-page/chutney2.webp", w: 1400, h: 677, title: "Surabhi", sub: "Schezwan chutney", big: true },
+  { src: "/work-page/chutney2.webp", w: 1400, h: 677, title: "Surabhi", sub: "Schezwan chutney" },
   { src: "/work-page/coffee.webp", w: 1400, h: 677, title: "Thai Coffee", sub: "Coffee" },
   { src: "/work-page/plink.webp", w: 1400, h: 677, title: "Plink", sub: "Skin care" },
-  { src: "/work-page/ghee.webp", w: 1400, h: 677, title: "Goodness", sub: "A2 ghee", big: true },
+  { src: "/work-page/ghee.webp", w: 1400, h: 677, title: "Goodness", sub: "A2 ghee" },
   { src: "/work-page/milk1.webp", w: 1017, h: 572, title: "Goodness", sub: "A2 milk bottle" },
   { src: "/work-page/milk2.webp", w: 1022, h: 572, title: "Goodness", sub: "A2 milk carton" },
-  { src: "/work-page/verity.webp", w: 1050, h: 792, title: "Verity", sub: "Perfume", big: true },
+  { src: "/work-page/verity.webp", w: 1050, h: 792, title: "Verity", sub: "Perfume" },
   { src: "/work-page/vigor.webp", w: 1083, h: 720, title: "Urban Vigor", sub: "Hair care" },
   { src: "/work-page/clear.webp", w: 1083, h: 720, title: "Body Lotion", sub: "Skin care" },
-  { src: "/work-page/obrya.webp", w: 1400, h: 677, title: "Obrja Bites", sub: "Cookies", big: true },
+  { src: "/work-page/obrya.webp", w: 1400, h: 677, title: "Obrja Bites", sub: "Cookies" },
   { src: "/work-page/honey.webp", w: 1400, h: 677, title: "Organic Honey", sub: "Food" },
   { src: "/work-page/amla.webp", w: 1400, h: 677, title: "Amla Candy", sub: "Confectionery" },
   { src: "/work-page/chutney1.webp", w: 1400, h: 677, title: "Surabhi", sub: "Chutney pouch" },
   { src: "/work-page/pretzel.webp", w: 1400, h: 677, title: "Flat Pretzels", sub: "Snacks" },
+];
+
+const IDENTITY = [
+  {
+    title: "7 High",
+    sub: "Restaurant",
+    shots: [
+      { src: "/work-page/high1.webp", w: 1095, h: 550 },
+      { src: "/work-page/high2.webp", w: 1094, h: 550 },
+      { src: "/work-page/high3.webp", w: 1800, h: 302 },
+    ],
+  },
+  {
+    title: "Pump Chew",
+    sub: "Energy gum",
+    shots: [{ src: "/work-page/pump.webp", w: 1400, h: 588 }],
+  },
+  {
+    title: "Noble Hospital",
+    sub: "Brand applications",
+    shots: [{ src: "/work-page/noble5.webp", w: 1800, h: 578 }],
+  },
 ];
 
 const WEBSITES = [
@@ -49,10 +102,40 @@ const CATEGORIES = [
   ["websites", "Websites"],
 ];
 
+const SECTION_COPY = {
+  campaigns: ["01", "Campaigns", "Ideas built to stop the eye, across magazines, hoardings and social media."],
+  packaging: ["02", "Packaging", "Packs designed to stand out on the shelf and tell you what is inside."],
+  identity: ["03", "Identity", "Logos and the things they live on, from uniforms to storefronts."],
+  websites: ["04", "Websites", "Sites that carry each brand onto every screen."],
+};
+
+function ProjectRail({ project, onOpen }) {
+  return (
+    <article className="pj">
+      <div className="pj-head">
+        <h3>{project.title}</h3>
+        <small>{project.sub}</small>
+        <span>{project.shots.length} {project.shots.length === 1 ? "image" : "images"}</span>
+      </div>
+      <div className="wk-rail" tabIndex={0} aria-label={`${project.title} images`}>
+        {project.shots.map((shot) => (
+          <button
+            key={shot.src}
+            type="button"
+            className="shot"
+            onClick={() => onOpen(shot.src)}
+          >
+            <img loading="lazy" src={shot.src} width={shot.w} height={shot.h} alt={project.title} />
+          </button>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 export default function WorkPage({ onContact }) {
   const rootRef = useRef(null);
   const navRef = useRef(null);
-  const inkRef = useRef(null);
   const barRef = useRef(null);
 
   const [activeNav, setActiveNav] = useState("campaigns");
@@ -60,34 +143,21 @@ export default function WorkPage({ onContact }) {
 
   const allShots = useMemo(
     () => [
-      { src: "/work-page/jewel1.webp", caption: "A&B Jewels" },
-      { src: "/work-page/jewel2.webp", caption: "A&B Jewels" },
-      { src: "/work-page/jewel3.webp", caption: "A&B Jewels" },
-      { src: "/work-page/noble1.webp", caption: "Noble Hospital" },
-      { src: "/work-page/noble2.webp", caption: "Noble Hospital" },
-      { src: "/work-page/noble3.webp", caption: "Noble Hospital" },
-      { src: "/work-page/noble4.webp", caption: "Noble Hospital" },
-      { src: "/work-page/jub1.webp", caption: "Jubilee" },
-      { src: "/work-page/jub2.webp", caption: "Jubilee" },
-      { src: "/work-page/jub3.webp", caption: "Jubilee" },
+      ...CAMPAIGNS.flatMap((project) =>
+        project.shots.map((shot) => ({ src: shot.src, caption: project.title }))
+      ),
       ...PACKAGING_ITEMS.map((item) => ({
         src: item.src,
         caption: `${item.title} · ${item.sub}`,
       })),
-      { src: "/work-page/high1.webp", caption: "7 High" },
-      { src: "/work-page/high2.webp", caption: "7 High" },
-      { src: "/work-page/high3.webp", caption: "7 High" },
-      { src: "/work-page/pump.webp", caption: "Pump Chew" },
-      { src: "/work-page/noble5.webp", caption: "Noble Hospital" },
+      ...IDENTITY.flatMap((project) =>
+        project.shots.map((shot) => ({ src: shot.src, caption: project.title }))
+      ),
     ],
     []
   );
 
-  // Scroll progress bar & category intersection observer
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return undefined;
-
     const updateBar = () => {
       if (!barRef.current) return;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -95,41 +165,13 @@ export default function WorkPage({ onContact }) {
     };
     updateBar();
     window.addEventListener("scroll", updateBar, { passive: true });
-
-    const sectionIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveNav(entry.target.id);
-        });
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    );
-    root.querySelectorAll("section.s").forEach((s) => sectionIo.observe(s));
-
+    window.addEventListener("resize", updateBar);
     return () => {
       window.removeEventListener("scroll", updateBar);
-      sectionIo.disconnect();
+      window.removeEventListener("resize", updateBar);
     };
-  }, []);
-
-  // Update sticky nav ink underline
-  useEffect(() => {
-    const moveInk = () => {
-      const nav = navRef.current;
-      const ink = inkRef.current;
-      if (!nav || !ink) return;
-      const btn = nav.querySelector("button.on");
-      ink.style.opacity = btn ? "1" : "0";
-      if (btn) {
-        ink.style.transform = `translateX(${btn.offsetLeft}px) scaleX(${btn.offsetWidth})`;
-      }
-    };
-    moveInk();
-    window.addEventListener("resize", moveInk);
-    return () => window.removeEventListener("resize", moveInk);
   }, [activeNav]);
 
-  // Scroll reveal animations
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !("IntersectionObserver" in window)) return undefined;
@@ -158,9 +200,8 @@ export default function WorkPage({ onContact }) {
 
     revealEls.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [activeNav]);
 
-  // Lightbox keyboard navigation
   useEffect(() => {
     if (shotIndex === null) return undefined;
     const onKey = (e) => {
@@ -178,11 +219,19 @@ export default function WorkPage({ onContact }) {
     setShotIndex(idx >= 0 ? idx : 0);
   };
 
-  const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const selectCategory = (id) => {
+    setActiveNav(id);
+    const nav = navRef.current;
+    if (!nav) return;
+    const headerH = document.querySelector("header")?.getBoundingClientRect().height || 78;
+    const top = nav.getBoundingClientRect().top + window.scrollY - headerH;
+    if (window.scrollY > top + 8) {
+      window.scrollTo({ top, behavior: "smooth" });
+    }
   };
 
   const currentShot = shotIndex !== null ? allShots[shotIndex] : null;
+  const [sectionIndex, sectionTitle, sectionText] = SECTION_COPY[activeNav];
 
   return (
     <div ref={rootRef} className="wk-page">
@@ -223,280 +272,84 @@ export default function WorkPage({ onContact }) {
             key={id}
             type="button"
             className={activeNav === id ? "on" : undefined}
-            onClick={() => scrollToSection(id)}
+            aria-pressed={activeNav === id}
+            onClick={() => selectCategory(id)}
           >
             {label}
           </button>
         ))}
-        <i ref={inkRef} className="ink" aria-hidden="true" />
       </nav>
 
-      <section className="s" id="campaigns">
+      <section className={`s${activeNav === "packaging" ? " dark" : ""}${activeNav === "websites" ? " wk-websites" : ""}`} id={activeNav}>
         <div className="sh">
-          <i>01</i>
-          <h2>Campaigns</h2>
-          <p>Ideas built to stop the eye, across magazines, hoardings and social media.</p>
+          <i>{sectionIndex}</i>
+          <h2>{sectionTitle}</h2>
+          <p>{sectionText}</p>
         </div>
 
-        <article className="pj">
-          <div className="pj-head">
-            <h3>A&amp;B Jewels</h3>
-            <small>Jewellery · Dubai</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.993 }}
-                onClick={() => openShotBySrc("/work-page/jewel1.webp")}
-              >
-                <img loading="lazy" src="/work-page/jewel1.webp" width={580} height={584} alt="A&B Jewels" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.798 }}
-                onClick={() => openShotBySrc("/work-page/jewel2.webp")}
-              >
-                <img loading="lazy" src="/work-page/jewel2.webp" width={506} height={634} alt="A&B Jewels" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.907 }}
-                onClick={() => openShotBySrc("/work-page/jewel3.webp")}
-              >
-                <img loading="lazy" src="/work-page/jewel3.webp" width={588} height={648} alt="A&B Jewels" />
-              </button>
-            </div>
-          </div>
-        </article>
+        {activeNav === "campaigns"
+          ? CAMPAIGNS.map((project) => (
+              <ProjectRail key={project.title} project={project} onOpen={openShotBySrc} />
+            ))
+          : null}
 
-        <article className="pj">
-          <div className="pj-head">
-            <h3>Noble Hospital</h3>
-            <small>Healthcare</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 2.016 }}
-                onClick={() => openShotBySrc("/work-page/noble1.webp")}
-              >
-                <img loading="lazy" src="/work-page/noble1.webp" width={996} height={494} alt="Noble Hospital" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 2.026 }}
-                onClick={() => openShotBySrc("/work-page/noble2.webp")}
-              >
-                <img loading="lazy" src="/work-page/noble2.webp" width={1001} height={494} alt="Noble Hospital" />
-              </button>
-            </div>
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 2.019 }}
-                onClick={() => openShotBySrc("/work-page/noble3.webp")}
-              >
-                <img loading="lazy" src="/work-page/noble3.webp" width={957} height={474} alt="Noble Hospital" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 1.903 }}
-                onClick={() => openShotBySrc("/work-page/noble4.webp")}
-              >
-                <img loading="lazy" src="/work-page/noble4.webp" width={902} height={474} alt="Noble Hospital" />
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article className="pj">
-          <div className="pj-head">
-            <h3>Jubilee</h3>
-            <small>Senior living</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.997 }}
-                onClick={() => openShotBySrc("/work-page/jub1.webp")}
-              >
-                <img loading="lazy" src="/work-page/jub1.webp" width={622} height={624} alt="Jubilee" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.997 }}
-                onClick={() => openShotBySrc("/work-page/jub2.webp")}
-              >
-                <img loading="lazy" src="/work-page/jub2.webp" width={622} height={624} alt="Jubilee" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 0.997 }}
-                onClick={() => openShotBySrc("/work-page/jub3.webp")}
-              >
-                <img loading="lazy" src="/work-page/jub3.webp" width={622} height={624} alt="Jubilee" />
-              </button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section className="s dark" id="packaging">
-        <div className="sh">
-          <i>02</i>
-          <h2>Packaging</h2>
-          <p>Packs designed to stand out on the shelf and tell you what is inside.</p>
-        </div>
-        <div className="packs">
-          {PACKAGING_ITEMS.map((item) => (
-            <figure key={item.src} className={`pk${item.big ? " big" : ""}`}>
-              <button
-                type="button"
-                className="shot"
-                onClick={() => openShotBySrc(item.src)}
-              >
-                <img
-                  loading="lazy"
-                  src={item.src}
-                  width={item.w}
-                  height={item.h}
-                  alt={`${item.title} ${item.sub}`}
-                />
-              </button>
-              <figcaption>
-                <b>{item.title}</b>
-                <span>{item.sub}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      <section className="s" id="identity">
-        <div className="sh">
-          <i>03</i>
-          <h2>Identity</h2>
-          <p>Logos and the things they live on, from uniforms to storefronts.</p>
-        </div>
-
-        <article className="pj">
-          <div className="pj-head">
-            <h3>7 High</h3>
-            <small>Restaurant</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 1.991 }}
-                onClick={() => openShotBySrc("/work-page/high1.webp")}
-              >
-                <img loading="lazy" src="/work-page/high1.webp" width={1095} height={550} alt="7 High" />
-              </button>
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 1.989 }}
-                onClick={() => openShotBySrc("/work-page/high2.webp")}
-              >
-                <img loading="lazy" src="/work-page/high2.webp" width={1094} height={550} alt="7 High" />
-              </button>
-            </div>
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 5.96 }}
-                onClick={() => openShotBySrc("/work-page/high3.webp")}
-              >
-                <img loading="lazy" src="/work-page/high3.webp" width={1800} height={302} alt="7 High" />
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article className="pj">
-          <div className="pj-head">
-            <h3>Pump Chew</h3>
-            <small>Energy gum</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 2.381 }}
-                onClick={() => openShotBySrc("/work-page/pump.webp")}
-              >
-                <img loading="lazy" src="/work-page/pump.webp" width={1400} height={588} alt="Pump Chew" />
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <article className="pj">
-          <div className="pj-head">
-            <h3>Noble Hospital</h3>
-            <small>Brand applications</small>
-          </div>
-          <div className="rows">
-            <div className="row">
-              <button
-                type="button"
-                className="shot"
-                style={{ "--r": 3.114 }}
-                onClick={() => openShotBySrc("/work-page/noble5.webp")}
-              >
-                <img loading="lazy" src="/work-page/noble5.webp" width={1800} height={578} alt="Noble Hospital" />
-              </button>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section className="s wk-websites" id="websites">
-        <div className="sh">
-          <i>04</i>
-          <h2>Websites</h2>
-          <p>Sites that carry each brand onto every screen.</p>
-        </div>
-        <div className="sites">
-          {WEBSITES.map((site) => (
-            <a
-              key={site.title}
-              className="site"
-              href={site.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <figure>
-                <img
-                  loading="lazy"
-                  src={site.src}
-                  width={site.w}
-                  height={site.h}
-                  alt={`${site.title} website`}
-                />
+        {activeNav === "packaging" ? (
+          <div className="packs">
+            {PACKAGING_ITEMS.map((item) => (
+              <figure key={item.src} className="pk">
+                <button
+                  type="button"
+                  className="shot"
+                  onClick={() => openShotBySrc(item.src)}
+                >
+                  <img
+                    loading="lazy"
+                    src={item.src}
+                    width={item.w}
+                    height={item.h}
+                    alt={`${item.title} ${item.sub}`}
+                  />
+                </button>
+                <figcaption>
+                  <b>{item.title}</b>
+                  <span>{item.sub}</span>
+                </figcaption>
               </figure>
-              <h3>{site.title}</h3>
-              <span>Visit site ↗</span>
-            </a>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : null}
+
+        {activeNav === "identity"
+          ? IDENTITY.map((project) => (
+              <ProjectRail key={`${project.title}-${project.sub}`} project={project} onOpen={openShotBySrc} />
+            ))
+          : null}
+
+        {activeNav === "websites" ? (
+          <div className="sites">
+            {WEBSITES.map((site) => (
+              <a
+                key={site.title}
+                className="site"
+                href={site.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <figure>
+                  <img
+                    loading="lazy"
+                    src={site.src}
+                    width={site.w}
+                    height={site.h}
+                    alt={`${site.title} website`}
+                  />
+                </figure>
+                <h3>{site.title}</h3>
+                <span>Visit site ↗</span>
+              </a>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <div className="wk-cta">
