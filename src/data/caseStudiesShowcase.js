@@ -8,7 +8,8 @@ export const CASE_STUDY_LIST = [
       "A brand identity rooted in the soil, from the first leaf sketch to hoardings and Instagram.",
     tagsLine: "Logo & identity · Mascot · Outdoor · Website · Social media",
     cover: "/case-studies-page/of-web.webp",
-    card: "/case-studies-page/of-mascot.webp",
+    card: "/case-studies-page/of-card-box.jpg",
+    logo: "/case-studies-page/of-card-logo.jpg",
   },
   {
     slug: "tlwc",
