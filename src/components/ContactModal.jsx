@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import { SERVICES } from "../data/services";
 import { CONTACT } from "../data/site";
 
-export default function ContactModal({ open, onClose }) {
+export default function ContactModal({ open, onClose, initialService = "" }) {
   const [sent, setSent] = useState(false);
+  const [service, setService] = useState(initialService);
 
   useEffect(() => {
     if (!open) {
       setSent(false);
       return undefined;
     }
+    setService(initialService);
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
     };
@@ -18,7 +21,7 @@ export default function ContactModal({ open, onClose }) {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open, onClose, initialService]);
 
   if (!open) return null;
 
@@ -81,6 +84,19 @@ export default function ContactModal({ open, onClose }) {
               autoComplete="tel"
               aria-label="Mobile Number"
             />
+            <select
+              name="service"
+              value={service}
+              onChange={(event) => setService(event.target.value)}
+              aria-label="Service"
+            >
+              <option value="">Select a service (optional)</option>
+              {SERVICES.map((item) => (
+                <option key={item.slug} value={item.title}>
+                  {item.title}
+                </option>
+              ))}
+            </select>
             <textarea
               name="message"
               placeholder="Tell us about your project"

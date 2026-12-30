@@ -23,6 +23,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [contactService, setContactService] = useState("");
   const workGroups = useMemo(() => groupWork(WORK), []);
   const marqueeItems = useMemo(
     () => [...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS, ...MARQUEE_WORDS],
@@ -122,13 +123,22 @@ export default function App() {
     }
   }, [path]);
 
-  const goContact = (event) => {
-    event?.preventDefault?.();
+  const goContact = (eventOrService, maybeService) => {
+    if (typeof eventOrService === "string") {
+      setContactService(eventOrService);
+    } else {
+      eventOrService?.preventDefault?.();
+      const fromAttr = eventOrService?.currentTarget?.dataset?.s || "";
+      setContactService(typeof maybeService === "string" ? maybeService : fromAttr);
+    }
     setMenuOpen(false);
     setContactOpen(true);
   };
 
-  const closeContact = () => setContactOpen(false);
+  const closeContact = () => {
+    setContactOpen(false);
+    setContactService("");
+  };
 
   let page = <HomePage marqueeItems={marqueeItems} onOpen={setLightbox} />;
   if (path === "/about") page = <AboutPage onContact={goContact} />;
@@ -222,7 +232,7 @@ export default function App() {
         </div>
       ) : null}
 
-      <ContactModal open={contactOpen} onClose={closeContact} />
+      <ContactModal open={contactOpen} onClose={closeContact} initialService={contactService} />
 
       <footer>
         <div className="wrap">

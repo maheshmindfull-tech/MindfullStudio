@@ -1768,7 +1768,9 @@ footer nav a:hover,
 
 .enquiry-card.contact-square {
     width: min(440px, 92vw);
-    aspect-ratio: 1 / 1;
+    min-height: min(440px, 92vw);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
     border-radius: 0;
     padding: 36px;
     display: flex;
@@ -1779,7 +1781,7 @@ footer nav a:hover,
 .contact-square .contact-form {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     height: 100%
 }
 
@@ -1791,6 +1793,7 @@ footer nav a:hover,
 }
 
 .contact-square .contact-form input,
+.contact-square .contact-form select,
 .contact-square .contact-form textarea {
     border-radius: 0;
     border: 1px solid var(--line);

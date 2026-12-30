@@ -25,7 +25,11 @@ export default function ServiceDetailPage({ service, onOpen, onContact }) {
             <h2>Built for the brief in front of you.</h2>
             <p>{service.forWhom}</p>
             <div className="acts start">
-              <button className="btn" type="button" onClick={onContact}>
+              <button
+                className="btn"
+                type="button"
+                onClick={(event) => onContact(event, service.title)}
+              >
                 Enquire about this
               </button>
               <AppLink className="btn o" href="/services">

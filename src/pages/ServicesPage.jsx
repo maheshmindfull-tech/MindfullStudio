@@ -1,5 +1,40 @@
 import { useEffect, useRef } from "react";
+import AppLink from "../components/AppLink";
 import "./ServicesPage.css";
+
+function WebBrowser() {
+  return (
+    <div className="cue cue-web browser" aria-hidden="true">
+      <header>
+        <s className="dot-r"></s>
+        <s className="dot-y"></s>
+        <s className="dot-g"></s>
+        <span className="url">mindfull.studio</span>
+      </header>
+      <div className="site">
+        <nav>
+          <b>Mindfull</b>
+          <i></i>
+          <i></i>
+          <span>Start</span>
+        </nav>
+        <div className="hero">
+          <strong>Websites that feel alive</strong>
+          <small>Design, build, and launch</small>
+          <span className="cta">View work</span>
+        </div>
+        <div className="cards">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        <svg className="pointer" viewBox="0 0 16 16">
+          <path d="M2.2 1.4 13.4 8.2l-4.6.8 2.7 5.4-1.8.9-2.7-5.4-3.6 2.6z" />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 export default function ServicesPage({ onContact }) {
   const rootRef = useRef(null);
@@ -90,14 +125,9 @@ export default function ServicesPage({ onContact }) {
             <li>Logo design and brand identity</li>
             <li>Corporate branding</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="Branding & creative design"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/branding">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
@@ -123,30 +153,18 @@ export default function ServicesPage({ onContact }) {
             <li>Content planning and calendars</li>
             <li>Social media creatives</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="Digital marketing"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/digital-marketing">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
       <section id="web" className="ex">
         <div className="stage web">
           <div className="arch"></div>
-          <div className="browser" aria-hidden="true">
-            <s></s>
-            <s></s>
-            <s></s>
-            <u></u>
-            <u></u>
-            <u></u>
-          </div>
+          <WebBrowser />
           <img
-            src="/services-page/service-3.jpeg"
+            src="/services-page/service-3-cutout.png"
             alt="Statue relaxing on a red lounger with a laptop"
           />
         </div>
@@ -162,14 +180,9 @@ export default function ServicesPage({ onContact }) {
             <li>UI/UX design</li>
             <li>Responsive website design</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="Website design"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/website-design">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
@@ -196,14 +209,9 @@ export default function ServicesPage({ onContact }) {
             <li>Business process automation</li>
             <li>Workflow automation</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="AI & intelligent automation"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/ai-automation">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
@@ -233,14 +241,9 @@ export default function ServicesPage({ onContact }) {
             <li>Creator-style videos</li>
             <li>Product reviews and demonstrations</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="Video & UGC content"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/video-ugc">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
@@ -262,14 +265,9 @@ export default function ServicesPage({ onContact }) {
             <li>Label and sleeve design</li>
             <li>Pouches, boxes and crates</li>
           </ul>
-          <a
-            className="btn"
-            href="#contact"
-            data-s="Package design"
-            onClick={onContact}
-          >
+          <AppLink className="btn" href="/services/package-design">
             More
-          </a>
+          </AppLink>
         </div>
       </section>
 
